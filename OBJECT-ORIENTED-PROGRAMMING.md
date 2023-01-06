@@ -439,3 +439,32 @@ print(dog)  # Output: "Daisy is a Yellow Labrador"
 
 ```   
 
+In Python, you can use the `issubclass()` function to check if a class is a subclass of another class. For example:  
+```
+class Animal:
+    pass
+
+class Dog(Animal):
+    pass
+
+class Lab(Dog):
+    pass
+
+print(issubclass(Lab, Animal))  # Output: True
+print(issubclass(Lab, Dog))  # Output: True
+print(issubclass(Dog, Animal))  # Output: True
+print(issubclass(Animal, Dog))  # Output: False
+
+```  
+In this example, the `Lab` class is a subclass of the `Dog` class, which is itself a subclass of the `Animal` class. Therefore, the `issubclass()` function returns True when called with `Lab` and `Animal` as arguments, and also when called with `Lab` and `Dog` as arguments.  
+You can also use the `isinstance()` function to check if an object is an instance of a particular class or a subclass of that class. For example:  
+```
+dog = Lab("Daisy", "Yellow")
+
+print(isinstance(dog, Lab))  # Output: True
+print(isinstance(dog, Dog))  # Output: True
+print(isinstance(dog, Animal))  # Output: True
+print(isinstance(dog, object))  # Output: True
+
+```  
+In this example, the `dog` object is an instance of the `Lab` class, which is a subclass of the `Dog` and `Animal` classes. Therefore, the `isinstance()` function returns True when called with `dog` and any of these classes as arguments.
