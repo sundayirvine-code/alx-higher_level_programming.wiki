@@ -519,4 +519,45 @@ obj = D()
 obj.method()  # Output: "Method from class B"
 
 ```
-In this example, the `D` class inherits from both the `B` and `C` classes, which both override the method method of the `A` class. The MRO of the `D` class is `[D, B, C, A]`, so the method `method` of the `B` class is called, rather than the method `method` of the `C` class.
+In this example, the `D` class inherits from both the `B` and `C` classes, which both override the method method of the `A` class. The MRO of the `D` class is `[D, B, C, A]`, so the method `method` of the `B` class is called, rather than the method `method` of the `C` class.  
+
+### POLYMORPHISM  
+Polymorphism refers to the ability of a single function or method to behave differently based on the objects its called on.  
+For example, suppose you have a base class `Shape` and derived classes `Circle`, `Square`, and `Triangle`. You could define a method `area` in the `Shape` class that calculates the area of the shape, and then define the method in each of the derived classes to calculate the area of the specific shape.  
+Then, you could create a list of shapes and call the `area` method on each of them, and the method would behave differently depending on the type of shape it is called on.  
+Example:  
+```
+class Shape:
+    def area(self):
+        pass
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius * self.radius
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+
+class Triangle(Shape):
+    def __init__(self, base, height):
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return 0.5 * self.base * self.height
+
+# create a list of shapes
+shapes = [Circle(5), Square(10), Triangle(5, 7)]
+
+# call the area method on each shape
+for shape in shapes:
+    print(shape.area())
+```  
+
