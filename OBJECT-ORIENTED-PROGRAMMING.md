@@ -4,7 +4,7 @@ It's a programming paradigm that uses objects and classes in programming.
 The main concept of OOP is to bind data and the functions that work with that 
 data together as a single unit so that no other part of the code can access this data.  
 
-### Basic concepts of OOP in Python:
+### BASIC CONCEPTS:
  - `Class`: A class is a template for creating objects. It contains methods and attributes  
 that define the behavior of the objects created from the class.  
  - `Object`: An object is an instance of a class. It's a real world entity that has attributes  
@@ -19,7 +19,7 @@ and behaviors. Objects can store data using ordinary variables that belong to th
 
 These terminology help to differenciate between Independent functions and variables and those that belong to a class or object.    
 
-### Class creation
+### CLASS CREATION
 To create a class in Python, you use the `class` keyword followed by the name of the class and a colon. The class definition should be indented, and the methods and attributes of the class should be defined inside the class definition.(Body of the class)  
 ```
 class Dog:
@@ -38,9 +38,9 @@ dog2 = Dog("Buddy", "Poodle")
 ```
 This creates two `Dog` objects, `dog1` and `dog2` with attributes `name` and `breed` set to "Fido" and "Labrador" for `dog1`, and "Buddy" and "Poodle" for `dog2`.  
 
-### Types of attributes  
+## TYPES OF ATTRIBUTES  
 In OOP, an attribute is avariable defined inside a class. It is used to store information about the object. There are two types of attributes.  
-#### 1. Instance Attributes  
+#### 1. INSTANCE ATTRIBUTES 
 variables that are unique to each instance(object) of a class. alsocalled `object variables`.  
 They are defined inside the constructor method (`__init__`) and are used to store information that is specific to each object. For example, if you have a Person class, each person object might have a unique name and age, which would be stored as instance attributes.  
 ```
@@ -54,7 +54,7 @@ p2 = Person("Bob", 35)
 ```
 In this example, `name` and `age` are instance attributes of the `Person class`. The `name` attribute of p1 is "Alice" and the `age` attribute is 30, while the `name` attribute of p2 is "Bob" and the `age` attribute is 35.  
 
-#### 2. Class Attributes  
+#### 2. CLASS ATTRIBUTES 
 also called class variables.  
 They are variables that are shared by all instances of a class.  
 They are defined outside the constructor method and are the same for all objects.  
@@ -76,7 +76,7 @@ c2 = Car(2015)
 In this example, `make` and `model` are class attributes of the `Car class`, and `year` is an instance attribute. The `make` and `model` attributes are shared by all Car objects, while the `year` attribute is unique to each object.  
 
 
-### Public Instance variables
+### PUBLIC INSTANCE VARIABLES
  In Python, instance variables are considered public by default, which means they can be accessed and modified from outside the class.  
  ```
  class Person:
@@ -90,7 +90,7 @@ print(person.name)  # prints "John"
 ```
 They don't have any special prefixes or suffixes. These instance variables can be accessed or modified from outside the `Person` class using the dot notation.
 
-### Private Instance Variables  
+### PRIVATE INSTANCE VARIABLES  
 Instance variables are variables that are associated with an instace of a class. In python you can make an instance variable private by adding a double underscore prefix to its name. This is the convention used to indicate that the instance variable should not be directly accessed or modified from outside the class.  
 Example:  
 ```
@@ -112,7 +112,7 @@ print(person._Person__name)  # prints "John"
 
 Although it's possible to access private instance variables using the `_classname__variablename` notation, it's generally considered bad practice to do so. Private instance variables are meant to be an implementation detail of the class and should not be accessed or modified directly from outside the class.
 
-### Private class variable  
+### PRIVATE CLASS VARIABLES 
  class variables are variables that are associated with a class and are shared among all instances of the class.   In Python, you can make a class variable private by adding a double underscore prefix to its name. This is a convention used to indicate that the class variable should not be directly accessed or modified from outside the class.  
 Example:  
 ```
@@ -131,11 +131,11 @@ print(Person.__total_count)  # this will raise an AttributeError
 
 ```
 
-### Public class variables 
+### PUBLIC CLASS VARIABLES
 In Python, class variables are considered public by default, which means they can be accessed and modified from outside the class.  
 
 
-### The Self  
+### THE SELF  
 Class methods have one specific difference from ordinary functions. They have an extra first argument that has to be added to the beginning of the parameter list. But you do not give a value for this parameter when you call the method. Python will provide it.  
 It is a special variable that refers to the current instance of a class. It is used to access the attributes and methods of the current object from within the class. by convention it is called `self` but you could call it anything.
 Example:  
@@ -166,17 +166,17 @@ Dog.__init__(dog1, name, breed)
 ```
 The `self` argument is not specified when calling the method, but it is automatically passed to the method when it is called.  
 
-### Method Types  
+## METHOD TYPES  
 In object-oriented programming (OOP), a method is a function that is defined inside a class. It is used to perform some action or calculation on the object. There are several types of methods in OOP, including instance methods, class methods, and static methods.  
 
-#### 1. Instance methods  
+#### 1. INSTANCE METHODS  
 These are functions that operate on a specific instance of a class.  
 They are defined inside the class definition and and take `self` as an argument which refers to the current instace of the object.  
 
-#### 2. Class methods.  
+#### 2. CLASS METHODS  
 These are functions that operate on the class itself rather than on a specific instance of the class. They are defined using the `@classmethod` decorator and they take `cls` as the first argument which refers to the class itself.  
 
-#### 3. Static methods  
+#### 3. STATIC METHODS 
 These are functions that are associated with a class, but they do not operate on the class or on the instance of the class. They are defined using the `@staticmethod` decorator and they do not take any special arguments.  
 
 Example:  
@@ -206,10 +206,10 @@ class Dog:
 N/B: You must refer to the variables and methods of the same object using the `self` only. This is called `attribute reference`.  
 
 
-### Public methods  
+### PUBLIC METHODS
 In Python, methods are considered public by default, which means they can be called from outside the class.  
 
-### Private methods  
+### PRIVATE METHODS  
 In Python, you can make a method private by adding a double underscore prefix to its name. This is a convention used to indicate that the method should not be directly called from outside the class.  
  Private methods are meant to be an implementation detail of the class and you should use public methods to access and modify private methods.  
 Example:  
@@ -237,7 +237,7 @@ In the example above, the `__increment_age` method is private and can only be ca
 By using public methods to access and modify private methods, you can encapsulate the implementation details of the class and provide a more intuitive and user-friendly interface to the users of the class.  
 
 
-### Magic methods  
+### MAGIC METHODS  
 These are special methods in Python that are used to implement operator overloading.  
 They are called "magic methods" because they are not visible to the user, but they are called begind the scenes to perform certain actions.  
 Magic methods are defined with a double underscore prefix and a double underscore suffix, such as `__init__` or `__add__`. They are used to define the behavior of certain operators, such as the `+ `operator or the `[]` operator, when they are applied to objects of a class.  
@@ -292,7 +292,7 @@ print(str(v6))
 # x = 2 and y = 4
 ```  
 
-### Setters and Getters  
+### SETTERS AND GETTERS  
 A setter is a method that updates the value of an instance variable.  
 A getter is a method that retrieves the value of an instance variable.  
 setters and getters are used to give you more control over how instance variables are accessed and modified.  
@@ -364,7 +364,7 @@ print(name)  # prints "Jane"
 
 ```  
 
-### Inheritance
+### INHERITANCE
 One of the major benefits of OOP is the reuse of code and one of the ways this is achieved is through the inheritance mechanism.   
 Inheritance is a way to define a new class that is a modified version of an existing class.  
 The new class is called a `subclass` and the existing class is called the `superclass` or `baseclass`.  
@@ -470,7 +470,7 @@ print(isinstance(dog, object))  # Output: True
 In this example, the `dog` object is an instance of the `Lab` class, which is a subclass of the `Dog` and `Animal` classes. Therefore, the `isinstance()` function returns True when called with `dog` and any of these classes as arguments.  
 
 
-### Multiple Inheritance  
+### MULTIPLE INHERITANCE  
 In Python, multiple inheritance is a way to define a class that inherits characteristics from multiple superclasses.  
 This means that the subclass has access to all attributes and methods of all its superclasses.  '
 Example:  
@@ -496,7 +496,7 @@ obj.method3()  # Output: "Method 3 from class C"
 In this example, the `C` class inherits from both the `A` and `B` classes. It has access to all the methods of both superclasses, as well as an additional method called `method3` that is unique to the `C` class.  
 Multiple inheritance can be useful in certain situations, but it can also be complex and can lead to ambiguities if not used carefully. For example, if both superclasses have a method with the same name, it's not clear which method the subclass should inherit. To avoid these ambiguities, Python uses the `C3 algorithm` to determine the `method resolution order (MRO)` of a class, which specifies the order in which methods are inherited from multiple superclasses.  
 
-### Method resolution order (MRO)  
+### METHOD RESOLUTION ORDER (MRO)  
 When a class inherits from multiple superclasses, it's important to define a method resolution order (MRO) to determine the order in which methods are inherited. In Python, the MRO is determined using the `C3 algorithm`, which ensures that a subclass always appears before its superclasses in the MRO.  
 Example:  
 ```
@@ -560,4 +560,38 @@ shapes = [Circle(5), Square(10), Triangle(5, 7)]
 for shape in shapes:
     print(shape.area())
 ```  
+Another way that polymorphism can be implemented in Python is through the use of `duck typing`. In Python, an object is considered "duck-typed" if it has the required methods or attributes, regardless of its actual type.  
+```
+class Dog:
+    def __init__(self, name):
+        self.name = name
 
+    def speak(self):
+        return "Woof!"
+
+class Cat:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "Meow!"
+
+def make_sound(animal):
+    if hasattr(animal, "name") and callable(getattr(animal, "speak")):
+        print(f"{animal.name} says {animal.speak()}")
+    else:
+        raise TypeError("Invalid animal object")
+
+dog = Dog("Buddy")
+cat = Cat("Fluffy")
+
+make_sound(dog)
+make_sound(cat)
+
+```  
+output:  
+```
+Buddy says Woof!
+Fluffy says Meow!
+```
+In this example, the `make_sound` function expects an object that has a `name` attribute and a `speak` method. It uses the `hasattr` function to check if the object has these attributes, and the `callable` function to check if the `speak` attribute is a method. If both of these checks pass, it prints out a message with the name of the animal and the sound it makes.
