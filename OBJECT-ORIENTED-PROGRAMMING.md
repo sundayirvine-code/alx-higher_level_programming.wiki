@@ -362,5 +362,80 @@ person.name = "Jane"
 name = person.name
 print(name)  # prints "Jane"
 
+```  
+
+### Inheritance
+One of the major benefits of OOP is the reuse of code and one of the ways this is achieved is through the inheritance mechanism.   
+Inheritance is a way to define a new class that is a modified version of an existing class.  
+The new class is called a `subclass` and the existing class is called the `superclass` or `baseclass`.  
+The `subclass` inherits characteristics from the `superclass` and can also have characteristics of its own.  
+Example:  
 ```
- 
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+class Lab(Dog):
+    def __init__(self, name, breed, coat_color):
+        super().__init__(name, breed)
+        self.coat_color = coat_color
+
+```
+The `lab` class is a subclass of the `Dog` class. It has all the attributes of a `Dog` as well as an additional attribute called `coat_color`.  
+The `Lab` class uses the `super()` function to call the `__init__` method of the `Dog` class which initializes the `name` and `breed` attributes.  
+you can create an instance of the `Lab` class like this:  
+```
+dog = Lab("Daisy", "Labrador", "Yellow")
+print(dog.name)  # Output: "Daisy"
+print(dog.breed)  # Output: "Labrador"
+print(dog.coat_color)  # Output: "Yellow"
+
+```  
+The `name` and `breed` attributes were inherited from the `Dog` class.  
+
+In Python, you can use inheritance to create a hierarchy of classes. A subclass can inherit from a superclass, and a subclass of that subclass can also inherit from the original superclass. This creates a tree-like structure, with the original superclass at the root and the subclasses branching out from it.  
+Example:  
+```
+class Animal:
+    def __init__(self, name, species):
+        self.name = name
+        self.species = species
+
+class Dog(Animal):
+    def __init__(self, name, breed, coat_color):
+        super().__init__(name, species="Dog")
+        self.breed = breed
+        self.coat_color = coat_color
+
+class Lab(Dog):
+    def __init__(self, name, coat_color, breed="Labrador"):
+        super().__init__(name, breed, coat_color)
+
+````  
+
+In this example, the `Lab` class is a subclass of the `Dog` class, which is itself a subclass of the `Animal` class. The `Lab` class inherits characteristics from both the `Dog` class and the `Animal` class.  
+```
+ dog = Lab("Daisy", "Yellow")
+print(dog.name)  # Output: "Daisy"
+print(dog.species)  # Output: "Dog"
+print(dog.breed)  # Output: "Labrador"
+print(dog.coat_color)  # Output: "Yellow"  
+
+```  
+In this example, the `Lab` object `dog` has the attributes `name`, `species`, `breed`, and `coat_color`.  
+The `name` and `specie`s attributes were inherited from the `Animal` class, and the `breed` and `coat_color` attributes were inherited from the Dog class.  
+You can also override methods from the superclass in the subclass. For example, you might want to define a different implementation of the `__str__` method for the `Lab` class:  
+```
+class Lab(Dog):
+    def __init__(self, name, coat_color, breed="Labrador"):
+        super().__init__(name, breed, coat_color)
+
+    def __str__(self):
+        return f"{self.name} is a {self.coat_color} {self.breed}"
+
+dog = Lab("Daisy", "Yellow")
+print(dog)  # Output: "Daisy is a Yellow Labrador"
+
+```   
+
