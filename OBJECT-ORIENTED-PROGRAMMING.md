@@ -467,4 +467,56 @@ print(isinstance(dog, Animal))  # Output: True
 print(isinstance(dog, object))  # Output: True
 
 ```  
-In this example, the `dog` object is an instance of the `Lab` class, which is a subclass of the `Dog` and `Animal` classes. Therefore, the `isinstance()` function returns True when called with `dog` and any of these classes as arguments.
+In this example, the `dog` object is an instance of the `Lab` class, which is a subclass of the `Dog` and `Animal` classes. Therefore, the `isinstance()` function returns True when called with `dog` and any of these classes as arguments.  
+
+
+### Multiple Inheritance  
+In Python, multiple inheritance is a way to define a class that inherits characteristics from multiple superclasses.  
+This means that the subclass has access to all attributes and methods of all its superclasses.  '
+Example:  
+```
+class A:
+    def method1(self):
+        print("Method 1 from class A")
+
+class B:
+    def method2(self):
+        print("Method 2 from class B")
+
+class C(A, B):
+    def method3(self):
+        print("Method 3 from class C")
+
+obj = C()
+obj.method1()  # Output: "Method 1 from class A"
+obj.method2()  # Output: "Method 2 from class B"
+obj.method3()  # Output: "Method 3 from class C"
+
+```   
+In this example, the `C` class inherits from both the `A` and `B` classes. It has access to all the methods of both superclasses, as well as an additional method called `method3` that is unique to the `C` class.  
+Multiple inheritance can be useful in certain situations, but it can also be complex and can lead to ambiguities if not used carefully. For example, if both superclasses have a method with the same name, it's not clear which method the subclass should inherit. To avoid these ambiguities, Python uses the `C3 algorithm` to determine the `method resolution order (MRO)` of a class, which specifies the order in which methods are inherited from multiple superclasses.  
+
+### Method resolution order (MRO)  
+When a class inherits from multiple superclasses, it's important to define a method resolution order (MRO) to determine the order in which methods are inherited. In Python, the MRO is determined using the `C3 algorithm`, which ensures that a subclass always appears before its superclasses in the MRO.  
+Example:  
+```
+class A:
+    def method(self):
+        print("Method from class A")
+
+class B(A):
+    def method(self):
+        print("Method from class B")
+
+class C(A):
+    def method(self):
+        print("Method from class C")
+
+class D(B, C):
+    pass
+
+obj = D()
+obj.method()  # Output: "Method from class B"
+
+```
+In this example, the `D` class inherits from both the `B` and `C` classes, which both override the method method of the `A` class. The MRO of the `D` class is `[D, B, C, A]`, so the method `method` of the `B` class is called, rather than the method `method` of the `C` class.
