@@ -40,7 +40,7 @@ This creates two `Dog` objects, `dog1` and `dog2` with attributes `name` and `br
 
 ### Types of attributes  
 In OOP, an attribute is avariable defined inside a class. It is used to store information about the object. There are two types of attributes.  
-1. Instance Attributes  
+#### 1. Instance Attributes  
 variables that are unique to each instance(object) of a class. alsocalled `object variables`.  
 They are defined inside the constructor method (`__init__`) and are used to store information that is specific to each object. For example, if you have a Person class, each person object might have a unique name and age, which would be stored as instance attributes.  
 ```
@@ -54,7 +54,7 @@ p2 = Person("Bob", 35)
 ```
 In this example, `name` and `age` are instance attributes of the `Person class`. The `name` attribute of p1 is "Alice" and the `age` attribute is 30, while the `name` attribute of p2 is "Bob" and the `age` attribute is 35.  
 
-2. Class Attributes  
+#### 2. Class Attributes  
 also called class variables.  
 They are variables that are shared by all instances of a class.  
 They are defined outside the constructor method and are the same for all objects.  
