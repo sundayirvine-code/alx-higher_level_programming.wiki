@@ -170,7 +170,7 @@ with open('file.txt', 'w') as f:
 ```
 In this example, the `flush()` method is used to ensure that any data remaining in the buffer is written to the file on disk, The `flush()` method is useful when you want to make sure that the data is written to the file immediately and also when you are working with large files and you don't want to wait for the buffer to be full before writing to the file. It also can be used when you want to make sure that the buffer is clear before continuing to execute the next commands. Using the method is not usually necessary when using the file object in the context of a `with` block, since the file is automatically flushed when the block is exited.
 
-### 3. FILE OBJECT ATTRIBUTES  
+### 2. FILE OBJECT ATTRIBUTES  
 In addition to the methods, file objects also have several attributes that provide information about the file. Here are some common file object attributes:
 
 - `name`: The name of the file.
@@ -190,3 +190,18 @@ with open('file.txt', 'r', encoding='utf-8') as f:
 ```
 It's important to note that the `newlines` attribute is set when you open the file in text mode and it contains various values like `'\r'`, `'\n'`, `'\r\n`' depending on the newline encoding used in the file. If you open a file in binary mode the attribute is set to None.  
 
+### 3. BINARY FILES  
+Binary files are files that contain non-text data, such as images, audio, or executable files. These types of files are not meant to be read or edited by humans, but they can be read and written by programs.   
+To read and write binary files in Python, you can use the `open()` function in binary mode by setting the mode parameter to `'rb'` for reading or `'wb'` for writing.  
+A Binary stream object has no `encoding` attribute  
+Since you opened the file in binary mode, the `read()` method takes the
+```
+with open('image.jpg', 'rb') as binary_file:
+    data = binary_file.read()
+    # do something with the data
+
+with open('image.jpg', 'wb') as binary_file:
+    binary_file.write(data)
+```
+Additionally, You can use different libraries like Pillow, OpenCV, scipy, to handle image, audio, and other types of binary files and perform different operations on them. These libraries provide high-level functions to read and write specific types of binary files and perform advanced operations on them.
+number of bytes to read, not the number of characters
