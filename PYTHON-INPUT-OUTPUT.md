@@ -1,3 +1,4 @@
+### 0. INTRO
 In Python, reading and writing files is relatively simple, thanks to the built-in `open()` function.  
 `open()` returns a file object, and is most commonly used with two positional arguments and one keyword argument:  
 syntax:  
@@ -65,7 +66,7 @@ It's also possible to open a file in "read and write" mode in binary mode by usi
 It is good practice to use the `with` keyword when dealing with file objects. The advantage is that the file is properly closed after its suite finishes, even if an exception is raised at some point. Using `with` is also much shorter than writing equivalent try - finally blocks:
 If you are not using the `with` keyword, then you should call `f.close()` to the file and immediatley free up any system resources used by it.  
 N/B:  
- Calling f.write() without using the with keyword or calling f.close() might result in the arguments of f.write() not being completely written to the disk, even if the program exits successfully.  
+ Calling `f.write()` without using the `with` keyword or calling `f.close()` might result in the arguments of `f.write()` not being completely written to the disk, even if the program exits successfully.  
 After a file is closed either by the `with` keyword or `f.close()`, attempts to use the file object will fail.
 ```
 f.close()
@@ -74,3 +75,13 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 ValueError: I/O operation on closed file.
 ```
+
+### 1. FILE OBJECT METHODS  
+In Python, a file object is an object that represents an open file. Once you have a file object, you can use various methods to interact with the file. Here are some common file object methods:  
+`read(size)`  
+```
+with open('file.txt', 'r') as f:
+    data = f.read(10) # Reads first 10 bytes
+    print(data)
+```  
+In this example, the read(10) method reads the first 10 bytes of the file and stores it in the data variable, then it is printed using the print() method. If size is not specified the method reads the whole file.
