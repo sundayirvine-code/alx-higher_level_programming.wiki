@@ -205,3 +205,37 @@ with open('image.jpg', 'wb') as binary_file:
 ```
 Additionally, You can use different libraries like Pillow, OpenCV, scipy, to handle image, audio, and other types of binary files and perform different operations on them. These libraries provide high-level functions to read and write specific types of binary files and perform advanced operations on them.
 number of bytes to read, not the number of characters
+
+### 4. THE OS MODULE  
+The `os` module in Python provides a way to interact with the operating system, including working with files and directories. The module provides functions for working with file paths, creating and deleting directories, renaming and deleting files, and other file-related tasks.
+
+Here are a few examples of how you can use the os module to work with files:
+
+- `os.rename(src, dst)`: renames the file or directory `src` to `dst`.
+
+- `os.remove(path)`: deletes the file at the specified path.
+
+- `os.mkdir(path)`: creates a new directory at the specified path.
+
+- `os.rmdir(path)`: deletes the directory at the specified path.
+
+- `os.listdir(path)`: returns a list of the files and directories in the specified directory.
+
+- `os.path.exists(path)`: returns True if the specified path exists and False otherwise.
+```
+import os
+
+os.rename('old_file.txt', 'new_file.txt')
+os.remove('file_to_delete.txt')
+os.mkdir('new_directory')
+os.rmdir('directory_to_delete')
+
+files_and_dirs = os.listdir('.') # list the current directory
+for file_or_dir in files_and_dirs:
+    print(file_or_dir)
+
+if os.path.exists('existing_file.txt'):
+    print('File exists')
+else:
+    print('File does not exist')
+```
