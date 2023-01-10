@@ -84,4 +84,77 @@ with open('file.txt', 'r') as f:
     data = f.read(10) # Reads first 10 bytes
     print(data)
 ```  
-In this example, the read(10) method reads the first 10 bytes of the file and stores it in the data variable, then it is printed using the print() method. If size is not specified the method reads the whole file.
+In this example, the `read(10)` method reads the first 10 bytes of the file and stores it in the `data` variable, then it is printed using the `print()` method. If size is not specified the method reads the whole file.  
+`readline()`:   
+```
+with open('file.txt', 'r') as f:
+    line = f.readline()
+    print(line)
+```  
+In this example, the `readline()` method reads one line of the file and stores it in the `line` variable, then it is printed using the `print()` method.  
+`readlines()`:  
+```
+with open('file.txt', 'r') as f:
+    lines = f.readlines()
+    for l in lines:
+        print(l)
+```  
+In this example, the `readlines()` method reads all lines of the file and stores it in the `lines` variable as a list, then it iterates over the list and prints each line using the `print()` method.
+
+`write(string)`:  
+```
+with open('file.txt', 'w') as f:
+    f.write("Some data to be written")
+```
+In this example, the `write()` method is used to write the string "Some data to be written" to the file. The `open('file.txt', 'w') `opens the file for writing. The method returns the number of characters written.  
+Other types of objects need to be converted – either to a string (in text mode) or a bytes object (in binary mode) – before writing them:  
+```
+value = ('the answer', 42)
+s = str(value)  # convert the tuple to string
+num = f.write(s)
+print(num)
+#18
+```  
+`writelines(list)`:
+```
+data = ["line1\n", "line2\n", "line3\n"]
+with open('file.txt', 'w') as f:
+    f.writelines(data)
+```  
+In this example, the `writelines()` method is used to write a list of strings to a file in a single call.  
+
+`seek(offset[, whence])`:  
+```
+with open('file.txt', 'r') as f:
+    print(f.read(10)) # read first 10 bytes
+    f.seek(10) # set position to 10
+    print(f.read(10)) # read next 10 bytes
+    f.seek(0, 0) # set position to 0,0 (beginning of the file)
+    print(f.read(5)) # read next 5 bytes
+```
+the `f.seek(10)` sets the file's current position. 
+The position is computed by adding `offset` to a reference point; the reference point is selected by the `whence` argument(optional). A whence value of 0 measures from the beginning of the file, 1 uses the current file position, and 2 uses the end of the file as the reference point. whence can be omitted and defaults to 0, using the beginning of the file as the reference point. 
+`f.seek(-3, 2)  # Go to the 3rd byte before the end`
+`tell()`:  
+```
+with open('file.txt', 'r') as f:
+    f.seek(10)
+    print(f.tell())
+```  
+The `f.seek(10)` sets the file's current position to 10 and `f.tell()` method returns the file's current position, in this case 10. This integer represents number of bytes. 
+
+`close()`:  
+```
+f = open('file.txt', 'r')
+data = f.read()
+f.close()
+```  
+In this example, the file is opened using the `open()` function and the file object is stored in the `f` variable, then the file is read using the `read()` method and the `close()` method is used to close the file. Once the file is closed, file object methods can no longer be used and the file is closed, so you will not be able to read or write to it.  
+
+`flush()`:  
+```
+with open('file.txt', 'w') as f:
+    f.write('some data')
+    f.flush()
+```
+In this example, the `flush()` method is used to ensure that any data remaining in the buffer is written to the file on disk, The `flush()` method is useful when you want to make sure that the data is written to the file immediately and also when you are working with large files and you don't want to wait for the buffer to be full before writing to the file. It also can be used when you want to make sure that the buffer is clear before continuing to execute the next commands. Using the method is not usually necessary when using the file object in the context of a `with` block, since the file is automatically flushed when the block is exited.
