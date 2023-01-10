@@ -4,7 +4,7 @@ syntax:
 `open(file_name, mode, encoding=None)`  
 - `file_name` is a string that specifies the name of the file to be opened.  
 - `mode` is an optional string that specifies the mode in which the file is opened. The mode can be:  
-   -'r': for reading (default)
+   - 'r': for reading (default)
    - 'w': for writing (overwrites the file or creates it if it does not exist)
    - 'a': for appending to the file (creates the file if it does not exist)
    - 'x': for creating and writing to a new file (raises an error if the file already exists)
