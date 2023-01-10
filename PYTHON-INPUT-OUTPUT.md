@@ -10,7 +10,9 @@ syntax:
 with open('file.txt', 'r') as f:
     data = f.read()
     print(data)
-```
+```  
+Python does not consider reading past end-of-file to be an error; it simply returns an empty string.
+
    - 'r+': opens a file for both reading a nd writing
 ```
 with open('file.txt', 'r+') as f:
@@ -86,7 +88,11 @@ with open('file.txt', 'r') as f:
     data = f.read(10) # Reads first 10 bytes
     print(data)
 ```  
-In this example, the `read(10)` method reads the first 10 bytes of the file and stores it in the `data` variable, then it is printed using the `print()` method. If size is not specified the method reads the whole file.  
+The `read(10)` method reads the first 10 bytes of the file and stores it in the `data` variable, then it is printed using the `print()` method. If size is not specified the method reads the whole file.  
+The `read()` method counts characters. English characters require one byte each but other languages like Chinese need more bytes for a single character.  
+Trying to read a character from the middle will fail with a
+`UnicodeDecodeError`.  
+
 `readline()`:   
 ```
 with open('file.txt', 'r') as f:
@@ -94,6 +100,8 @@ with open('file.txt', 'r') as f:
     print(line)
 ```  
 In this example, the `readline()` method reads one line of the file and stores it in the `line` variable, then it is printed using the `print()` method.  
+Text files can use several different characters to mark the end of a line. Every operating system has its own convention. Some use a carriage return character `\r`, others use a line feed character `\n`, and some use both characters `\r\n` at the end of every line.   
+Python handles line endings automatically by default. ython will figure out which kind of line ending the text file uses and and it will all Just Work
 `readlines()`:  
 ```
 with open('file.txt', 'r') as f:
@@ -143,7 +151,8 @@ with open('file.txt', 'r') as f:
     f.seek(10)
     print(f.tell())
 ```  
-The `f.seek(10)` sets the file's current position to 10 and `f.tell()` method returns the file's current position, in this case 10. This integer represents number of bytes. 
+The `f.seek(10)` sets the file's current position to 10 and `f.tell()` method returns the file's current position, in this case 10. This integer represents number of bytes.  
+The `seek()` and `tell()` methods always count bytes.  
 
 `close()`:  
 ```
@@ -151,7 +160,7 @@ f = open('file.txt', 'r')
 data = f.read()
 f.close()
 ```  
-In this example, the file is opened using the `open()` function and the file object is stored in the `f` variable, then the file is read using the `read()` method and the `close()` method is used to close the file. Once the file is closed, file object methods can no longer be used and the file is closed, so you will not be able to read or write to it.  
+The file is opened using the `open()` function and the file object is stored in the `f` variable, then the file is read using the `read()` method and the `close()` method is used to close the file. Once the file is closed, file object methods can no longer be used and the file is closed, so you will not be able to read or write to it.  
 
 `flush()`:  
 ```
@@ -179,4 +188,5 @@ with open('file.txt', 'r', encoding='utf-8') as f:
     print("File encoding:", f.encoding) #'utf-8' 
     print("File newlines:", f.newlines)
 ```
-It's important to note that the `newlines` attribute is set when you open the file in text mode and it containS various values like `'\r'`, `'\n'`, `'\r\n`' depending on the newline encoding used in the file. If you open a file in binary mode the attribute is set to None.
+It's important to note that the `newlines` attribute is set when you open the file in text mode and it contains various values like `'\r'`, `'\n'`, `'\r\n`' depending on the newline encoding used in the file. If you open a file in binary mode the attribute is set to None.  
+
