@@ -50,8 +50,27 @@ with open('file.txt', 'rt', encoding='utf-8') as f:
     print(data)
 ```
 
-- `encoding` specifie the character encoding of the file. This determine how the file's contents are interpreted as characters. If the file encoding is not specified, the default encoding is usually `UTF-8`. Other encodings include `ASCII`, `UTF-16` and `Windows-1252`.  
+- `encoding` specifies the character encoding of the file. This determine how the file's contents are interpreted as characters. If the file encoding is not specified, the default encoding is usually `UTF-8`. Other encodings include `ASCII`, `UTF-16` and `Windows-1252`.  
 ```
 f = open('workfile', 'w', encoding="utf-8")
 ```
-When working with text files, it's also possible to run into encoding errors when opening or reading a file if the file's character encoding is not correctly specified. For example, if a file is encoded in `utf-8` and you try to open it using `Windows-1252`, you will run into encoding errors. 
+When working with text files, it's also possible to run into encoding errors when opening or reading a file if the file's character encoding is not correctly specified. For example, if a file is encoded in `utf-8` and you try to open it using `Windows-1252`, you will run into encoding errors.
+  
+The `f.read()` method is used to read the contents of the file, which is then stored in a variable. Then the `print(data)` is used to display the contents of the file.  
+The `f.seek(0)` method is used to set the file position to the beginning of the file, this is done to be able to write on the first byte of the file. If you don't set the file position to the beginning of the file, any new data you write will be added to the end of the file.  
+Then `f.write("Modified data")` method is used to write the string "Modified data" to the file. The new data overwrite the previous content of the file.
+
+It's also possible to open a file in "read and write" mode in binary mode by using 'rb+'  
+
+It is good practice to use the `with` keyword when dealing with file objects. The advantage is that the file is properly closed after its suite finishes, even if an exception is raised at some point. Using `with` is also much shorter than writing equivalent try - finally blocks:
+If you are not using the `with` keyword, then you should call `f.close()` to the file and immediatley free up any system resources used by it.  
+N/B:  
+ Calling f.write() without using the with keyword or calling f.close() might result in the arguments of f.write() not being completely written to the disk, even if the program exits successfully.  
+After a file is closed either by the `with` keyword or `f.close()`, attempts to use the file object will fail.
+```
+f.close()
+f.read()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: I/O operation on closed file.
+```
