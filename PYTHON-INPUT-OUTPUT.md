@@ -51,11 +51,13 @@ with open('file.txt', 'rt', encoding='utf-8') as f:
     print(data)
 ```
 
-- `encoding` specifies the character encoding of the file. This determine how the file's contents are interpreted as characters. If the file encoding is not specified, the default encoding is usually `UTF-8`. Other encodings include `ASCII`, `UTF-16` and `Windows-1252`.  
+- `encoding` specifies the character encoding of the file. This determine how the file's contents are interpreted as characters. If the file encoding is not specified, the default encoding is usually `UTF-8`. Other encodings include `ASCII`, `UTF-16` and `Windows-1252`.    
+A string is a sequence of Unicode characters. But a file on disk is a sequence of bytes. Python converts the sequence of bytes into a sequence of Unicode characters(strings) by decoding the bytes using a specific character encoding algorithm. 
 ```
 f = open('workfile', 'w', encoding="utf-8")
 ```
-When working with text files, it's also possible to run into encoding errors when opening or reading a file if the file's character encoding is not correctly specified. For example, if a file is encoded in `utf-8` and you try to open it using `Windows-1252`, you will run into encoding errors.
+When working with text files, it's also possible to run into encoding errors(`UnicodeDecodeError`) when opening or reading a file if the file's character encoding is not correctly specified. For example, if a file is encoded in `utf-8` and you try to open it using `Windows-1252`, you will run into encoding errors.  
+The default encoding is platform-dependent,
   
 The `f.read()` method is used to read the contents of the file, which is then stored in a variable. Then the `print(data)` is used to display the contents of the file.  
 The `f.seek(0)` method is used to set the file position to the beginning of the file, this is done to be able to write on the first byte of the file. If you don't set the file position to the beginning of the file, any new data you write will be added to the end of the file.  
@@ -158,3 +160,23 @@ with open('file.txt', 'w') as f:
     f.flush()
 ```
 In this example, the `flush()` method is used to ensure that any data remaining in the buffer is written to the file on disk, The `flush()` method is useful when you want to make sure that the data is written to the file immediately and also when you are working with large files and you don't want to wait for the buffer to be full before writing to the file. It also can be used when you want to make sure that the buffer is clear before continuing to execute the next commands. Using the method is not usually necessary when using the file object in the context of a `with` block, since the file is automatically flushed when the block is exited.
+
+### 3. FILE OBJECT ATTRIBUTES  
+In addition to the methods, file objects also have several attributes that provide information about the file. Here are some common file object attributes:
+
+- `name`: The name of the file.
+- `mode`: The mode in which the file was opened.
+- `closed`: Whether or not the file is closed.
+- `encoding`: The encoding used to open the file.
+- `newlines`: Indicates the newline mode used when the file was opened. It is set to None if no newlines have been encountered.
+
+Here's an example of how to use some of these attributes:
+```
+with open('file.txt', 'r', encoding='utf-8') as f:
+    print("File name:", f.name) #'file.txt'
+    print("File mode:", f.mode) #'r'
+    print("File closed:", f.closed) # False
+    print("File encoding:", f.encoding) #'utf-8' 
+    print("File newlines:", f.newlines)
+```
+It's important to note that the `newlines` attribute is set when you open the file in text mode and it containS various values like `'\r'`, `'\n'`, `'\r\n`' depending on the newline encoding used in the file. If you open a file in binary mode the attribute is set to None.
