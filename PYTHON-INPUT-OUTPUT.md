@@ -1,4 +1,10 @@
 ### 0. INTRO
+A file is a container that stores information. Files can take different forms depending on the user requirements like data files, text files, program executable files etc.  computer processes these files by translating them into 0s and 1s.  
+Every file contains three main parts: 
+- Header: This contains information about the file i.e. file name, file type, file size etc.
+- Data: This is the actual information/content stored in the file.
+- End of file: This is a special character that marks the end of the file.  
+Also, in a file, a new line character marks the end of a line or start of a new line.
 In Python, reading and writing files is relatively simple, thanks to the built-in `open()` function.  
 `open()` returns a file object, and is most commonly used with two positional arguments and one keyword argument:  
 syntax:  
