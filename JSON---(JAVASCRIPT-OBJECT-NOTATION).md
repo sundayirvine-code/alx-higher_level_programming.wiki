@@ -158,4 +158,32 @@ x = {
 with open("file.json", "w") as outfile:
     json.dump(x, outfile, indent=4)
 ```
-It's important to note that when you set indent to a positive value, the json output will be more readable, but also larger in size. It can be useful when the json will be read mostly by humans, and it's important to understand the structure of the json data, while it can be a drawback when the json needs to be transmitted or stored.
+It's important to note that when you set indent to a positive value, the json output will be more readable, but also larger in size. It can be useful when the json will be read mostly by humans, and it's important to understand the structure of the json data, while it can be a drawback when the json needs to be transmitted or stored.  
+
+### 5. OTHER METHODS  
+- `json.JSONEncoder`:  An extensible JSON encoder for Python data structures.  
+he json.JSONEncoder class in Python's standard library provides a way to customize the behavior of the json.dumps() method. It allows you to define custom encoding logic for specific data types, or to change the way that built-in data types are encoded.
+
+By default, the json.dumps() method will call the JSONEncoder's default() method to encode any object that is not one of the built-in JSON data types (such as numbers, strings, booleans, lists, and dictionaries). The default() method is defined to raise a TypeError, so if you want to encode a custom data type, you'll need to either define a custom JSONEncoder subclass or pass an instance of one as the cls parameter to json.dumps().
+
+Here's an example of how to use a custom JSONEncoder subclass to encode a Python datetime object:  
+```
+import json
+from datetime import datetime
+
+class DatetimeEncoder(json.JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, datetime):
+            return obj.isoformat()
+        return super().default(obj)
+
+x = {
+    "created_at": datetime.now()
+}
+
+y = json.dumps(x, cls=DatetimeEncoder)
+print(y)
+```
+In this example, a new class DatetimeEncoder is created by subclassing json.JSONEncoder, and the default() method is overridden to check if the object being encoded is an instance of datetime, in that case it returns the isoformat representation of the datetime, otherwise it falls back to the default behavior of the JSONEncoder class.
+
+In this way, when you pass an instance of this class to the cls parameter of json.dumps() method, it will use the custom default method to encode the datetime object, otherwise it will fallback to the default JSONEncoder class.
