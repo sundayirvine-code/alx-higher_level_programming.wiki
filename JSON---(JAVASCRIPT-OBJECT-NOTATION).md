@@ -87,3 +87,75 @@ except FileNotFoundError as e:
 except Exception as e:
     print(f"An unexpected error occurred: {e}")
 ```  
+
+### 4. SEPARATORS, SORTKEYS AND INDET  
+The `json.dumps()` method in Python's standard library allows you to specify several parameters to customize the behavior of the serialization process.  
+- The `separators` parameter allows you to specify the separator characters to use between items in the JSON output. By default, `json.dumps()` uses a comma to separate items in an array and a colon to separate keys from values in an object.   
+You can use the `separators` parameter to specify different separator characters.  
+You can use the separators parameter to remove the whitespaces from the output, which can be useful for creating more compact JSON strings.  
+```
+import json
+
+x = {
+  "name": "John",
+  "age": 30,
+  "city": "New York"
+}
+
+y = json.dumps(x, separators=(',', ':'))
+print(y)
+```
+
+- The `sort_keys` parameter allows you to specify whether the keys in the JSON output should be sorted. By default, the keys in the JSON output will be in the same order as they appear in the original Python object. If you set `sort_keys` to `True`, the keys will be sorted alphabetically.  
+```
+import json
+
+x = {
+  "name": "John",
+  "age": 30,
+  "city": "New York"
+}
+
+y = json.dumps(x, sort_keys=True)
+print(y)
+```  
+
+By default, `json.dump()` uses the same parameters as `json.dumps()` so you can use these parameters in the same way when writing json to a file.  
+
+- The `indent` parameter is used to customize the format of the output JSON. This parameter controls the number of spaces to use for indentation, similar to the way python uses indentation to format the code.  
+When you set indent to a positive integer, the JSON output will be formatted with that many spaces of indentation for each level of nesting. By default indent is not set and json output is not formatted.  
+```
+import json
+
+x = {
+  "name": "John",
+  "age": 30,
+  "city": "New York",
+  "address": {
+    "street": "5th Ave",
+    "zipcode": "10019"
+  }
+}
+
+y = json.dumps(x, indent=4)
+print(y)
+```  
+The output will be formatted with 4 spaces of indentation for each level of nesting, making it more human-readable.  
+By default, json.dump() uses the same parameters as json.dumps(), so you can use this parameter in the same way when writing json to a file.  
+```
+import json
+
+x = {
+  "name": "John",
+  "age": 30,
+  "city": "New York",
+  "address": {
+    "street": "5th Ave",
+    "zipcode": "10019"
+  }
+}
+
+with open("file.json", "w") as outfile:
+    json.dump(x, outfile, indent=4)
+```
+It's important to note that when you set indent to a positive value, the json output will be more readable, but also larger in size. It can be useful when the json will be read mostly by humans, and it's important to understand the structure of the json data, while it can be a drawback when the json needs to be transmitted or stored.
