@@ -32,7 +32,7 @@ print(z)
 ```  
 
 ### 2. `json.load()` AND `json.dump()` METHODS  
-These functions are used to rad and write the json files directly.  
+These functions are used to read and write the json files directly.  
 ```
 import json
 
