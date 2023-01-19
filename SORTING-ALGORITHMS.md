@@ -43,5 +43,45 @@ Sorting algorithms can be classified by:
 
 
 ### COMPARISON OF ALGORITHMS  
-![SORT](https://user-images.githubusercontent.com/86722164/213532483-1f2d1b71-fa95-4670-aa24-c4e04e45e275.PNG)
+![SORT](https://user-images.githubusercontent.com/86722164/213532483-1f2d1b71-fa95-4670-aa24-c4e04e45e275.PNG)  
 
+
+### 1. SELECTION SORT  
+This is a simple and efficient sorting algorithm that works by repeatedly selecting the smallest or largest element from the unsorted portion of the list and moving it to the sorted portion of the list.  
+
+ALGORITHM  
+- Initialize a variable `min_idx` to location 0. This points to our minimum value.
+- Traverse the array to find the minimum element in the array.
+- If any element smaller than the value pointed to by `min_idx` is found, swap both values.
+- Increment `min_idx` to point to the next element.
+- Repeat until the array is sorted. 
+
+```
+'''
+PYTHON
+'''
+def selection_sort(arr):
+    for i in range(len(arr)):
+        '''Initialize a variable min_idx to location 0.This points to our minimum value.
+        '''
+        min_idx = 0
+
+        '''Traverse the array to find the minimum element in the array.'''
+        for j in range(min_idx + 1, len(arr)):
+            if arr[j] < arr[min_idx]:
+                # swap
+                arr[j], arr[min_idx] = arr[min_idx], arr[j]
+                '''Increment `min_idx` to point to the next element.'''
+                min_idx += 1
+
+def main():
+    arr = [6, 5, 4, 9, 8, 7, 3, 2, 1, 0]
+
+    print('before: ',arr)
+    selection_sort(arr)
+
+    print('after: ', arr)
+
+# call main
+main()
+```
