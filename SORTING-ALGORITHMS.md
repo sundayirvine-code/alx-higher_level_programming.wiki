@@ -62,16 +62,20 @@ PYTHON
 '''
 def selection_sort(arr):
     for i in range(len(arr)):
-        '''Initialize a variable min_idx to location 0.This points to our minimum value.
+        '''Initialize a variable min_idx to location 0.
+        This points to our minimum value.
         '''
         min_idx = 0
 
-        '''Traverse the array to find the minimum element in the array.'''
+        '''Traverse the array to find the
+        minimum element in the array.
+        '''
         for j in range(min_idx + 1, len(arr)):
             if arr[j] < arr[min_idx]:
                 # swap
                 arr[j], arr[min_idx] = arr[min_idx], arr[j]
-                '''Increment `min_idx` to point to the next element.'''
+                '''Increment `min_idx` to point to
+                the next element.'''
                 min_idx += 1
 
 def main():
