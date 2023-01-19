@@ -2,11 +2,14 @@
 A sorting algorithm is one that puts elements in a list into an order.  
 The most frequently used orders are:  
 - Numerical order  
-- Lexicographical order.
+- Lexicographical order.  
+
 These can either be ascending or descending.  
+ 
 Efficient sorting is important for optimizing the efficiency of other algorithms such as search and merge algorithms that require data to be in sorted lists.  
 Sorting is also useful for canonicalizing data and for producing human-readable output.  
 In Computer Science, canonicalization is the process of converting data that has more than one possible representation into a standard/ normal form  
+ 
 Formally , the output of any sorting algorithm must satisfy two conditions. 
 - The output must be in `monotonic` order. i.e. each element is no smaller/ larger than the previous element, according to the required order.  
 - The output is a permutation of the input. i.e. it is a reordering yet retaining all of the original elements.  
