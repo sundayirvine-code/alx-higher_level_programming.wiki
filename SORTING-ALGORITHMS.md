@@ -65,7 +65,20 @@ ALGORITHM
 Bubble sort is a simple sorting algorithm that repeatedly steps through the list to be sorted, compares each pair of adjacent items and swaps them if they are in the wrong order.  
 The pass trough the list is repeated until no swaps are needed, which indicates the list is sorted.  
 It has a time complexity of `O(n^2)` in the worst and average cases making it inefficient for large data sets.  
-However, it is simple to understand and implement. 
+However, it is simple to understand and implement.   
+
+#### ALGORITHM  
+- Define a function called `bubble_sort` that takes an integer array `arr` and an integer `n` as its parameters.
+- Initialize a variable called `flag` with the value of `n-1`.
+- Start an infinite loop.
+- Within the infinite loop, create a for loop that starts at index `0` and ends at `n-1`.
+- Within the for loop, define two variables called `current` and `nex` which are assigned the values of `arr[i]` and `arr[i+1]` respectively.
+- Compare `current` and `nex`: if `current` is greater than `nex`, swap them by assigning `arr[i]` the value of `nex` and `arr[i+1]` the value of current. Also, increment the value of `flag` by 1.
+If `current` is not greater than `nex`, decrement the value of `flag` by 1.
+- At the end of the for loop, check if the value of `flag` is equal to 0. If it is, break out of the infinite loop.
+- If the value of `flag` is not equal to 0, re-initialize the value of flag to n-1.
+- The function doesn't return anything
+ 
 #### C IMPLEMENTATION
 ```
 #include <stdio.h>
@@ -152,7 +165,6 @@ def bubble_sort(arr):
         # List not yet sorted
         flag = n - 1
 
-    return arr
 
 # Driver code to test above
 if __name__ == "__main__":
