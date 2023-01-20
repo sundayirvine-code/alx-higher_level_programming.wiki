@@ -60,3 +60,106 @@ ALGORITHM
 
 #### COMPLEXITY ANALYSIS
 
+
+### 2. BUBLE SORT  
+Bubble sort is a simple sorting algorithm that repeatedly steps through the list to be sorted, compares each pair of adjacent items and swaps them if they are in the wrong order.  
+The pass trough the list is repeated until no swaps are needed, which indicates the list is sorted.  
+It has a time complexity of `O(n^2)` in the worst and average cases making it inefficient for large data sets.  
+However, it is simple to understand and implement. 
+#### C IMPLEMENTATION
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+void bubble_sort(int arr[], int n) {
+    int flag = n - 1;
+
+    while (true) {
+        for (int i = 0; i < n - 1; i++) {
+            int current = arr[i];
+            int nex = arr[i + 1];
+
+            if (current > nex) {
+                arr[i] = nex;
+                arr[i + 1] = current;
+                flag += 1;
+            } else {
+                flag -= 1;
+            }
+        }
+        if (!flag) {
+            break;
+        }
+        flag = n - 1;
+    }
+}
+
+int main(void)
+{
+    int i;
+    int array[] = {1,2,3,10,4,5,6};
+
+
+    /*array length*/
+    int n = sizeof(array) / sizeof(array[0]);
+
+    /* print input array */
+    for(i = 0; i < n; i++)
+    {
+        printf("%d ", array[i]);
+    }
+    printf("\n");
+
+    bubble_sort(array, n);
+
+    /* print output array */
+    for(i = 0; i < n; i++)
+    {
+        printf("%d ", array[i]);
+    }
+    return (0);  
+}
+```
+#### PYTHON IMPLEMENTATION
+```
+def bubble_sort(arr):
+    # Array length
+    n = len(arr)
+    # checks if array is sorted
+    flag = n - 1
+
+    # Outer loop
+    while True:
+        # Inner loop
+        for i in range(n - 1):
+            current = arr[i]
+            nex = arr[i + 1]
+
+            if current > nex:
+                #swap
+                arr[i], arr[i + 1] = arr[i + 1], arr[i]
+                flag += 1
+
+            # No swap
+            else:
+                flag -= 1
+
+        # list is sorted
+        if not flag:
+            break
+
+        # List not yet sorted
+        flag = n - 1
+
+    return arr
+
+# Driver code to test above
+if __name__ == "__main__":
+  arr = [5, 1, 4, 55, 2, 8]
+  print('Before: ', arr)
+
+  bubble_sort(arr)
+
+  print('After: ', arr)
+``` 
