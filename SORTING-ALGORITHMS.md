@@ -176,4 +176,10 @@ if __name__ == "__main__":
   bubble_sort(arr)
 
   print('After: ', arr)
-``` 
+```  
+
+#### COMPLEXITY ANALYSIS  
+Worst and Average Case Time Complexity: O(N2). The worst case occurs when an array is reverse sorted.  
+Best Case Time Complexity: O(N). The best case occurs when an array is already sorted.  
+Auxiliary Space: O(1)  
+The bubble sort algorithm is stable.
