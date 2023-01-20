@@ -38,7 +38,7 @@ Sorting algorithms can be classified by:
 - Adaptability. 
   This determines whether the presortedness of input affects its runing time.  
 
--Online  
+- Online  
  online algorithms can sort a constant stream of input.
 
 
@@ -182,4 +182,23 @@ if __name__ == "__main__":
 Worst and Average Case Time Complexity: O(N2). The worst case occurs when an array is reverse sorted.  
 Best Case Time Complexity: O(N). The best case occurs when an array is already sorted.  
 Auxiliary Space: O(1)  
-The bubble sort algorithm is stable.
+The bubble sort algorithm is stable.  
+
+
+***
+
+### 3. INSERTION SORT
+It is a simple sorting algorithm that builds the final sorted list one item at a time.  
+It iterates through the list, and for each element, it compares it with the elements on its left and finds the correct position of that element.  
+It is efficient for small data sets and is also useful when the input array is almost sorted.  
+it has a time complexity of `O(n^2)` in the worst and average case.  
+
+#### ALGORITHM
+- Define a function called `insertion_sort` that takes an array `arr` as its parameter.
+- Assign the length of the array to a variable `n`.
+- Create a for loop that starts at index 1 and ends at `n-1`.
+- Within the for loop, assign the value of the loop index variable to a variable `j`.
+- Create a while loop that continues until `j` is 0.
+- Within the while loop, compare the current element at index `j` with the element at index `j-1`.
+- If the current element is less than the element at index `j-1`, swap them and decrement the value of `j` by 1.
+- If the current element is not less than the element at index `j-1`, break out of the while loop.
