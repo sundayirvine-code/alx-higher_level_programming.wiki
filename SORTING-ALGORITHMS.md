@@ -201,4 +201,75 @@ it has a time complexity of `O(n^2)` in the worst and average case.
 - Create a while loop that continues until `j` is 0.
 - Within the while loop, compare the current element at index `j` with the element at index `j-1`.
 - If the current element is less than the element at index `j-1`, swap them and decrement the value of `j` by 1.
-- If the current element is not less than the element at index `j-1`, break out of the while loop.
+- If the current element is not less than the element at index `j-1`, break out of the while loop.  
+
+#### PYTHON IMPLEMENTATION
+```
+def insertion_sort(arr):
+    n = len(arr)
+    for k in range(1, n):
+        j = k
+
+        while j:
+            if arr[j] < arr[j - 1]:
+                # swap
+                arr[j], arr[j - 1] = arr[j - 1], arr[j]
+                j -= 1
+            else:
+                break
+
+if __name__ == '__main__':
+    arr = [12, 11, 13, 5, 6]
+    print('Before: ', arr)
+    insertion_sort(arr)
+    print('After: ', arr)
+```  
+#### C IMPLEMENTATION
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+void insertion_sort(int arr[], int n) {
+    for (int k = 1; k < n; k++) {
+        int j = k;
+        while (j) {
+            if (arr[j] < arr[j - 1]) {
+                // swap
+                int temp = arr[j];
+                arr[j] = arr[j - 1];
+                arr[j - 1] = temp;
+                j -= 1;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+int main(void) {
+    int arr[] = { 12, 11, 13, 5, 6 };
+    
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    printf("Before: ");
+    for (int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+    printf("\n");
+
+    insertion_sort(arr, n);
+
+    printf("After: ");
+    for (int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+
+    return 0;
+}
+``` 
+
+#### COMPLEXITY ANALYSIS  
+Time Complexity: O(N^2) 
+Auxiliary Space: O(1)
+
+BOUNDARY CASES:  
+Insertion sort takes maximum time to sort if elements are sorted in reverse order. And it takes minimum time (Order of n) when elements are already sorted.   
+Insertion sort is a stable sorting algorithm.
