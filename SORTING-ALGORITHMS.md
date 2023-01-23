@@ -274,4 +274,111 @@ BOUNDARY CASES:
 Insertion sort takes maximum time to sort if elements are sorted in reverse order. And it takes minimum time (Order of n) when elements are already sorted.   
 Insertion sort is a stable sorting algorithm.  
 
-#### INSERTION SORT FOR SINGLY LINKED LIST  
+#### INSERTION SORT FOR DOUBLY LINKED LIST  
+##### PYTHON IMPLEMENTATION  
+```
+class Node:
+    def __init__(self, data):
+        self.prev = None
+        self.data = data
+        self.next = None
+
+class linked_list:
+    def __init__(self):
+        self.head = None
+
+    def add_node_end(self, data):
+        '''add node at the end of 
+        the linked list'''
+        # create node
+        new_node = Node(data)
+
+        if not self.head:
+            self.head = new_node
+        else:
+            # traverse the list
+            temp = self.head
+            while temp.next:
+                temp = temp.next
+            # Attach
+            temp.next = new_node
+            new_node.prev = temp
+            new_node.next = None
+
+    def print_list(self):
+        temp = self.head
+
+        while temp:
+            print(temp.data, end = ' ')
+            temp = temp.next
+
+        print()
+
+    def insertion_sort(self):
+        #create new sorted list
+        head2 = None
+
+        #Traverse the given linked list
+        head = self.head
+        while head != None:
+            ptr = head2
+
+            #For each node of the list, create a new node
+            new_node = Node(head.data)
+
+            # if new list is empty
+            if head2 == None:
+                head2 = new_node
+                head = head.next
+                continue
+
+            prev_node = None
+            while ptr:
+                # if value of unsorted list is smaller
+                if new_node.data <= ptr.data:
+                    # special case for first node
+                    if ptr.prev == None:
+                        new_node.next = ptr
+                        new_node.prev = None
+                        ptr.prev = new_node
+                        head2 = new_node
+                        break
+                    else:
+                        before = ptr.prev
+                        before.next = new_node
+                        new_node.next = ptr
+                        new_node.prev = before
+                        ptr.prev = new_node
+                        break
+
+                prev_node = ptr
+                ptr = ptr.next
+            else:
+                # Insert at the end
+                prev_node.next = new_node
+                new_node.prev = prev_node
+                new_node.next = None
+
+            head = head.next
+        self.head = head2
+
+# Create a linked list
+list1 = linked_list()
+
+# Add elements
+list1.add_node_end(12)
+list1.add_node_end(11)
+list1.add_node_end(13)
+list1.add_node_end(5)
+list1.add_node_end(6)
+
+# print unsorted list
+list1.print_list()
+
+#sort the list
+list1.insertion_sort()
+
+#print the sorted list
+list1.print_list()
+```  
+
