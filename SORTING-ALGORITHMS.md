@@ -286,7 +286,166 @@ Insertion sort is a stable sorting algorithm.
     - Otherwise, set the previous node's next pointer to the new node, set the new node's prev pointer to the previous node, and set the current node's prev pointer to the new node.
 
 - If the end of the sorted list is reached, insert the new node at the end.
-- Return the head of the sorted list. 
+- Return the head of the sorted list.  
+
+##### C IMPLEMENTATION
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+// Define node of a linked list
+typedef struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    int data;   
+}Node;
+
+
+// add a node at the end of a linked list
+void add_node_end(Node **head, int data)
+{
+    Node *ptr = *head;
+
+    // create a new node 
+    Node *new_node = malloc(sizeof(Node));
+    if (!new_node)
+    {
+        printf("No memory to allocate");
+    }
+    new_node -> prev = NULL;
+    new_node -> next = NULL;
+    new_node -> data = data;
+
+    // empty list
+    if (!ptr)
+    {
+        *head = new_node;
+        return;
+    }
+    // traverse list
+    while (ptr -> next)
+    {
+        ptr = ptr -> next;
+    }
+
+    // Insert
+    ptr -> next = new_node;
+    new_node -> prev = ptr;
+}
+
+void print_list(Node *head)
+{
+    Node *ptr = head;
+
+    while (ptr)
+    {
+        printf("%d ", ptr -> data);
+        ptr = ptr -> next;
+    }
+}
+
+Node *insertion_sort(Node *head)
+{
+    // create a new sorted list
+    Node *head2 = NULL;
+
+    // Traverse the given linked list
+    while (head)
+    {
+        Node *ptr = head2;
+
+        // for each node of the list create a new node
+        Node *new_node = malloc(sizeof(Node));
+        if (!new_node)
+        {
+            printf("No memory to allocate");
+            return (NULL);
+        }
+        new_node -> prev = NULL;
+        new_node -> next = NULL;
+        new_node -> data = head -> data;
+        // if sorted list is empty
+        if (!head2)
+        {
+            head2 = new_node;
+            head = head -> next;
+            continue;
+        }
+
+        //loop through sorted list
+        Node *prev_node = NULL;
+
+        while (ptr)
+        {
+            if (new_node -> data <= ptr -> data)
+            {
+                // special case for first node
+                if (ptr -> prev == NULL)
+                {
+                    new_node -> next = ptr;
+                    new_node -> prev = NULL;
+                    ptr -> prev = new_node;
+                    head2 = new_node;
+                    break;
+                }
+                else
+                {
+                    Node *before = ptr -> prev;
+                    before -> next = new_node;
+                    new_node -> next = ptr;
+                    new_node -> prev = before;
+                    ptr -> prev = new_node;
+                    break;
+                }
+            }
+
+            prev_node = ptr;
+            ptr = ptr -> next;
+        }
+        if (!ptr)
+        {
+            // insert node at the end
+            prev_node -> next = new_node;
+            new_node -> prev = prev_node;
+            new_node -> next = NULL;
+        }
+
+        head = head -> next;
+
+    }
+
+    return (head2);
+}
+
+// driver code
+int main(void)
+{
+    // stert with empty list
+    Node *head = NULL;
+
+    add_node_end(&head, 5);
+    add_node_end(&head, 20);
+    add_node_end(&head, 4);
+    add_node_end(&head, 3);
+    add_node_end(&head, 30);
+
+    // print the unsorted list
+    print_list(head);
+
+    // sort list
+    Node *head2 = insertion_sort(head);
+
+    printf("\n");
+
+    // print sorted list
+    print_list(head2);
+    
+    return (0);
+
+}
+```  
+
 
 ##### PYTHON IMPLEMENTATION  
 ```
