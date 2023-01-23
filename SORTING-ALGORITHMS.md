@@ -275,6 +275,19 @@ Insertion sort takes maximum time to sort if elements are sorted in reverse orde
 Insertion sort is a stable sorting algorithm.  
 
 #### INSERTION SORT FOR DOUBLY LINKED LIST  
+#### ALGORITHM  
+- Create a new, empty sorted list.
+- Traverse the given doubly linked list, for each node in the list:
+  - Create a new node with the same data as the current node.
+  - Initialize pointers for the current node in the sorted list and the previous node.
+  - Iterate through the sorted list, comparing the data of the new node to the data of each node in the sorted list.
+  - If the data of the new node is less than or equal to the data of the current node in the sorted list, insert the new node before the current node.
+    - If the current node is the first node in the sorted list, set the new node as the head of the sorted list.
+    - Otherwise, set the previous node's next pointer to the new node, set the new node's prev pointer to the previous node, and set the current node's prev pointer to the new node.
+
+- If the end of the sorted list is reached, insert the new node at the end.
+- Return the head of the sorted list. 
+
 ##### PYTHON IMPLEMENTATION  
 ```
 class Node:
