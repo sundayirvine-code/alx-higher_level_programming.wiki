@@ -272,4 +272,6 @@ Auxiliary Space: O(1)
 
 BOUNDARY CASES:  
 Insertion sort takes maximum time to sort if elements are sorted in reverse order. And it takes minimum time (Order of n) when elements are already sorted.   
-Insertion sort is a stable sorting algorithm.
+Insertion sort is a stable sorting algorithm.  
+
+#### INSERTION SORT FOR SINGLY LINKED LIST  
