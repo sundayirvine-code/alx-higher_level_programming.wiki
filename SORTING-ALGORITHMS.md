@@ -50,12 +50,78 @@ Sorting algorithms can be classified by:
 This is a simple and efficient sorting algorithm that works by repeatedly selecting the smallest or largest element from the unsorted portion of the list and moving it to the sorted portion of the list.  
 
 ALGORITHM  
-- Initialize a variable `min_idx` to location 0. This points to our minimum value.
-- Traverse the array to find the minimum element in the array.
-- If any element smaller than the value pointed to by `min_idx` is found, swap both values.
-- Increment `min_idx` to point to the next element.
-- Repeat until the array is sorted. 
+- It uses two nested for loops to iterate through the array. The outer loop starts from the first element of the array and runs until the second last element. The inner loop starts from the element next to the current element of the outer loop and runs until the end of the array.
+- In the inner loop, the function compares the current element of the inner loop with the minimum value and index stored in the variables `min_val` and `min_index`. If the current element is smaller than the stored minimum value, the function updates the minimum value and index with the current element's value and index.
+- After the inner loop completes, if the stored minimum value is smaller than the current element of the outer loop, the function swaps the current element and the minimum element. 
+##### C IMPLEMENTATION
+```
+#include <stdio.h>
 
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+void Sort(int arr[], int n) {
+    int min_val, min_index;
+    for (int i = 0; i < n - 1; i++) {
+        min_val = arr[i + 1];
+        min_index = i + 1;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < min_val) {
+                min_val = arr[j];
+                min_index = j;
+            }
+        }
+        if (min_val < arr[i]) {
+            swap(&arr[i], &arr[min_index]);
+        }
+    }
+}
+
+int main() {
+    int arr[] = {64, 25, 12, 22, 11};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    printf("Before: ");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    Sort(arr, n);
+
+    printf("After: ");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+
+```  
+#### PYTHON IMPLEMENTATION  
+```
+def SelectionSort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        min_val = arr[i + 1]
+        min_index = i + 1
+        for j in range(i + 1, n):
+            if arr[j] < min_val:
+                min_val = arr[j]
+                min_index = j
+        if min_val < arr[i]:
+            arr[i], arr[min_index] = arr[min_index], arr[i]
+    return arr
+
+if __name__ == "__main__":
+    arr = [64, 25, 12, 22, 11]
+    print("Before: ", arr)
+    arr = SelectionSort(arr)
+    print("After: ", arr)
+```
 
 
 #### COMPLEXITY ANALYSIS
