@@ -342,25 +342,12 @@ BOUNDARY CASES:
 Insertion sort takes maximum time to sort if elements are sorted in reverse order. And it takes minimum time (Order of n) when elements are already sorted.   
 Insertion sort is a stable sorting algorithm.  
 
-#### INSERTION SORT FOR DOUBLY LINKED LIST  
-#### ALGORITHM  
-- Create a new, empty sorted list.
-- Traverse the given doubly linked list, for each node in the list:
-  - Create a new node with the same data as the current node.
-  - Initialize pointers for the current node in the sorted list and the previous node.
-  - Iterate through the sorted list, comparing the data of the new node to the data of each node in the sorted list.
-  - If the data of the new node is less than or equal to the data of the current node in the sorted list, insert the new node before the current node.
-    - If the current node is the first node in the sorted list, set the new node as the head of the sorted list.
-    - Otherwise, set the previous node's next pointer to the new node, set the new node's prev pointer to the previous node, and set the current node's prev pointer to the new node.
+### INSERTION SORT FOR DOUBLY LINKED LIST  
+The code below is an implementation of an in-place insertion sort algorithm for a doubly linked list. The function takes in a pointer to the head of the linked list and sorts the elements of the list in ascending order. The function starts by checking if the list is empty or has only one element, in which case it exits with an error message. Then, it iterates through the list, comparing the current node's data with the data of the previous node, and swapping them if the current node's data is smaller. If the previous node is the first node in the list, the function updates the head pointer accordingly. The function continues to iterate through the list and sort the elements until all elements are in the correct order.  
 
-- If the end of the sorted list is reached, insert the new node at the end.
-- Return the head of the sorted list.  
+#### C IMPLEMENTATION
 
-##### C IMPLEMENTATION
 ```
-#include <stdio.h>
-#include <stdlib.h>
-
 // Define node of a linked list
 typedef struct Node
 {
@@ -369,256 +356,115 @@ typedef struct Node
     int data;   
 }Node;
 
-
-// add a node at the end of a linked list
-void add_node_end(Node **head, int data)
+/* Insertion sort function in place */
+void insertion(Node **head)
 {
-    Node *ptr = *head;
-
-    // create a new node 
-    Node *new_node = malloc(sizeof(Node));
-    if (!new_node)
-    {
-        printf("No memory to allocate");
-    }
-    new_node -> prev = NULL;
-    new_node -> next = NULL;
-    new_node -> data = data;
-
     // empty list
-    if (!ptr)
-    {
-        *head = new_node;
-        return;
-    }
-    // traverse list
-    while (ptr -> next)
-    {
-        ptr = ptr -> next;
+    if (*head == NULL){
+        printf("Empty list");
+        exit(1);
     }
 
-    // Insert
-    ptr -> next = new_node;
-    new_node -> prev = ptr;
-}
+    Node *h = *head;
 
-void print_list(Node *head)
-{
-    Node *ptr = head;
-
-    while (ptr)
+    // list has one element
+    if (h -> next == NULL)
     {
-        printf("%d ", ptr -> data);
-        ptr = ptr -> next;
+        printf("Can't sort one element");
+        exit(1);
     }
-}
 
-Node *insertion_sort(Node *head)
-{
-    // create a new sorted list
-    Node *head2 = NULL;
-
-    // Traverse the given linked list
-    while (head)
+    while (h)
     {
-        Node *ptr = head2;
+        Node *current = h;
+        Node *previous = current -> prev;
+        Node *next = current -> next;
 
-        // for each node of the list create a new node
-        Node *new_node = malloc(sizeof(Node));
-        if (!new_node)
+        // first node
+        if (!previous)
         {
-            printf("No memory to allocate");
-            return (NULL);
-        }
-        new_node -> prev = NULL;
-        new_node -> next = NULL;
-        new_node -> data = head -> data;
-        // if sorted list is empty
-        if (!head2)
-        {
-            head2 = new_node;
-            head = head -> next;
+            h = h -> next;
             continue;
         }
 
-        //loop through sorted list
-        Node *prev_node = NULL;
-
-        while (ptr)
+        while (previous && current -> data <= previous -> data)
         {
-            if (new_node -> data <= ptr -> data)
+            // special case swap for first node
+            if (!(previous -> prev))
             {
-                // special case for first node
-                if (ptr -> prev == NULL)
-                {
-                    new_node -> next = ptr;
-                    new_node -> prev = NULL;
-                    ptr -> prev = new_node;
-                    head2 = new_node;
-                    break;
-                }
-                else
-                {
-                    Node *before = ptr -> prev;
-                    before -> next = new_node;
-                    new_node -> next = ptr;
-                    new_node -> prev = before;
-                    ptr -> prev = new_node;
-                    break;
-                }
+                current -> next = previous;
+                current -> prev = NULL;
+                previous -> prev = current;
+                previous -> next = next;
+                next -> prev = previous;
+                *head = current;
+                break;
             }
-
-            prev_node = ptr;
-            ptr = ptr -> next;
+            else{
+                previous -> prev -> next = current;
+                current -> prev = previous -> prev;
+                previous -> next = next;
+                previous -> prev = current;
+                current -> next = previous;
+                if (next)
+                    next -> prev = previous;
+                
+                // update
+                next = previous;
+                previous = current -> prev;
+            }
         }
-        if (!ptr)
-        {
-            // insert node at the end
-            prev_node -> next = new_node;
-            new_node -> prev = prev_node;
-            new_node -> next = NULL;
-        }
 
-        head = head -> next;
-
+        h = h -> next;
     }
-
-    return (head2);
 }
-
-// driver code
-int main(void)
-{
-    // stert with empty list
-    Node *head = NULL;
-
-    add_node_end(&head, 5);
-    add_node_end(&head, 20);
-    add_node_end(&head, 4);
-    add_node_end(&head, 3);
-    add_node_end(&head, 30);
-
-    // print the unsorted list
-    print_list(head);
-
-    // sort list
-    Node *head2 = insertion_sort(head);
-
-    printf("\n");
-
-    // print sorted list
-    print_list(head2);
-    
-    return (0);
-
-}
-```  
-
-
-##### PYTHON IMPLEMENTATION  
 ```
-class Node:
-    def __init__(self, data):
-        self.prev = None
-        self.data = data
-        self.next = None
+#### PYTHON IMPLEMENTATION
 
-class linked_list:
-    def __init__(self):
-        self.head = None
+```
+def insertion_sort(head):
+    # empty list
+    if not head:
+        print("Empty list")
+        exit(1)
 
-    def add_node_end(self, data):
-        '''add node at the end of 
-        the linked list'''
-        # create node
-        new_node = Node(data)
+    # list has one element
+    if head.next is None:
+        print("Can't sort one element")
+        exit(1)
 
-        if not self.head:
-            self.head = new_node
-        else:
-            # traverse the list
-            temp = self.head
-            while temp.next:
-                temp = temp.next
-            # Attach
-            temp.next = new_node
-            new_node.prev = temp
-            new_node.next = None
+    while head:
+        current = head
+        previous = current.prev
+        next_node = current.next
 
-    def print_list(self):
-        temp = self.head
-
-        while temp:
-            print(temp.data, end = ' ')
-            temp = temp.next
-
-        print()
-
-    def insertion_sort(self):
-        #create new sorted list
-        head2 = None
-
-        #Traverse the given linked list
-        head = self.head
-        while head != None:
-            ptr = head2
-
-            #For each node of the list, create a new node
-            new_node = Node(head.data)
-
-            # if new list is empty
-            if head2 == None:
-                head2 = new_node
-                head = head.next
-                continue
-
-            prev_node = None
-            while ptr:
-                # if value of unsorted list is smaller
-                if new_node.data <= ptr.data:
-                    # special case for first node
-                    if ptr.prev == None:
-                        new_node.next = ptr
-                        new_node.prev = None
-                        ptr.prev = new_node
-                        head2 = new_node
-                        break
-                    else:
-                        before = ptr.prev
-                        before.next = new_node
-                        new_node.next = ptr
-                        new_node.prev = before
-                        ptr.prev = new_node
-                        break
-
-                prev_node = ptr
-                ptr = ptr.next
-            else:
-                # Insert at the end
-                prev_node.next = new_node
-                new_node.prev = prev_node
-                new_node.next = None
-
+        # first node
+        if previous is None:
             head = head.next
-        self.head = head2
+            continue
 
-# Create a linked list
-list1 = linked_list()
+        while previous and current.data <= previous.data:
+            # special case swap for first node
+            if previous.prev is None:
+                current.next = previous
+                current.prev = None
+                previous.prev = current
+                previous.next = next_node
+                next_node.prev = previous
+                head = current
+                break
+            else:
+                previous.prev.next = current
+                current.prev = previous.prev
+                previous.next = next_node
+                previous.prev = current
+                current.next = previous
+                if next_node:
+                    next_node.prev = previous
 
-# Add elements
-list1.add_node_end(12)
-list1.add_node_end(11)
-list1.add_node_end(13)
-list1.add_node_end(5)
-list1.add_node_end(6)
-
-# print unsorted list
-list1.print_list()
-
-#sort the list
-list1.insertion_sort()
-
-#print the sorted list
-list1.print_list()
-```  
+                # update
+                next_node = previous
+                previous = current.prev
+        head = head.next
+```
 
