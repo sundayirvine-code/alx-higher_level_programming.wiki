@@ -101,7 +101,7 @@ int main() {
 }
 
 ```  
-#### PYTHON IMPLEMENTATION  
+##### PYTHON IMPLEMENTATION  
 ```
 def SelectionSort(arr):
     n = len(arr)
@@ -125,6 +125,8 @@ if __name__ == "__main__":
 
 
 #### COMPLEXITY ANALYSIS
+- The above selection sort algorithm has a time complexity of O(n^2) where n is the number of elements in the array. This is because for each element in the array, the algorithm needs to iterate through the remaining n-1 elements to find the minimum value. The outer loop runs n times and the inner loop runs n-1 times for each iteration of the outer loop. Thus the overall time complexity is O(n * (n-1)) which can be simplified as O(n^2).
+- In terms of space complexity, the algorithm only uses a constant amount of extra space for variables such as `min_val` and `min_index`, making the space complexity O(1).
 
 
 ***
