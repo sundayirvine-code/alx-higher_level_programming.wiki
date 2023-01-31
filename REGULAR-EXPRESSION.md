@@ -284,4 +284,122 @@ The pattern r"(?P<month>\d+)/(?P<day>\d+)/(?P<year>\d+)" is a regular expression
 - `(?P<day>\d+)`: creates a named capturing group `day` that matches 
   the second sequence of digits.
 - `(?P<year>\d+)`: creates a named capturing group `year` that matches 
-  the third sequence of digits. 
+  the third sequence of digits.   
+
+### METACHARACTERS  
+These are characters in a regular expression that have a special meaning. Some common metacharacters in Python regex include:  
+- `.` (dot): Matches any single character except a newline character.
+- `^` (caret): Matches the start of a string.
+- `$` (dollar): Matches the end of a string.
+- `*` (asterisk): Matches zero or more occurrences of the preceding 
+  character or group.
+- `+` (plus): Matches one or more occurrences of the preceding 
+  character or group.
+- `?` (question mark): Matches zero or one occurrence of the preceding 
+  character or group.
+- `{m,n}` (curly braces): Matches the preceding character or group m 
+  to n times.
+- `[]` (square brackets): Defines a character set. Matches any one 
+  character in the set.
+-`[^]` (negated square brackets): Matches any one character not in the 
+  set.
+- `|` (vertical bar or pipe): Matches either the preceding or 
+  following expression.
+- `( )` (parentheses): Defines a group.
+- `\` (backslash): Escapes a special character.  
+
+### SPECIAL SEQUENCE  
+A special sequence is a `\` followed by a character that has a special meaning. 
+- `\d`: Matches any decimal digit. Equivalent to `[0-9]`.
+- `\D`: Matches any non-digit character. Equivalent to `[^0-9]`.
+- `\w`: Matches any word character(alphanumeric) (letters, digits, and 
+  underscores). Equivalent to `[a-zA-Z0-9_]`
+- `\W`: Matches any non-word character. Equivalent to [^a-zA-Z0-9_]).
+- `\s`: Matches any white-space character e.g. tab, space, line feed.
+- `\S`: Matches any non-white-space character.  
+
+  ```
+  import re
+
+  text = "The date is 05/07/2021."
+
+  # Matching digits
+  pattern = r"\d+"
+  dates = re.findall(pattern, text)
+  print(dates)
+  # Output: ['05', '07', '2021']
+
+  # Matching non-digits
+  pattern = r"\D+"
+  words = re.findall(pattern, text)
+  print(words)
+  # Output: ['The date is ', '/', '/', '.']
+
+  # Matching white-space characters
+  pattern = r"\s+"
+  spaces = re.findall(pattern, text)
+  print(spaces)
+  # Output: [' ', ' ']
+
+  # Matching non-white-space characters
+  pattern = r"\S+"
+  nonspaces = re.findall(pattern, text)
+  print(nonspaces)
+  # Output: ['The', 'date', 'is', '05/07/2021.']
+
+  # Matching alphanumeric characters
+  pattern = r"\w+"
+  words = re.findall(pattern, text)
+  print(words)
+  # Output: ['The', 'date', 'is', '05', '07', '2021']
+
+  # Matching non-alphanumeric characters
+  pattern = r"\W+"
+  nonspaces = re.findall(pattern, text)
+  print(nonspaces)
+  # Output: [' ', ' ', ' ', '/', '/', '.']
+```  
+
+- `\b` - matches a word boundary. A word boundary is defined as the 
+  position between a word character (letters and digits) and a non- 
+  word character. In other words, it matches the empty string, but 
+  only at the beginning or end of a word.   
+
+  ```
+  import re
+
+  text = "Hello world! 123"
+
+  # Match the word "Hello" at the beginning of the string
+  pattern = r"\bHello\b"
+  match = re.search(pattern, text)
+  print(match.group())  # Output: Hello
+
+  # Match the word "world" anywhere in the string
+  pattern = r"\bworld\b"
+  match = re.search(pattern, text)
+  print(match.group())  # Output: world
+
+  # Match the word "123" at the end of the string
+  pattern = r"\b123\b"
+  match = re.search(pattern, text)
+  print(match.group())  # Output: 123
+
+  # No match for the string "1234" because it's not surrounded by word 
+  boundaries
+  pattern = r"\b1234\b"
+  match = re.search(pattern, text)
+  print(match)  # Output: None
+  ```  
+
+- `\B` - matches the empty string, but not at the start or end of a word.  
+
+  ```
+  # Match for the string "1234" because it's not surrounded by word 
+  boundaries
+  pattern = r"\B1234\B"
+  match = re.search(pattern, text)
+  print(match.group())  # Output: 1234
+  ```
+
+It's important to keep in mind that metacharacters need to be escaped if you want to match the characters literally.  
