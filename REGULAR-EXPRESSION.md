@@ -70,10 +70,29 @@ Some of the most commonly used functions in the `re` module include:
      symbols.  
 
 - `re.split(pattern, string)`: Splits the string into a list of 
-   strings by separating it at the occurrence of the pattern.   
+   strings by separating it at the occurrence of the pattern.  
+   
 - `re.sub(pattern, repl, string)`: Replaces all occurrences of the 
    pattern in the string with the `repl` string and returns the new 
    string.  
+   ```
+   import re
+   text = "The price of an item is $10 but the sale price is $5."
+   pattern = r"\$\d+"
+   new_text = re.sub(pattern, "USD", text)
+   print("New text:", new_text)
+
+   # outputNew text: The price of the item is USD, but the sale price 
+   is USD. 
+   ```   
+   - The `\$` part of the pattern matches the dollar sign. The 
+     backslash is used to escape the special meaning of the dollar 
+     sign in regular expressions (which is to match the end of a 
+     line).
+   - The `\d+` part of the pattern matches one or more digits(0-9). 
+     The `\d` sequence is a shorthand character class that matches any 
+     digit, and the `+` symbol after it means "one or more".   
+
 - `re.compile(pattern)`: Compiles the pattern into a regular 
    expression pattern object that can be used for matching using its 
    methods such as search, findall, etc. 
