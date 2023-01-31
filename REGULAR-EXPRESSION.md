@@ -139,4 +139,60 @@ Some of the most commonly used functions in the `re` module include:
    `price_pattern`. The `price_pattern` object is then used to search 
    for a match in the text string using the `search()` method. The 
    `group()` method is used to extract the matched string from the 
-   result.
+   result.  
+
+### MATCH OBJECT METHODS  
+A match object is an object returned by the `re` module functions such as `search()`, `match()`, `findall()`, and `finditer()`, representing the result of a successful match of a regular expression pattern in a string.  
+The object contains information about the search and the result.  
+If there is no match, the value None is returned instead of the match object.  
+Here are some common methods available on a match object:  
+- `group()`: Returns the string that was matched by the regular 
+  expression.
+- `start()`: Returns the starting index of the match in the string.
+- `end()`: Returns the ending index of the match in the string.
+- `span()`: Returns a tuple of the starting and ending indices of the 
+   match in the string.  
+  ```
+  import re
+
+  text = "The price of the product is $100.00"
+  pattern = r"\$\d+\.\d+"
+
+  result = re.search(pattern, text)
+
+  print("Matched string:", result.group())
+  print("Start index:", result.start())
+  print("End index:", result.end())
+  print("Span:", result.span())
+  ```  
+  This will output:  
+  ```
+  Matched string: $100.00
+  Start index: 22
+  End index: 29
+  Span: (22, 29)
+  ```
+- `groups()`: Returns a tuple of the subgroups matched by the regular 
+   expression.  
+  A subgroup is a portion of the matched string that is enclosed 
+  within a set of parentheses () in the regular expression pattern.  
+  ```
+  import re
+
+  text = "The date is 12/23/2022"
+  pattern = r"(\d+)/(\d+)/(\d+)"
+
+  result = re.search(pattern, text)
+
+  print("Month:", result.group(1))
+  print("Day:", result.group(2))
+  print("Year:", result.group(3))
+  ```
+  This will output:  
+  ```
+  Month: 12
+  Day: 23
+  Year: 2022
+  ```  
+  Note that `group(0)` returns the entire match, and `group(1)`, 
+  `group(2)`, etc. return the corresponding subgroup matches.
