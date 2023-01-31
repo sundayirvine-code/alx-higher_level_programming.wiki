@@ -8,7 +8,8 @@ Different languages use different regex engines. This means that a regex in Pyth
 ### THE REGEX MODULE  
 Python has a built in package called `re`, which can be used to work with regular expressions.  
 It provides functions for searching, splitting, and replacing strings based on regular expression patterns.  
-Some of the most commonly used functions in the `re` module include:  
+Some of the most commonly used functions in the `re` module include:   
+
 - `re.search(pattern, string)`: Searches for the first occurrence of 
    the pattern in the string and returns a match object if a match is 
    found, or `None` if no match is found.   
@@ -140,6 +141,49 @@ Some of the most commonly used functions in the `re` module include:
    for a match in the text string using the `search()` method. The 
    `group()` method is used to extract the matched string from the 
    result.  
+- `re.finditer(pattern, string)`:The method searches the string for 
+  all matches to the pattern and returns an iterator containing match 
+  objects for each match found.  
+  It is similar to `re.findall(pattern, string)`, but instead of 
+  returning a list of all matches as strings, it returns an iterator 
+  of match objects, allowing you to access more information about each 
+  match, such as the matched string and its position in the input 
+  string.  
+  ```
+  import re
+
+  text = "The email addresses are john@example.com and 
+  jane@example.com."
+
+  pattern = r"([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+)\.([a-zA-Z]{2,})"
+
+  emails = re.finditer(pattern, text)
+
+  for email in emails:
+    print("Groups:",email.groups())
+    print("Email:",email.group(0))
+    print("Group1:",email.group(1))
+    print("Group2:",email.group(2))
+    print("Group3:",email.group(3))
+  ```  
+- `re.match(pattern, string)`: It returns a match object if there is a match at the beginning of the string, and None if there is no match.  
+```
+import re
+
+text = "The date is 12/23/2022"
+pattern = r"\d+/\d+/\d+"
+
+result = re.match(pattern, text)
+
+if result:
+    print("Match found:", result.group())
+    print("Start index:", result.start())
+    print("End index:", result.end())
+else:
+    print("Match not found.")
+
+#Output: Match not found
+```
 
 ### MATCH OBJECT METHODS  
 A match object is an object returned by the `re` module functions such as `search()`, `match()`, `findall()`, and `finditer()`, representing the result of a successful match of a regular expression pattern in a string.  
