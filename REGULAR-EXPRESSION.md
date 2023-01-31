@@ -71,7 +71,30 @@ Some of the most commonly used functions in the `re` module include:
 
 - `re.split(pattern, string)`: Splits the string into a list of 
    strings by separating it at the occurrence of the pattern.  
-   
+   ```
+   import re
+
+   text = "The price of the product is $100.00"
+   pattern = r"\$\d+\.\d+"
+   result = re.split(pattern, text)
+   print(result)
+
+   #Output: ['The price of the product is ', '']
+   ```  
+  The pattern `r"\$\d+\.\d+"` is a regular expression pattern that 
+  matches strings that represent monetary values
+  - The `\$` part of the pattern matches the dollar sign. The 
+    backslash is used to escape the special meaning of the dollar sign 
+    in regular expressions( which is to match the end of the line)
+  - The `\d+` part of the pattern matches one or more digits (0-9). 
+    The `\d` sequence is a shorthand character class that matches any 
+    digit, and the `+` symbol after it means "one or more."
+  - The `\.` part of the pattern matches a decimal point `(.)`. The 
+    backslash `(\)` is used to escape the special meaning of the 
+    decimal point in regular expressions (which is to match any 
+    character).
+  - The last `\d+` matches one or more digits after the decimal point.  
+
 - `re.sub(pattern, repl, string)`: Replaces all occurrences of the 
    pattern in the string with the `repl` string and returns the new 
    string.  
@@ -94,6 +117,26 @@ Some of the most commonly used functions in the `re` module include:
      digit, and the `+` symbol after it means "one or more".   
 
 - `re.compile(pattern)`: Compiles the pattern into a regular 
-   expression pattern object that can be used for matching using its 
-   methods such as search, findall, etc. 
+   expression pattern object.  
+   The compiled peattern object can be used for multiple searches in 
+   the same string, making it more efficient than compiling the 
+   pattern for each search.  
 
+   ```
+   import re
+
+   pattern = r"\$\d+\.\d+"
+   price_pattern = re.compile(pattern)
+   text = "The price of the product is $100.00"
+   result = price_pattern.search(text)
+   print(result.group())
+
+   #output: $100.00
+
+   ```
+   In this example, the `re.compile()` function is used to compile the 
+   pattern into a regular expression pattern object named 
+   `price_pattern`. The `price_pattern` object is then used to search 
+   for a match in the text string using the `search()` method. The 
+   `group()` method is used to extract the matched string from the 
+   result.
