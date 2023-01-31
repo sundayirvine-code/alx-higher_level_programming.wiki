@@ -358,7 +358,7 @@ A special sequence is a `\` followed by a character that has a special meaning.
   nonspaces = re.findall(pattern, text)
   print(nonspaces)
   # Output: [' ', ' ', ' ', '/', '/', '.']
-```  
+  ```  
 
 - `\b` - matches a word boundary. A word boundary is defined as the 
   position between a word character (letters and digits) and a non- 
