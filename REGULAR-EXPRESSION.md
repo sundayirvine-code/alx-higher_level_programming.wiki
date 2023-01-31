@@ -174,8 +174,17 @@ Here are some common methods available on a match object:
   ```
 - `groups()`: Returns a tuple of the subgroups matched by the regular 
    expression.  
+  Capturing groups are a powerful feature of regular expressions in 
+  Python. They allow you to extract parts of a matching string as 
+  separate groups
   A subgroup is a portion of the matched string that is enclosed 
-  within a set of parentheses () in the regular expression pattern.  
+  within a set of parentheses `()` in the regular expression pattern.  
+  A group is therefore created by placing a section of the regex 
+  pattern in a set of parentheses.  
+  We can use the `group()` method of a match object to extract all the 
+  group results separately by specifying a group index.  
+  Group numbering always starts with 1. The group with the index 
+  0/without an argument is always the entire match.  
   ```
   import re
 
@@ -184,15 +193,50 @@ Here are some common methods available on a match object:
 
   result = re.search(pattern, text)
 
+  print("Groups:", result.groups())
   print("Month:", result.group(1))
   print("Day:", result.group(2))
   print("Year:", result.group(3))
+  print("Match:", result.group(0))
   ```
   This will output:  
   ```
+  Groups: (12, 23, 2022)
   Month: 12
   Day: 23
   Year: 2022
+  Match: 12/23/2022
   ```  
   Note that `group(0)` returns the entire match, and `group(1)`, 
-  `group(2)`, etc. return the corresponding subgroup matches.
+  `group(2)`, etc. return the corresponding subgroup matches.  
+
+You can also name your capturing groups, making it easier to refer to them later.  
+Example:  
+```
+import re
+
+text = "The date is 12/23/2022"
+pattern = r"(?P<month>\d+)/(?P<day>\d+)/(?P<year>\d+)"
+
+result = re.search(pattern, text)
+
+print("Month:", result.group("month"))
+print("Day:", result.group("day"))
+print("Year:", result.group("year"))
+```  
+This will output:  
+```
+Month: 12
+Day: 23
+Year: 2022
+```  
+The pattern r"(?P<month>\d+)/(?P<day>\d+)/(?P<year>\d+)" is a regular expression pattern used to match a date in the format month/day/year.  
+
+- `\d+`: matches one or more digits.
+- `/`: matches the forward slash character.
+- `(?P<month>\d+)`: creates a named capturing group `month` that 
+  matches the first sequence of digits.
+- `(?P<day>\d+)`: creates a named capturing group `day` that matches 
+  the second sequence of digits.
+- `(?P<year>\d+)`: creates a named capturing group `year` that matches 
+  the third sequence of digits. 
