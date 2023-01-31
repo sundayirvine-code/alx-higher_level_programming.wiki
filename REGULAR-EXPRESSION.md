@@ -4,6 +4,7 @@ It is a sequence of characters that define a search pattern.
 It can be used to check if a string contains the specified search pattern.  
 While it is a very powerful tool, it is also very dangerous because of its complexity.  
 Different languages use different regex engines. This means that a regex in Python for example will be interpreted differently in JavaScript.  
+Practice Regex [here:](https://intranet.alxswe.com/rltoken/XsQ6rzS1uy-E6bnswUqIKg)
 
 ### THE REGEX MODULE  
 Python has a built in package called `re`, which can be used to work with regular expressions.  
