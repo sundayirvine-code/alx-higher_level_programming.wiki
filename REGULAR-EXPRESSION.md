@@ -394,12 +394,4 @@ A special sequence is a `\` followed by a character that has a special meaning.
 
 - `\B` - matches the empty string, but not at the start or end of a word.  
 
-  ```
-  # Match for the string "1234" because it's not surrounded by word 
-  boundaries
-  pattern = r"\B1234\B"
-  match = re.search(pattern, text)
-  print(match.group())  # Output: 1234
-  ```
-
 It's important to keep in mind that metacharacters need to be escaped if you want to match the characters literally.  
