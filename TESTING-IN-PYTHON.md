@@ -199,7 +199,74 @@ This code example:
   - Assert that the value of `result` equals 6 by using the 
    `assertEqual()` method on the `unittest.TestCase` class
 - Defines a command-line entry point, which runs the `unittest` 
-  test-runner `main()`
+  test-runner `main()`  
+
+### How to Write Assertions  
+The last step of writing a test is to validate the output against a known response. This is known as an `assertion`.  
+There are some general best practices around how to write assertions:  
+- Make sure tests are repeatable and run your test multiple times to 
+  make sure it gives the same result every time
+- Try and assert results that relate to your input data, such as 
+  checking that the result is the actual sum of values in the sum() 
+  example  
+`unittest` comes with lots of methods to assert on the values, types, and existence of variables. Here are some of the most commonly used methods:  
+
+| Method | Equivalent to |
+| ---- | ---- |
+| `assertEqual(a, b)` | `a == b` |
+| `assertTrue(x)` | `bool(x) is True` |
+| `assertFalse(x)` | `bool(x) is False` |
+| `assertIs(a, b)` | `assertIs(a, b)` |
+| `assertIsNone(x)` | `x is None` |
+| `assertIn(a, b)` | `a in b` |
+| `assertIsInstance(a, b)` | `isinstance(a, b)` |  
+
+`assertIs()`, `assertIsNone()`, `assertIn()`, and `assertIsInstance()` all have opposite methods, named `assertIsNot()`, and so forth.  
+
+### Side Effects  
+When you’re writing tests, it’s often not as simple as looking at the return value of a function. Often, executing a piece of code will alter other things in the environment, such as the attribute of a class, a file on the filesystem, or a value in a database. These are known as side effects and are an important part of testing.   
+If you find that the unit of code you want to test has lots of side effects, you might be breaking the Single Responsibility Principle.  
+This means the piece of code is doing too many things and would be better off being refactored.   
+
+### Executing Test Runners  
+The Python application that executes your test code, checks the assertions, and gives you test results in your console is called the `test runner`.
+At the bottom of test.py, you added this small snippet of code:  
+```  
+if __name__ == '__main__':
+    unittest.main()
+```  
+This is a command line entry point. It means that if you execute the script alone by running `python test.py` at the command line, it will call `unittest.main()`. This executes the test runner by discovering all classes in this file that inherit from `unittest.TestCase`.  
+Another way is using the `unittest` command line. Try this:  
+```
+$ python -m unittest test
+```  
+This will execute the same test module (called test) via the command line.
+You can provide additional options to change the output. One of those is `-v` for verbose.  
+```
+$ python -m unittest -v test
+test_list_int (test.TestSum) ... ok
+
+----------------------------------------------------------------------
+Ran 1 tests in 0.000s
+```  
+Instead of providing the name of a module containing tests, you can request an auto-discovery using the following:  
+```
+ python -m unittest discover
+```   
+This will search the current directory for any files named test*.py and attempt to test them.  
+Once you have multiple test files, as long as you follow the `test*.py` naming pattern, you can provide the name of the directory instead by using the `-s` flag and the name of the directory:  
+```
+python -m unittest discover -s tests
+```   
+`unittest` will run all tests in a single test plan and give you the results.  
+Lastly, if your source code is not in the directory root and contained in a subdirectory, for example in a folder called `src/`, you can tell `unittest` where to execute the tests so that it can import the modules correctly with the `-t` flag:  
+```
+python -m unittest discover -s tests -t src
+```
+`unittest` will change to the `src/` directory, scan for all `test*.py` files inside the the tests directory, and execute them.
+
+
+
  
 
 
