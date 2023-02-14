@@ -58,7 +58,8 @@ SQL (Structured Query Language) is a programming language used to manage and man
 ### MySQL  
 MySQL is a free, open-source Relational Database Management System (RDBMS) that uses Structured Query Language (SQL) to manage and store data. It is one of the most popular databases in use today and is commonly used for web applications, data warehousing, and e-commerce. MySQL is known for its scalability, reliability, and ease of use, and it supports a variety of programming languages and platforms. It is developed and maintained by Oracle Corporation and is available for Windows, Linux, and macOS. Some popular applications that use MySQL include WordPress, Drupal, Joomla, and Magento.  
 
-### INSTALLATION   
+### INSTALLATION    
+*** 
 - Open a terminal window
 - Update the package index and upgrade the system with the command:  
 ```sh
@@ -92,17 +93,20 @@ Once you have access to the MySQL prompt, you can create a new user with a `CREA
 CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';
 ```   
 After creating your new user, you can grant them the appropriate privileges. The general syntax for granting user privileges is as follows:  
+
 ```sql
 GRANT PRIVILEGE ON 'database'.'table' TO 'username'@'host';
 ```  
 The `PRIVILEGE` value in this example syntax defines what actions the user is allowed to perform on the specified `database` and `table`.  
 You can grant multiple privileges to the same user in one command by separating each with a comma.  
 You can also grant a user privileges globally by entering asterisks `(*)` in place of the `database` and `table` names. In SQL, asterisks are special characters used to represent “all” databases or tables.  
+
 ```sql
 GRANT CREATE, ALTER, DROP, INSERT, UPDATE, INDEX, DELETE, SELECT, REFERENCES, RELOAD on *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
 ```   
 Note that this statement also includes `WITH GRANT OPTION`. This will allow your MySQL user to grant any permissions that it has to other users on the system. 
 The above command grants a user global privileges to CREATE, ALTER, and DROP databases, tables, and users, as well as the power to INSERT, UPDATE, and DELETE data from any table on the server. It also grants the user the ability to query data with SELECT, create foreign keys with the REFERENCES keyword, and perform FLUSH operations with the RELOAD privilege. However, you should only grant users the permissions they need.  
+
 ```sql
 GRANT ALL PRIVILEGES ON *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
 ```  
@@ -148,7 +152,8 @@ For an additional check, you can try connecting to the database using the `mysql
 sudo mysqladmin -p -u sammy version
 ```   
 
-### BASIC SQL STATEMENTS  
+### BASIC SQL STATEMENTS   
+***
 SQL statements can be broadly categorized into two types: Data Definition Language `(DDL)` and Data Manipulation Language `(DML)`.  
 `DDL` statements are used to create, modify, and delete database objects such as tables, indexes, and views. Some examples of `DDL` statements are:
 - `CREATE TABLE`: used to create a new table in a database  
@@ -201,7 +206,8 @@ SQL statements can be broadly categorized into two types: Data Definition Langua
   DELETE FROM students WHERE age < 18;
   ```    
 
-### BASIC SQL CLAUSES  
+### BASIC SQL CLAUSES   
+***
 In SQL, a clause is a keyword or a combination of keywords and expressions that are used to define a specific action within a SQL statement. Here are some common SQL clauses and their uses:
 - `SELECT`: used to retrieve data from one or more tables in a 
   database.   
@@ -267,7 +273,19 @@ In SQL, a clause is a keyword or a combination of keywords and expressions that 
   matching rows from the left table.
 - `FULL OUTER JOIN`: used to combine all rows from both tables.
 
-These clauses can be combined in various ways to form complex SQL statements that retrieve, filter, and manipulate data in a database. 
+These clauses can be combined in various ways to form complex SQL statements that retrieve, filter, and manipulate data in a database.   
+
+### Backtick and an apostrophe   
+A backtick is used to enclose identifiers that contain special characters, spaces, or reserved keywords. This allows these identifiers to be used as column or table names without causing syntax errors. For example, the following SQL statement uses a backtick to enclose the column name that contains a space:  
+
+```sql
+SELECT `column name` FROM table1;
+```  
+On the other hand, an apostrophe is used to delimit strings. When using strings in SQL queries, the values must be enclosed in apostrophes. For example, the following SQL statement uses apostrophes to enclose the string value:   
+
+```sql
+SELECT * FROM table1 WHERE column1 = 'string value';
+```  
 
 
 
