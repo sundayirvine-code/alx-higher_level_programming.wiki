@@ -223,10 +223,20 @@ In SQL, a clause is a keyword or a combination of keywords and expressions that 
   SELECT column1, column2 FROM table1 WHERE column3 = 'value';
   ```  
 
-- `GROUP BY`: used to group rows based on one or more columns.
+- `GROUP BY`: used to group rows based on one or more columns.  
+  ```sql
+  SELECT score, COUNT(*) AS number FROM second_table GROUP BY score 
+  ORDER BY number DESC;
+  ```  
+
 - `HAVING`: used to filter data based on conditions applied to 
   groups.
-- `ORDER BY`: used to sort data in ascending or descending order.
+- `ORDER BY`: used to sort data in ascending or descending order.  
+
+  ```sql
+  SELECT score, name FROM second_table ORDER BY score DESC;
+  ``` 
+
 - `LIMIT`: used to limit the number of rows returned by a query.  
 
   ```sql
@@ -252,7 +262,8 @@ In SQL, a clause is a keyword or a combination of keywords and expressions that 
   SELECT MAX(column1) FROM table1;
   ```   
 
-- `MIN`: used to retrieve the minimum value of a column.  
+- `MIN`: used to retrieve the minimum value of a column.   
+
   ```sql
   SELECT MIN(column1) FROM table1;
   ```  
@@ -260,7 +271,7 @@ In SQL, a clause is a keyword or a combination of keywords and expressions that 
 - `AVG`: used to calculate the average value of a column.    
 
   ```sql
-  SELECT AVG(column1) FROM table1;
+  SELECT AVG(column1) as average FROM table1;
   ```  
 
 - `JOIN`: used to combine rows from two or more tables based on a 
