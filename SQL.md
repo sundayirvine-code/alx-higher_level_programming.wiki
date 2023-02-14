@@ -233,14 +233,14 @@ In SQL, a clause is a keyword or a combination of keywords and expressions that 
   SELECT column1, column2 FROM table1 LIMIT 10;
   ```  
 
-- COUNT: used to count the number of rows that meet a specified 
+- `COUNT`: used to count the number of rows that meet a specified 
   condition.   
 
   ```sql
   SELECT COUNT(*) FROM table1 WHERE column3 = 'value';
   ```  
 
-- `SUM: used to calculate the sum of a column.  
+- `SUM`: used to calculate the sum of a column.  
 
   ```sql
   SELECT SUM(column1) FROM table1;
