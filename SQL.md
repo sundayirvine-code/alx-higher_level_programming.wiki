@@ -146,7 +146,26 @@ sudo service mysql stop
 For an additional check, you can try connecting to the database using the `mysqladmin` tool, which is a client that lets you run administrative commands. For example, this command says to connect as a MySQL user named sammy `(-u sammy)`, prompt for a password `(-p)`, and return the version.   
 ```sql
 sudo mysqladmin -p -u sammy version
-```  
+```   
+
+### BASIC SQL STATEMENTS  
+SQL statements can be broadly categorized into two types: Data Definition Language `(DDL)` and Data Manipulation Language `(DML)`.  
+`DDL` statements are used to create, modify, and delete database objects such as tables, indexes, and views. Some examples of `DDL` statements are:
+- `CREATE TABLE`: used to create a new table in a database
+- `ALTER TABLE`: used to modify the structure of an existing table
+- `DROP TABLE`: used to delete a table from the database  
+
+`DML` statements are used to retrieve, insert, update, and delete data in a database. Some examples of `DML` statements are: 
+- `SELECT`: used to retrieve data from one or more tables in a 
+  database
+- `INSERT`: used to insert new rows of data into a table
+- `UPDATE`: used to modify existing data in a table
+- `DELETE`: used to delete rows of data from a table   
+
+### BASIC SQL QUERIES  
+
+
+
 
 
 
