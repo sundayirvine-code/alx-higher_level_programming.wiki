@@ -151,18 +151,123 @@ sudo mysqladmin -p -u sammy version
 ### BASIC SQL STATEMENTS  
 SQL statements can be broadly categorized into two types: Data Definition Language `(DDL)` and Data Manipulation Language `(DML)`.  
 `DDL` statements are used to create, modify, and delete database objects such as tables, indexes, and views. Some examples of `DDL` statements are:
-- `CREATE TABLE`: used to create a new table in a database
-- `ALTER TABLE`: used to modify the structure of an existing table
-- `DROP TABLE`: used to delete a table from the database  
+- `CREATE TABLE`: used to create a new table in a database  
+  
+  ```sql
+  CREATE TABLE students (id INT, name VARCHAR(50), age INT);
+  ```   
+ 
+- `ALTER TABLE`: used to modify the structure of an existing table  
+  
+  ```sql
+  ALTER TABLE students ADD email VARCHAR(50);
+  ```   
+
+- `DROP TABLE`: used to delete a table from the database   
+  
+  ```sql
+  DROP TABLE students;
+  ```    
+
+- `CREATE INDEX`: creates an index on one or more columns of a table.  
+  
+  ```sql
+   CREATE INDEX idx_name ON students (name);
+  ```  
 
 `DML` statements are used to retrieve, insert, update, and delete data in a database. Some examples of `DML` statements are: 
 - `SELECT`: used to retrieve data from one or more tables in a 
-  database
-- `INSERT`: used to insert new rows of data into a table
-- `UPDATE`: used to modify existing data in a table
-- `DELETE`: used to delete rows of data from a table   
+  database.  
 
-### BASIC SQL QUERIES  
+  ```sql
+  SELECT name, age FROM students WHERE age > 18;
+  ```  
+
+- `INSERT`: used to insert new rows of data into a table  
+
+  ```sql
+  INSERT INTO students (id, name, age) VALUES (1, 'John', 20);
+  ```  
+
+- `UPDATE`: used to modify existing data in a table  
+
+  ```sql
+  UPDATE students SET age = 21 WHERE id = 1;
+  ```  
+
+- `DELETE`: used to delete rows of data from a table  
+
+  ```sql
+  DELETE FROM students WHERE age < 18;
+  ```    
+
+### BASIC SQL CLAUSES  
+In SQL, a clause is a keyword or a combination of keywords and expressions that are used to define a specific action within a SQL statement. Here are some common SQL clauses and their uses:
+- `SELECT`: used to retrieve data from one or more tables in a 
+  database.   
+
+  ```sql
+  SELECT column1, column2 FROM table1;
+  ```  
+
+- `FROM`: used to specify the table(s) from which to retrieve data.
+- `WHERE`: used to filter data based on one or more conditions.  
+
+  ```sql
+  SELECT column1, column2 FROM table1 WHERE column3 = 'value';
+  ```  
+
+- `GROUP BY`: used to group rows based on one or more columns.
+- `HAVING`: used to filter data based on conditions applied to 
+  groups.
+- `ORDER BY`: used to sort data in ascending or descending order.
+- `LIMIT`: used to limit the number of rows returned by a query.  
+
+  ```sql
+  SELECT column1, column2 FROM table1 LIMIT 10;
+  ```  
+
+- COUNT: used to count the number of rows that meet a specified 
+  condition.   
+
+  ```sql
+  SELECT COUNT(*) FROM table1 WHERE column3 = 'value';
+  ```  
+
+- `SUM: used to calculate the sum of a column.  
+
+  ```sql
+  SELECT SUM(column1) FROM table1;
+  ```   
+
+- `MAX`: used to retrieve the maximum value of a column.   
+
+  ```sql
+  SELECT MAX(column1) FROM table1;
+  ```   
+
+- `MIN`: used to retrieve the minimum value of a column.  
+  ```sql
+  SELECT MIN(column1) FROM table1;
+  ```  
+
+- `AVG`: used to calculate the average value of a column.    
+
+  ```sql
+  SELECT AVG(column1) FROM table1;
+  ```  
+
+- `JOIN`: used to combine rows from two or more tables based on a 
+  related column.
+- `INNER JOIN`: used to combine only the matching rows from two or 
+  more tables.
+- `LEFT JOIN`: used to combine all rows from the left table and the 
+  matching rows from the right table.
+- `RIGHT JOIN`: used to combine all rows from the right table and the 
+  matching rows from the left table.
+- `FULL OUTER JOIN`: used to combine all rows from both tables.
+
+These clauses can be combined in various ways to form complex SQL statements that retrieve, filter, and manipulate data in a database. 
 
 
 
