@@ -87,7 +87,7 @@ You must invoke `mysql` with `sudo` privileges to gain access to the root MySQL 
 ```
 sudo mysql
 ```  
-Once you have access to the MySQL prompt, you can create a new user with a CREATE USER statement. These follow this general syntax:  
+Once you have access to the MySQL prompt, you can create a new user with a `CREATE USER` statement. These follow this general syntax:  
 ```
 CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';
 ```   
@@ -101,7 +101,7 @@ You can also grant a user privileges globally by entering asterisks `(*)` in pla
 ```
 GRANT CREATE, ALTER, DROP, INSERT, UPDATE, INDEX, DELETE, SELECT, REFERENCES, RELOAD on *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
 ```   
-Note that this statement also includes WITH GRANT OPTION. This will allow your MySQL user to grant any permissions that it has to other users on the system. 
+Note that this statement also includes `WITH GRANT OPTION`. This will allow your MySQL user to grant any permissions that it has to other users on the system. 
 The above command grants a user global privileges to CREATE, ALTER, and DROP databases, tables, and users, as well as the power to INSERT, UPDATE, and DELETE data from any table on the server. It also grants the user the ability to query data with SELECT, create foreign keys with the REFERENCES keyword, and perform FLUSH operations with the RELOAD privilege. However, you should only grant users the permissions they need.  
 ```
 GRANT ALL PRIVILEGES ON *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
@@ -119,7 +119,34 @@ In the future, to log in as your new MySQL user, you’d use a command like the 
 ```
 mysql -u sammy -p
 ```  
-The `-p` flag will cause the MySQL client to prompt you for your MySQL user’s password in order to authenticate.  
+The `-p` flag will cause the MySQL client to prompt you for your MySQL user’s password in order to authenticate.   
+
+#### Testing MySQL  
+check its status.  
+```
+systemctl status mysql.service
+```  
+or  
+```
+sudo service mysql status
+```  
+This will show you the current status of the MySQL service, whether it is running or not.  
+If the MySQL service is not running, you can start it with the following command:  
+```
+sudo systemctl start mysql
+```  
+or   
+```
+sudo service mysql start
+```  
+If the MySQL service is running, but you want to stop it, you can use the following command:  
+```
+sudo service mysql stop
+```  
+For an additional check, you can try connecting to the database using the `mysqladmin` tool, which is a client that lets you run administrative commands. For example, this command says to connect as a MySQL user named sammy `(-u sammy)`, prompt for a password `(-p)`, and return the version.   
+```
+sudo mysqladmin -p -u sammy version
+```  
 
 
 
