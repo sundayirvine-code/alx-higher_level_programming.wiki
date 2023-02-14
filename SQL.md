@@ -61,21 +61,21 @@ MySQL is a free, open-source Relational Database Management System (RDBMS) that 
 ### INSTALLATION   
 - Open a terminal window
 - Update the package index and upgrade the system with the command:  
-```
+```sh
 sudo apt update
 sudo apt upgrade
 ```  
 - Install the MySQL server package with the command:  
-```
+```sh
 sudo apt install mysql-server
 ```  
 - After the installation is complete, start the MySQL service and enable it to start automatically on boot with the command:  
-```
+```sh
 sudo systemctl start mysql or sudo service mysql start
 sudo systemctl enable mysql 
 ```  
 - Run the security script to secure the installation by setting the root password and removing insecure default settings:  
-```
+```sh
 sudo mysql_secure_installation
 ```  
 Follow the on-screen prompts to answer the questions and set the root password.  
@@ -84,67 +84,67 @@ MySQL is now installed on your Ubuntu 20.04 system. You can access it by running
 #### Creating a dedicated User
 Upon installation, MySQL creates a root user account which you can use to manage your database. This user has full privileges over the MySQL server, meaning it has complete control over every database, table, user, and so on. Because of this, it’s best to avoid using this account outside of administrative functions. This step outlines how to use the root MySQL user to create a new user account and grant it privileges.  
 You must invoke `mysql` with `sudo` privileges to gain access to the root MySQL user:  
-```
+```sh
 sudo mysql
 ```  
 Once you have access to the MySQL prompt, you can create a new user with a `CREATE USER` statement. These follow this general syntax:  
-```
+```sql
 CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';
 ```   
 After creating your new user, you can grant them the appropriate privileges. The general syntax for granting user privileges is as follows:  
-```
+```sql
 GRANT PRIVILEGE ON 'database'.'table' TO 'username'@'host';
 ```  
 The `PRIVILEGE` value in this example syntax defines what actions the user is allowed to perform on the specified `database` and `table`.  
 You can grant multiple privileges to the same user in one command by separating each with a comma.  
 You can also grant a user privileges globally by entering asterisks `(*)` in place of the `database` and `table` names. In SQL, asterisks are special characters used to represent “all” databases or tables.  
-```
+```sql
 GRANT CREATE, ALTER, DROP, INSERT, UPDATE, INDEX, DELETE, SELECT, REFERENCES, RELOAD on *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
 ```   
 Note that this statement also includes `WITH GRANT OPTION`. This will allow your MySQL user to grant any permissions that it has to other users on the system. 
 The above command grants a user global privileges to CREATE, ALTER, and DROP databases, tables, and users, as well as the power to INSERT, UPDATE, and DELETE data from any table on the server. It also grants the user the ability to query data with SELECT, create foreign keys with the REFERENCES keyword, and perform FLUSH operations with the RELOAD privilege. However, you should only grant users the permissions they need.  
-```
+```sql
 GRANT ALL PRIVILEGES ON *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
 ```  
 The above command grants superuser privileges to the user on all databases and tables.
 It’s good practice to run the `FLUSH PRIVILEGES` command. This will free up any memory that the server cached as a result of the preceding `CREATE USER` and `GRANT` statements:  
-```
+```sql
 FLUSH PRIVILEGES;
 ```  
 Then you can exit the MySQL client:  
-```
+```sql
 exit
 ```  
 In the future, to log in as your new MySQL user, you’d use a command like the following:  
-```
+```sql
 mysql -u sammy -p
 ```  
 The `-p` flag will cause the MySQL client to prompt you for your MySQL user’s password in order to authenticate.   
 
 #### Testing MySQL  
 check its status.  
-```
+```sql
 systemctl status mysql.service
 ```  
 or  
-```
+```sql
 sudo service mysql status
 ```  
 This will show you the current status of the MySQL service, whether it is running or not.  
 If the MySQL service is not running, you can start it with the following command:  
-```
+```sql
 sudo systemctl start mysql
 ```  
 or   
-```
+```sql
 sudo service mysql start
 ```  
 If the MySQL service is running, but you want to stop it, you can use the following command:  
-```
+```sql
 sudo service mysql stop
 ```  
 For an additional check, you can try connecting to the database using the `mysqladmin` tool, which is a client that lets you run administrative commands. For example, this command says to connect as a MySQL user named sammy `(-u sammy)`, prompt for a password `(-p)`, and return the version.   
-```
+```sql
 sudo mysqladmin -p -u sammy version
 ```  
 
