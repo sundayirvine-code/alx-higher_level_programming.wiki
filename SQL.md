@@ -82,7 +82,7 @@ sudo mysql_secure_installation
 Follow the on-screen prompts to answer the questions and set the root password.  
 MySQL is now installed on your Ubuntu 20.04 system. You can access it by running the `mysql` command from the terminal.  
 
-#### Creating a dedicated User
+#### Create a User
 Upon installation, MySQL creates a root user account which you can use to manage your database. This user has full privileges over the MySQL server, meaning it has complete control over every database, table, user, and so on. Because of this, it’s best to avoid using this account outside of administrative functions. This step outlines how to use the root MySQL user to create a new user account and grant it privileges.  
 You must invoke `mysql` with `sudo` privileges to gain access to the root MySQL user:  
 ```sh
@@ -91,7 +91,9 @@ sudo mysql
 Once you have access to the MySQL prompt, you can create a new user with a `CREATE USER` statement. These follow this general syntax:  
 ```sql
 CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';
-```   
+```  
+
+#### Grant Priviledges    
 After creating your new user, you can grant them the appropriate privileges. The general syntax for granting user privileges is as follows:  
 
 ```sql
@@ -102,7 +104,10 @@ You can grant multiple privileges to the same user in one command by separating 
 You can also grant a user privileges globally by entering asterisks `(*)` in place of the `database` and `table` names. In SQL, asterisks are special characters used to represent “all” databases or tables.  
 
 ```sql
-GRANT CREATE, ALTER, DROP, INSERT, UPDATE, INDEX, DELETE, SELECT, REFERENCES, RELOAD on *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
+GRANT CREATE, ALTER, DROP, INSERT, UPDATE, INDEX, DELETE, SELECT, REFERENCES, RELOAD 
+ON *.* 
+TO 'sammy'@'localhost' 
+WITH GRANT OPTION;
 ```   
 Note that this statement also includes `WITH GRANT OPTION`. This will allow your MySQL user to grant any permissions that it has to other users on the system. 
 The above command grants a user global privileges to `CREATE`, `ALTER`, and `DROP` databases, tables, and users, as well as the power to `INSERT`, `UPDATE`, and `DELETE` data from any table on the server. It also grants the user the ability to query data with `SELECT`, create foreign keys with the `REFERENCES` keyword, and perform `FLUSH` operations with the `RELOAD` privilege. However, you should only grant users the permissions they need.  
@@ -110,7 +115,65 @@ The above command grants a user global privileges to `CREATE`, `ALTER`, and `DRO
 ```sql
 GRANT ALL PRIVILEGES ON *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
 ```  
-The above command grants superuser privileges to the user on all databases and tables.
+The above command grants superuser privileges to the user on all databases and tables.  
+
+#### Privilege Levels  
+- Global privileges  
+  Apply to all tables in all databases in a MYSQL server. To apply 
+  global privileges, use the `*.*` syntax.    
+
+  ```sql
+  GRANT SELECT
+  ON *.*
+  TO sam@localhost;
+  ```   
+
+- Database privileges  
+  Apply to all tables in a database.   
+
+  ```sql
+  GRANT INSERT
+  ON database_name.*
+  TO sam@localhost;
+  ```   
+
+- Table privileges  
+  Apply to all columns in a table.  
+
+  ```sql
+  GRANT DELETE
+  ON database_name.table_name
+  TO sam@localhost;
+  ```    
+
+- Column privileges  
+  Apply to single columns in a table  
+ 
+  ```sql
+  GRANT
+     SELECT (col1, col2, col3),
+     UPDATE (col4)
+  ON table_name
+  TO sam@localhost;
+  ```   
+
+- Stored Routine privileges   
+
+  ```sql
+  GRANT EXECUTE
+  ON PROCEDURE procedure_name
+  TO sam@localhost
+  ```  
+
+- Proxy User Privileges  
+
+  ```sql
+  GRANT PROXY
+  ON root
+  TO sam@localhost;
+  ```  
+`sam@localhost` assumes all privileges of root  
+
 It’s good practice to run the `FLUSH PRIVILEGES` command. This will free up any memory that the server cached as a result of the preceding `CREATE USER` and `GRANT` statements:  
 ```sql
 FLUSH PRIVILEGES;
