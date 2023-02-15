@@ -105,7 +105,7 @@ You can also grant a user privileges globally by entering asterisks `(*)` in pla
 GRANT CREATE, ALTER, DROP, INSERT, UPDATE, INDEX, DELETE, SELECT, REFERENCES, RELOAD on *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
 ```   
 Note that this statement also includes `WITH GRANT OPTION`. This will allow your MySQL user to grant any permissions that it has to other users on the system. 
-The above command grants a user global privileges to CREATE, ALTER, and DROP databases, tables, and users, as well as the power to INSERT, UPDATE, and DELETE data from any table on the server. It also grants the user the ability to query data with SELECT, create foreign keys with the REFERENCES keyword, and perform FLUSH operations with the RELOAD privilege. However, you should only grant users the permissions they need.  
+The above command grants a user global privileges to `CREATE`, `ALTER`, and `DROP` databases, tables, and users, as well as the power to `INSERT`, `UPDATE`, and `DELETE` data from any table on the server. It also grants the user the ability to query data with `SELECT`, create foreign keys with the `REFERENCES` keyword, and perform `FLUSH` operations with the `RELOAD` privilege. However, you should only grant users the permissions they need.  
 
 ```sql
 GRANT ALL PRIVILEGES ON *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
@@ -114,7 +114,26 @@ The above command grants superuser privileges to the user on all databases and t
 It’s good practice to run the `FLUSH PRIVILEGES` command. This will free up any memory that the server cached as a result of the preceding `CREATE USER` and `GRANT` statements:  
 ```sql
 FLUSH PRIVILEGES;
+```   
+
+If you need to revoke a permission, the structure is almost identical to granting it:  
+
+```sql
+REVOKE type_of_permission ON database_name.table_name FROM 'username'@'host';
 ```  
+Note that when revoking permissions, the syntax requires that you use `FROM`, instead of `TO` which you used when granting the permissions.  
+You can review a user’s current permissions by running the `SHOW GRANTS` command:  
+
+```sql
+SHOW GRANTS FOR 'username'@'host';
+```  
+
+Just as you can delete databases with `DROP`, you can use `DROP` to delete a user:  
+
+```sql
+DROP USER 'username'@'localhost';
+```    
+
 Then you can exit the MySQL client:  
 ```sql
 exit
