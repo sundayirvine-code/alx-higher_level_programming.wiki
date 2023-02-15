@@ -368,7 +368,7 @@ In SQL, a clause is a keyword or a combination of keywords and expressions that 
 
 These clauses can be combined in various ways to form complex SQL statements that retrieve, filter, and manipulate data in a database.   
 
-### Backtick and an apostrophe   
+### BACKTICS & APOSTROPHE   
 A backtick is used to enclose identifiers that contain special characters, spaces, or reserved keywords. This allows these identifiers to be used as column or table names without causing syntax errors. For example, the following SQL statement uses a backtick to enclose the column name that contains a space:  
 
 ```sql
@@ -380,7 +380,7 @@ On the other hand, an apostrophe is used to delimit strings. When using strings 
 SELECT * FROM table1 WHERE column1 = 'string value';
 ```    
 
-### MySQL Constraints  
+### MySQL CONSTRAINTS 
 Constraints are  rules that you can apply to a column or set of columns in a table to enforce data integrity. Constraints ensure that the data in the table meets certain requirements.  
 Here are some of the most common types of constraints in MySQL:   
  
@@ -486,49 +486,243 @@ Here are some of the most common types of constraints in MySQL:
   VALUES (2, 'onion,olives');
   INSERT INTO pizza_orders (order_id, toppings) 
   VALUES (3, 'sausage');
+  ```    
+
+### SUBQUERIES  
+In SQL, a subquery is a query that is nested inside another query. It can be used to retrieve data from one or more tables and then use that data as input to a second query.  
+Subqueries are often used to simplify complex queries or to perform calculations based on the results of another query.  
+Example:  
+1. Using a subquery to filter data  
+
+```sql
+SELECT * FROM employees WHERE department_id = 
+    (SELECT department_id FROM departments WHERE name = 'Sales');
+```   
+ 
+In this example, the outer query selects all the employees from the `employees` table where the `department_id` matches a value returned by the subquery.  
+The subquery selects the `department_id` from the `departments` table where the name is 'Sales'.  
+The subquery is executed first, and its results are used by the outer query to retrieve the corresponding employees.   
+
+2. Using a subquery to retrieve a specific value:  
+
+  ```sql
+  SELECT MAX(salary) FROM employees WHERE department_id = 
+      (SELECT department_id FROM departments WHERE name = 'Sales');
   ```  
 
+  In this example, the subquery is used to retrieve the 
+  `department_id` from the `departments` table where the name is 
+  'Sales'. The outer query selects the maximum salary from the 
+  `employees` table where the `department_id` matches the value 
+  returned by the subquery.  
+
+3. Using a subquery to calculate an aggregate value:  
+
+  ```sql
+  SELECT department_id, AVG(salary) FROM employees 
+      GROUP BY department_id HAVING AVG(salary) > 
+      (SELECT AVG(salary) FROM employees);
+  ```  
  
+  In this example, the subquery calculates the average salary for all 
+  employees, and the outer query calculates the average salary for 
+  each `department_id`. The `HAVING` clause filters the results to 
+  only include `department_id` values where the average salary is 
+  greater than the overall average salary.
 
+### THE JOIN  
+In most queries, we will want to see data from two or more tables. To do this, we need to join the tables in a way that matches up the right information from each one to the other.   
+In SQL, a `JOIN` clause is used to combine rows from two or more tables based on a related column between them.   
+There are several types of joins in SQL, including:
+- `INNER JOIN`: Returns only the rows that have matching values in 
+  both tables.  
 
+  ```sql
+  SELECT orders.order_id, customers.customer_name
+  FROM orders
+  INNER JOIN customers
+  ON orders.customer_id = customers.customer_id;
+  ```  
+  In this example, the `INNER JOIN` clause is used to combine the 
+  `orders` and `customers` tables based on their `customer_id` 
+  columns. The resulting table will only contain the rows where there 
+  is a match between the two tables, and will include the `order_id` 
+  and `customer_name` columns from both tables.
 
+- `LEFT JOIN`: Returns all the rows from the left table, and the 
+  matched rows from the right table. If there are no matches, the 
+  result will contain NULL values for the columns from the right 
+  table.  
 
+  ```sql
+  SELECT customers.customer_name, orders.order_id
+  FROM customers
+  LEFT JOIN orders
+  ON customers.customer_id = orders.customer_id;
+  ```   
+  In this example, the `LEFT JOIN` clause is used to combine the 
+  customers and orders tables based on their `customer_id` columns. 
+  The resulting table will include all the rows from the `customers` 
+  table, and only the matching rows from the `orders` table. If there 
+  are no matching rows in the `orders` table, the `order_id` column 
+  will contain NULL values.
 
+- `RIGHT JOIN`: Returns all the rows from the right table, and the 
+  matched rows from the left table. If there are no matches, the 
+  result will contain NULL values for the columns from the left table.  
+  ```sql
+  SELECT customers.customer_name, orders.order_id
+  FROM customers
+  RIGHT JOIN orders
+  ON customers.customer_id = orders.customer_id;
+  ```   
 
+  In this example, the `RIGHT JOIN` clause is used to combine the 
+  `customers` and `orders` tables based on their `customer_id` 
+  columns. The resulting table will include all the rows from the 
+  `orders` table, and only the matching rows from the `customers` 
+  table. If there are no matching rows in the `customers` table, the 
+  `customer_name` column will contain NULL values.
 
+- `FULL OUTER JOIN`: Returns all the rows from both tables, and the 
+  matched rows from both tables. If there are no matches, the result 
+  will contain NULL values for the columns from the table that does 
+  not have a match.  
 
+  ```sql
+  SELECT customers.customer_name, orders.order_id
+  FROM customers
+  FULL OUTER JOIN orders
+  ON customers.customer_id = orders.customer_id;
+  ```  
+  In this example, the `FULL OUTER JOIN` clause is used to combine the 
+  `customers` and `orders` tables based on their `customer_id` 
+  columns. The resulting table will include all the rows from both 
+  tables, and the matching rows from both tables. If there are no 
+  matching rows in one or both of the tables, the resulting table will 
+  contain NULL values for the columns from the table(s) that do not 
+  have a match.  
 
+- `CROSS JOIN`: Returns the `Cartesian product` of the two tables, 
+  which means every row in the first table is combined with every row 
+  in the second table. This can result in a large number of rows and 
+  is typically used for generating all possible combinations of data. 
+  Suppose we have two tables employees and departments with the 
+  following data:  
 
+  ```sql
+  employees
+  ---------
+  id  name
+  1   Alice
+  2   Bob
+  3   Charlie
 
+  departments
+  -----------
+  id  name
+  1   Sales
+  2   Marketing
+  3   Finance
+  ```   
+  If we want to generate a table that shows every possible combination 
+  of employees and departments, we can use a CROSS JOIN:  
 
+  ```sql
+  SELECT employees.name, departments.name
+  FROM employees
+  CROSS JOIN departments;
+  ```  
+  This would produce a table with 9 rows, where each employee is 
+  combined with every department:  
 
+  ```sql
+  name    name
+  ------------
+  Alice   Sales
+  Bob     Sales
+  Charlie Sales
+  Alice   Marketing
+  Bob     Marketing
+  Charlie Marketing
+  Alice   Finance
+  Bob     Finance
+  Charlie Finance
+  ```   
 
+- `SELF JOIN`: Joins a table to itself, typically used when we want to 
+  compare rows within the same table.   
+  Suppose we have a table orders that contains the following data:  
 
+  ```sql
+  orders
+  ------
+  id  customer_id  amount
+  1   1            100
+  2   2            200
+  3   1            150
+  4   3            75
+  ```  
 
+  If we want to find all pairs of orders with the same customer ID and 
+  different amounts, we can use a self join:  
 
+  ```sql
+  SELECT o1.id, o2.id, o1.amount, o2.amount
+  FROM orders o1
+  JOIN orders o2
+  ON o1.customer_id = o2.customer_id
+  AND o1.amount <> o2.amount;
+  ```  
 
+  This would produce the following table:  
 
+  ```sql
+  id  id  amount  amount
+  ---------------------
+  1   3   100     150
+  3   1   150     100
+  ```  
 
+- `NATURAL JOIN`: Performs a join based on columns with the same name 
+  in both tables. This can be a convenient way to join tables if the 
+  columns you want to join on have the same name, but it can also be 
+  risky because it can produce unexpected results if there are 
+  multiple columns with the same name.  
+  Suppose we have two tables employees and salaries with the following 
+  data:  
 
+  ```sql
+  employees
+  ---------
+  id  name    department
+  1   Alice   Sales
+  2   Bob     Marketing
+  3   Charlie Finance
 
+  salaries
+  --------
+  id  salary
+  1   50000
+  2   60000
+  3   70000
+  ```  
 
+  If we want to join the tables on the id column (which exists in both 
+  tables), we can use a NATURAL JOIN:  
 
+  ```sql
+  SELECT *
+  FROM employees
+  NATURAL JOIN salaries;
+  ```   
 
+  This would produce a table with the following columns and data:   
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  ```sql
+  id  name    department  salary
+  -------------------------------
+  1   Alice   Sales       50000
+  2   Bob     Marketing   60000
+  3   Charlie Finance     70000
+  ```
