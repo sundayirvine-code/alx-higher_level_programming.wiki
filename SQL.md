@@ -369,6 +369,7 @@ In SQL, a clause is a keyword or a combination of keywords and expressions that 
 These clauses can be combined in various ways to form complex SQL statements that retrieve, filter, and manipulate data in a database.   
 
 ### BACKTICS & APOSTROPHE   
+***  
 A backtick is used to enclose identifiers that contain special characters, spaces, or reserved keywords. This allows these identifiers to be used as column or table names without causing syntax errors. For example, the following SQL statement uses a backtick to enclose the column name that contains a space:  
 
 ```sql
@@ -380,7 +381,8 @@ On the other hand, an apostrophe is used to delimit strings. When using strings 
 SELECT * FROM table1 WHERE column1 = 'string value';
 ```    
 
-### MySQL CONSTRAINTS 
+### MySQL CONSTRAINTS   
+***
 Constraints are  rules that you can apply to a column or set of columns in a table to enforce data integrity. Constraints ensure that the data in the table meets certain requirements.  
 Here are some of the most common types of constraints in MySQL:   
  
@@ -488,7 +490,8 @@ Here are some of the most common types of constraints in MySQL:
   VALUES (3, 'sausage');
   ```    
 
-### SUBQUERIES  
+### SUBQUERIES   
+***
 In SQL, a subquery is a query that is nested inside another query. It can be used to retrieve data from one or more tables and then use that data as input to a second query.  
 Subqueries are often used to simplify complex queries or to perform calculations based on the results of another query.  
 Example:  
@@ -530,7 +533,8 @@ The subquery is executed first, and its results are used by the outer query to r
   only include `department_id` values where the average salary is 
   greater than the overall average salary.
 
-### THE JOIN   
+### THE JOIN  
+***  
 
 ![joins](https://user-images.githubusercontent.com/86722164/219014062-d240fb24-bfa2-4a72-98a6-0cca9f4b9837.PNG)
 
@@ -769,14 +773,46 @@ MINUS
 SELECT employee_name, department FROM managers;
 ```  
 
-This statement will return a result set that includes the name and department of all employees who are not managers.
+This statement will return a result set that includes the name and department of all employees who are not managers.  
+
+### INTERSECT  
+***  
+The `INTERSECT` operator is used to combine the results of two or more `SELECT` statements into a single result set that contains only the rows that appear in all `SELECT` statements.  
+For example, if you have two tables, `employees` and `managers`, and you want to find the employees who are also managers, you can use the `INTERSECT` operator as follows:  
+
+```sql
+SELECT employee_name FROM employees
+INTERSECT
+SELECT employee_name FROM managers;
+``  
+Note that the columns selected in all `SELECT` statements must be of the same data type and in the same order for the `INTERSECT` operator to work.   
 
 
+### EXISTTS
+***  
+used to check whether a subquery returns any rows. The EXISTS operator is often used in combination with a subquery that performs a more complex search or aggregation.  
+The syntax for the EXISTS operator is as follows:  
 
+```sql
+SELECT column1, column2, ... FROM table1
+WHERE EXISTS (subquery);
+```  
 
+The subquery can be any valid SELECT statement that returns one or more rows. If the subquery returns any rows, the EXISTS operator will return true and the outer query will include the rows that meet the specified condition.  
+For example, if you have two tables, "orders" and "customers", and you want to find all customers who have placed an order, you can use the EXISTS operator as follows:   
 
-
-
-
+```sql
+SELECT customer_name 
+FROM customers
+WHERE EXISTS (
+SELECT order_id 
+FROM orders 
+WHERE orders.customer_id = customers.customer_id
+);
+```  
+ 
+This statement will return the names of all customers who have placed an order. The subquery checks the "orders" table to see if any rows match the current customer ID, and the EXISTS operator returns true if at least one row is found.  
+Note that the subquery used with the EXISTS operator must return at least one column. The column doesn't need to be used in the outer query, but it must be present in the subquery.  
+Additionally, the EXISTS operator can also be used with a negation operator (NOT EXISTS) to check whether a subquery does not return any rows. The NOT EXISTS operator works in the opposite way to the EXISTS operator, and will return true only if the subquery returns no rows.
 
 
