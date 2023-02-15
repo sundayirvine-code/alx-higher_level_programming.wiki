@@ -378,16 +378,122 @@ On the other hand, an apostrophe is used to delimit strings. When using strings 
 
 ```sql
 SELECT * FROM table1 WHERE column1 = 'string value';
-```  
+```    
 
+### MySQL Constraints  
+Constraints are  rules that you can apply to a column or set of columns in a table to enforce data integrity. Constraints ensure that the data in the table meets certain requirements.  
+Here are some of the most common types of constraints in MySQL:   
+ 
+- `NOT NULL`: This constraint specifies that a column cannot have NULL 
+  values. It ensures that every row must have a value for that column.  
+  
+  ```sql
+  CREATE TABLE students (
+    id INT NOT NULL,
+    name VARCHAR(50) NOT NULL
+  );
+  ```  
 
+- `PRIMARY KEY`: This constraint defines a column or a set of columns 
+  that uniquely identify each row in a table. A primary key must be 
+  unique and cannot have NULL values.  
 
+  ```sql
+  CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(50)
+  );
+  ```  
 
+- `UNIQUE`: This constraint ensures that the values in a column or a 
+  set of columns are unique, but allows NULL values.  
 
+  ```sql
+  CREATE TABLE students (
+    id INT,
+    email VARCHAR(50) UNIQUE
+  );
+  ```  
 
+- `FOREIGN KEY`: This constraint establishes a relationship between 
+  two tables by defining a column or a set of columns in one table 
+  that refers to the primary key of another table. The foreign key 
+  ensures that the values in the referencing column must exist in the 
+  referenced table.   
+  
+  ```sql
+  CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(50)
+  );
 
+  CREATE TABLE grades (
+     id INT PRIMARY KEY,
+     student_id INT,
+     grade INT,
+     FOREIGN KEY (student_id) REFERENCES students(id)
+  );
+  ```   
+
+- `CHECK`: This constraint allows you to specify a condition that must 
+  be true for the values in a column. It is used to ensure that the 
+  values meet certain requirements.  
+
+  ```sql
+  CREATE TABLE students (
+    id INT PRIMARY KEY,
+    age INT CHECK (age >= 18)
+  );
+  ```  
+
+- `ENUM`: Allows you to define a list of possible values for a column. 
+  `ENUM` columns can have up to 65,535 distinct values.  
+
+  ```sql
+  CREATE TABLE colors (
+    id INT PRIMARY KEY,
+    name ENUM('red', 'green', 'blue')
+  );
+  ```  
+  In this example, the `colors` table has a column called `name` that 
+  can only store the values 'red', 'green', or 'blue'. This column can 
+  only have one of these values. If the value provided is not 
+  available in the `ENUM`, an empty string is inserted.    
+
+- `SET`: Allows you to define a list of possible values for a column, 
+  just like `ENUM`. However, `SET` columns can store multiple values 
+  from the list. SET columns can have up to 64 members.  
+
+  ```sql
+  CREATE TABLE pizza_orders (
+    order_id INT PRIMARY KEY,
+    toppings SET('pepperoni', 'mushroom', 'onion', 'olives', 
+    'sausage')
+  );
+  ```  
+  In this example, the `pizza_orders` table has a column called 
+  `toppings` that can store any combination of the values 'pepperoni', 
+  'mushroom', 'onion', 'olives', and 'sausage'. This means that if a 
+  customer orders a pizza with pepperoni, mushroom, and onion, those 
+  values can be stored in the toppings column as a SET.   
+  Here's an example of how you could insert data into the 
+  `pizza_orders` table:  
+
+  ```sql
+  INSERT INTO pizza_orders (order_id, toppings) 
+  VALUES (1, 'pepperoni,mushroom');
+  INSERT INTO pizza_orders (order_id, toppings) 
+  VALUES (2, 'onion,olives');
+  INSERT INTO pizza_orders (order_id, toppings) 
+  VALUES (3, 'sausage');
+  ```  
 
  
+
+
+
+
+
 
 
 
