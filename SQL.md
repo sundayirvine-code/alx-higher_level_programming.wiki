@@ -530,7 +530,11 @@ The subquery is executed first, and its results are used by the outer query to r
   only include `department_id` values where the average salary is 
   greater than the overall average salary.
 
-### THE JOIN  
+### THE JOIN   
+
+![joins](https://user-images.githubusercontent.com/86722164/219014062-d240fb24-bfa2-4a72-98a6-0cca9f4b9837.PNG)
+
+ 
 In most queries, we will want to see data from two or more tables. To do this, we need to join the tables in a way that matches up the right information from each one to the other.   
 In SQL, a `JOIN` clause is used to combine rows from two or more tables based on a related column between them.   
 There are several types of joins in SQL, including:
