@@ -729,4 +729,54 @@ There are several types of joins in SQL, including:
   1   Alice   Sales       50000
   2   Bob     Marketing   60000
   3   Charlie Finance     70000
-  ```
+  ```  
+
+### UNION & MINUS   
+*** 
+The `UNION` operator is used to combine the results of two or more `SELECT` statements into a single result set. The syntax for the `UNION` operator is as follows:  
+
+```sql
+SELECT column1, column2, ... FROM table1
+UNION
+SELECT column1, column2, ... FROM table2;
+```  
+
+The `UNION` operator will remove any duplicate rows from the result set. If you want to include duplicate rows, you can use the `UNION ALL` operator instead.  
+For example, if you have two tables, `customers` and `suppliers`, and you want to combine the results of two `SELECT` statements that retrieve data from these tables, you can use the `UNION` operator as follows:  
+
+```sql
+SELECT customer_name, address, city, country FROM customers
+UNION
+SELECT supplier_name, address, city, country FROM suppliers;
+```  
+This statement will return a result set that includes the name, address, city, and country of all customers and suppliers.    
+
+
+The `MINUS` operator is used to exclude the results of one `SELECT` statement from another. The syntax for the `MINUS` operator is as follows:  
+
+```sql
+SELECT column1, column2, ... FROM table1
+MINUS
+SELECT column1, column2, ... FROM table2;
+```   
+
+The `MINUS` operator will return only the rows that are in the result set of the first `SELECT` statement but not in the result set of the second `SELECT` statement.  
+For example, if you have two tables, "employees" and "managers", and you want to find the employees who are not managers, you can use the MINUS operator as follows:  
+
+```sql
+SELECT employee_name, department FROM employees
+MINUS
+SELECT employee_name, department FROM managers;
+```  
+
+This statement will return a result set that includes the name and department of all employees who are not managers.
+
+
+
+
+
+
+
+
+
+
