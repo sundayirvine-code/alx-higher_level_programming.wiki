@@ -765,29 +765,101 @@ Additionally, the EXISTS operator can also be used with a negation operator (NOT
 
 ### OPERATORS  
 In SQL, there are several operators that are used to perform various operations on data. Here are some of the most commonly used operators:
-- `Comparison operators`: Comparison operators are used to compare two 
-  values and return a boolean value (true or false) based on the 
-  comparison. Some of the most common comparison operators in SQL 
-  include =, <>, <, >, <=, and >=.
-- `Logical operators`: Logical operators are used to combine two or 
-  more conditions in a SQL statement. The most commonly used logical 
-  operators in SQL include AND, OR, and NOT.
-- `Arithmetic operators`: Arithmetic operators are used to perform 
-  mathematical operations on numeric data in a SQL statement. Some of 
-  the most common arithmetic operators in SQL include +, -, *, /, and 
-  %.
-- `String operators`: String operators are used to manipulate and 
-  compare character data in a SQL statement. The most commonly used 
-  string operators in SQL include CONCAT, LENGTH, and SUBSTRING.
-- Aggregate functions: Aggregate functions are used to perform 
-  calculations on a set of values and return a single value. Some of 
-  the most common aggregate functions in SQL include COUNT, SUM, AVG, 
-  MAX, and MIN.
-- `Set operators`: Set operators are used to combine or exclude data 
-  from two or more SELECT statements. The most commonly used set 
-  operators in SQL include UNION, INTERSECT, and MINUS.   
+- #### COMPARISON:  
+  Comparison operators are used to compare two values and return a 
+  boolean value (true or false) based on the comparison. Some common 
+  comparison operators in SQL include =, <>, <, >, <=, and >=.  
+
+- #### LOGICAL:  
+  Logical operators are used to combine two or more conditions in a 
+  SQL statement. The most commonly used logical operators in SQL 
+  include AND, OR, and NOT.  
+
+- #### ARTHMETIC:  
+  Arithmetic operators are used to perform mathematical operations on 
+  numeric data in a SQL statement. Some of the most common arithmetic 
+  operators in SQL include +, -, *, /, and %.  
+  Example:  
+  If you have a table called "inventory" with columns "product" and 
+  "quantity", you can use the `*` operator to calculate the total 
+  value of each product:  
+  
+  ```sql
+  SELECT product, quantity * unit_price AS total_value
+  FROM inventory;
+  ```
+  
+- #### STRING:  
+  String operators are used to manipulate and compare character data 
+  in a SQL statement. The most commonly used string operators in SQL 
+  include CONCAT, LENGTH, and SUBSTRING.  
+
+  ##### CONCAT   
+  Used to concatenate two or more strings.  
+  For example, if you have a table called "users" with columns 
+  "first_name" and "last_name", you can use the `CONCAT` function to 
+  create a full name column:   
+
+  ```sql
+  SELECT CONCAT(first_name, ' ', last_name) as full_name
+  FROM users;
+  ```  
+
+  ##### LENGTH  
+  Used to find the length of a string.  
+  For example, if you have a table called "products" with columns 
+  "product_name" and "description", you can use the `LENGTH` function 
+  to find the length of the product name and description:  
+
+  ```sql
+  SELECT product_name, LENGTH(description) AS description_length
+  FROM products;
+  ```   
+
+  ##### SUBSTRING  
+  used to extract a portion of a string.  
+  For example, if you have a table called "messages" with a column 
+  called "message_text", you can use the `SUBSTRING` function to 
+  extract the first 10 characters of each message:  
+
+  ```sql
+  SELECT SUBSTRING(message_text, 1, 10) as message_preview
+  FROM messages;
+  ```  
+  
+  ##### REPLACE  
+  Used to replace a portion of a string with another string.  
+  For example, if you have a table called "addresses" with a column 
+  called "address", you can use the `REPLACE` function to replace all 
+  instances of "St." with "Street":  
+
+  ```sql
+  SELECT REPLACE(address, 'St.', 'Street') as formatted_address
+  FROM addresses;
+  ```  
+
+  ##### UPPER and LOWER  
+  Used to convert a string to upper or lower case.  
+  For example, if you have a table called "users" with a column called 
+  "email", you can use the `UPPER` function to find all email 
+  addresses in all upper case:   
+  
+  ```sql
+  SELECT UPPER(email) as email_uppercase
+  FROM users;
+  ```  
+
+- #### AGGREGATE:   
+  Aggregate functions are used to perform calculations on a set of 
+  values and return a single value. Some of the most common aggregate 
+  functions in SQL include COUNT, SUM, AVG, MAX, and MIN.  
+
+- #### SET:   
+  Set operators are used to combine or exclude data from two or more 
+  SELECT statements. The most commonly used set operators in SQL 
+  include UNION, INTERSECT, and MINUS.   
  
-  - #### INTERSECT    
+  - ##### INTERSECT    
   The `INTERSECT` operator is used to combine the results of two or 
   more `SELECT` statements into a single result set that contains only 
   the rows that appear in all `SELECT` statements.  
@@ -804,7 +876,7 @@ In SQL, there are several operators that are used to perform various operations 
   the same data type and in the same order for the `INTERSECT` 
   operator to work.  
   
-  - #### MINUS  
+  - ##### MINUS  
   The `MINUS` operator is used to exclude the results of one `SELECT` 
   statement from another. The syntax for the `MINUS` operator is as 
   follows:  
@@ -830,7 +902,7 @@ In SQL, there are several operators that are used to perform various operations 
   This statement will return a result set that includes the name and 
   department of all employees who are not managers.   
 
-  - #### UNION  
+  - ##### UNION  
   The `UNION` operator is used to combine the results of two or more 
   `SELECT` statements into a single result set. The syntax for the 
   `UNION` operator is as follows:  
