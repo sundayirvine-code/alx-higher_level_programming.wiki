@@ -56,34 +56,85 @@ This is a simple and efficient sorting algorithm that works by repeatedly select
 ALGORITHM  
 - It uses two nested for loops to iterate through the array. The outer loop starts from the first element of the array and runs until the second last element. The inner loop starts from the element next to the current element of the outer loop and runs until the end of the array.
 - In the inner loop, the function compares the current element of the inner loop with the minimum value and index stored in the variables `min_val` and `min_index`. If the current element is smaller than the stored minimum value, the function updates the minimum value and index with the current element's value and index.
-- After the inner loop completes, if the stored minimum value is smaller than the current element of the outer loop, the function swaps the current element and the minimum element. 
+- After the inner loop completes, if the stored minimum value is smaller than the current element of the outer loop, the function swaps the current element and the minimum element.   
+
+##### PYTHON IMPLEMENTATION   
+
+```Python
+def SelectionSort(arr):
+    # Array length
+    n = len(arr)
+
+    # Iterate up to the second last element
+    for i in range(n - 1):
+
+        # Compare all values after the current
+        # Element and store the smallest one
+        min_val = arr[i + 1]
+        min_index = i + 1
+        for j in range(i + 1, n):
+            if arr[j] < min_val:
+
+                # If a min element is encountered
+                # Update the min_val and Index
+                min_val = arr[j]
+                min_index = j
+
+        # if we found a smaller element
+        # than the current one, we swap
+        if min_val < arr[i]:
+            arr[i], arr[min_index] = arr[min_index], arr[i]
+    return arr
+
+if __name__ == "__main__":
+    arr = [64, 25, 12, 22, 11]
+    print("Before: ", arr)
+    arr = SelectionSort(arr)
+    print("After: ", arr)
+```  
+
+
 ##### C IMPLEMENTATION
 ```c
 #include <stdio.h>
 
+/*Define a function to swap two integers by reference.*/
 void swap(int *a, int *b) {
     int temp = *a;
     *a = *b;
     *b = temp;
 }
 
+/* Define a function to sort an array of integers using selection sort.*/
 void Sort(int arr[], int n) {
     int min_val, min_index;
+
+    /*Iterate over each element in the array.*/
     for (int i = 0; i < n - 1; i++) {
+
+        /*Assume that the next element is the minimum value.*/
         min_val = arr[i + 1];
         min_index = i + 1;
+
+        /*Find the minimum value and its index in the remaining part 
+        of the array.*/
         for (int j = i + 1; j < n; j++) {
             if (arr[j] < min_val) {
                 min_val = arr[j];
                 min_index = j;
             }
         }
+        
+
+        /*If the minimum value is less than the current element, swap 
+        the two elements.*/
         if (min_val < arr[i]) {
             swap(&arr[i], &arr[min_index]);
         }
     }
 }
 
+/* Driver Code */
 int main() {
     int arr[] = {64, 25, 12, 22, 11};
     int n = sizeof(arr) / sizeof(arr[0]);
@@ -104,29 +155,7 @@ int main() {
     return 0;
 }
 
-```  
-##### PYTHON IMPLEMENTATION  
-```Python
-def SelectionSort(arr):
-    n = len(arr)
-    for i in range(n - 1):
-        min_val = arr[i + 1]
-        min_index = i + 1
-        for j in range(i + 1, n):
-            if arr[j] < min_val:
-                min_val = arr[j]
-                min_index = j
-        if min_val < arr[i]:
-            arr[i], arr[min_index] = arr[min_index], arr[i]
-    return arr
-
-if __name__ == "__main__":
-    arr = [64, 25, 12, 22, 11]
-    print("Before: ", arr)
-    arr = SelectionSort(arr)
-    print("After: ", arr)
-```
-
+```    
 
 #### COMPLEXITY ANALYSIS
 - The above selection sort algorithm has a time complexity of O(n^2) where n is the number of elements in the array. This is because for each element in the array, the algorithm needs to iterate through the remaining n-1 elements to find the minimum value. The outer loop runs n times and the inner loop runs n-1 times for each iteration of the outer loop. Thus the overall time complexity is O(n * (n-1)) which can be simplified as O(n^2).
