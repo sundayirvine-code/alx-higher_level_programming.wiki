@@ -14,7 +14,8 @@ Some of the most commonly used functions in the `re` module include:
 - `re.search(pattern, string)`: Searches for the first occurrence of 
    the pattern in the string and returns a match object if a match is 
    found, or `None` if no match is found.   
-   ```
+
+   ```Python
    import re
    text = "The price of the item is $10."
    pattern = r"\$\d+"
@@ -27,13 +28,15 @@ Some of the most commonly used functions in the `re` module include:
 
    #Output: Match found: $10
    ```  
+
    The pattern represents a dolar sign followed by one or more digits. 
    The `group()` method of the match object returns the matching 
    string.    
 - `re.findall(pattern, string)`: Returns a list of all non-overlapping 
    occurrences of the pattern in the string as a list of strings. If 
-   no matches are found, an empty list is returned.   
-   ```
+   no matches are found, an empty list is returned.    
+
+   ```Python
    import re
    text = "The email addresses are john@example.com and 
    jane@example.com."
@@ -44,6 +47,7 @@ Some of the most commonly used functions in the `re` module include:
   
    #Output Email addresses: ['john@example.com', 'jane@example.com']
    ```  
+
    The pattern `r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"` is 
    a regular expression pattern for matching email addresses. Here's 
    how it works:
@@ -72,8 +76,9 @@ Some of the most commonly used functions in the `re` module include:
      symbols.  
 
 - `re.split(pattern, string)`: Splits the string into a list of 
-   strings by separating it at the occurrence of the pattern.  
-   ```
+   strings by separating it at the occurrence of the pattern.   
+
+   ```Python
    import re
 
    text = "The price of the product is $100.00"
@@ -82,7 +87,8 @@ Some of the most commonly used functions in the `re` module include:
    print(result)
 
    #Output: ['The price of the product is ', '']
-   ```  
+   ```   
+
   The pattern `r"\$\d+\.\d+"` is a regular expression pattern that 
   matches strings that represent monetary values
   - The `\$` part of the pattern matches the dollar sign. The 
@@ -99,8 +105,9 @@ Some of the most commonly used functions in the `re` module include:
 
 - `re.sub(pattern, repl, string)`: Replaces all occurrences of the 
    pattern in the string with the `repl` string and returns the new 
-   string.  
-   ```
+   string.   
+
+   ```Python
    import re
    text = "The price of an item is $10 but the sale price is $5."
    pattern = r"\$\d+"
@@ -109,7 +116,8 @@ Some of the most commonly used functions in the `re` module include:
 
    # outputNew text: The price of the item is USD, but the sale price 
    is USD. 
-   ```   
+   ```    
+
    - The `\$` part of the pattern matches the dollar sign. The 
      backslash is used to escape the special meaning of the dollar 
      sign in regular expressions (which is to match the end of a 
@@ -124,7 +132,7 @@ Some of the most commonly used functions in the `re` module include:
    the same string, making it more efficient than compiling the 
    pattern for each search.  
 
-   ```
+   ```Python
    import re
 
    pattern = r"\$\d+\.\d+"
@@ -135,7 +143,8 @@ Some of the most commonly used functions in the `re` module include:
 
    #output: $100.00
 
-   ```
+   ```  
+
    In this example, the `re.compile()` function is used to compile the 
    pattern into a regular expression pattern object named 
    `price_pattern`. The `price_pattern` object is then used to search 
@@ -149,8 +158,9 @@ Some of the most commonly used functions in the `re` module include:
   returning a list of all matches as strings, it returns an iterator 
   of match objects, allowing you to access more information about each 
   match, such as the matched string and its position in the input 
-  string.  
-  ```
+  string.   
+
+  ```Python
   import re
 
   text = "The email addresses are john@example.com and 
@@ -166,9 +176,11 @@ Some of the most commonly used functions in the `re` module include:
     print("Group1:",email.group(1))
     print("Group2:",email.group(2))
     print("Group3:",email.group(3))
-  ```  
-- `re.match(pattern, string)`: It returns a match object if there is a match at the beginning of the string, and None if there is no match.  
-```
+  ```   
+
+- `re.match(pattern, string)`: It returns a match object if there is a match at the beginning of the string, and None if there is no match.   
+
+```Python
 import re
 
 text = "The date is 12/23/2022"
@@ -196,8 +208,9 @@ Here are some common methods available on a match object:
 - `start()`: Returns the starting index of the match in the string.
 - `end()`: Returns the ending index of the match in the string.
 - `span()`: Returns a tuple of the starting and ending indices of the 
-   match in the string.  
-  ```
+   match in the string.   
+
+  ```Python
   import re
 
   text = "The price of the product is $100.00"
@@ -209,14 +222,17 @@ Here are some common methods available on a match object:
   print("Start index:", result.start())
   print("End index:", result.end())
   print("Span:", result.span())
-  ```  
-  This will output:  
-  ```
+  ```   
+
+  This will output:   
+
+  ```Python
   Matched string: $100.00
   Start index: 22
   End index: 29
   Span: (22, 29)
-  ```
+  ```  
+
 - `groups()`: Returns a tuple of the subgroups matched by the regular 
    expression.  
   Capturing groups are a powerful feature of regular expressions in 
@@ -229,8 +245,9 @@ Here are some common methods available on a match object:
   We can use the `group()` method of a match object to extract all the 
   group results separately by specifying a group index.  
   Group numbering always starts with 1. The group with the index 
-  0/without an argument is always the entire match.  
-  ```
+  0/without an argument is always the entire match.   
+
+  ```Python
   import re
 
   text = "The date is 12/23/2022"
@@ -243,21 +260,25 @@ Here are some common methods available on a match object:
   print("Day:", result.group(2))
   print("Year:", result.group(3))
   print("Match:", result.group(0))
-  ```
-  This will output:  
-  ```
+  ```  
+
+  This will output:   
+
+  ```Python
   Groups: (12, 23, 2022)
   Month: 12
   Day: 23
   Year: 2022
   Match: 12/23/2022
-  ```  
+  ```   
+
   Note that `group(0)` returns the entire match, and `group(1)`, 
   `group(2)`, etc. return the corresponding subgroup matches.  
 
 You can also name your capturing groups, making it easier to refer to them later.  
-Example:  
-```
+Example:   
+
+```Python
 import re
 
 text = "The date is 12/23/2022"
@@ -268,13 +289,16 @@ result = re.search(pattern, text)
 print("Month:", result.group("month"))
 print("Day:", result.group("day"))
 print("Year:", result.group("year"))
-```  
-This will output:  
-```
+```   
+
+This will output:   
+
+```Python
 Month: 12
 Day: 23
 Year: 2022
-```  
+```   
+
 The pattern r"(?P<month>\d+)/(?P<day>\d+)/(?P<year>\d+)" is a regular expression pattern used to match a date in the format month/day/year.  
 
 - `\d+`: matches one or more digits.
@@ -318,7 +342,7 @@ A special sequence is a `\` followed by a character that has a special meaning.
 - `\s`: Matches any white-space character e.g. tab, space, line feed.
 - `\S`: Matches any non-white-space character.  
 
-  ```
+  ```Python
   import re
 
   text = "The date is 05/07/2021."
@@ -365,7 +389,7 @@ A special sequence is a `\` followed by a character that has a special meaning.
   word character. In other words, it matches the empty string, but 
   only at the beginning or end of a word.   
 
-  ```
+  ```Python
   import re
 
   text = "Hello world! 123"
