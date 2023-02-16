@@ -735,59 +735,6 @@ There are several types of joins in SQL, including:
   3   Charlie Finance     70000
   ```  
 
-### UNION & MINUS   
-*** 
-The `UNION` operator is used to combine the results of two or more `SELECT` statements into a single result set. The syntax for the `UNION` operator is as follows:  
-
-```sql
-SELECT column1, column2, ... FROM table1
-UNION
-SELECT column1, column2, ... FROM table2;
-```  
-
-The `UNION` operator will remove any duplicate rows from the result set. If you want to include duplicate rows, you can use the `UNION ALL` operator instead.  
-For example, if you have two tables, `customers` and `suppliers`, and you want to combine the results of two `SELECT` statements that retrieve data from these tables, you can use the `UNION` operator as follows:  
-
-```sql
-SELECT customer_name, address, city, country FROM customers
-UNION
-SELECT supplier_name, address, city, country FROM suppliers;
-```  
-This statement will return a result set that includes the name, address, city, and country of all customers and suppliers.    
-
-
-The `MINUS` operator is used to exclude the results of one `SELECT` statement from another. The syntax for the `MINUS` operator is as follows:  
-
-```sql
-SELECT column1, column2, ... FROM table1
-MINUS
-SELECT column1, column2, ... FROM table2;
-```   
-
-The `MINUS` operator will return only the rows that are in the result set of the first `SELECT` statement but not in the result set of the second `SELECT` statement.  
-For example, if you have two tables, "employees" and "managers", and you want to find the employees who are not managers, you can use the MINUS operator as follows:  
-
-```sql
-SELECT employee_name, department FROM employees
-MINUS
-SELECT employee_name, department FROM managers;
-```  
-
-This statement will return a result set that includes the name and department of all employees who are not managers.  
-
-### INTERSECT  
-***  
-The `INTERSECT` operator is used to combine the results of two or more `SELECT` statements into a single result set that contains only the rows that appear in all `SELECT` statements.  
-For example, if you have two tables, `employees` and `managers`, and you want to find the employees who are also managers, you can use the `INTERSECT` operator as follows:  
-
-```sql
-SELECT employee_name FROM employees
-INTERSECT
-SELECT employee_name FROM managers;
-``  
-Note that the columns selected in all `SELECT` statements must be of the same data type and in the same order for the `INTERSECT` operator to work.   
-
-
 ### EXISTTS
 ***  
 used to check whether a subquery returns any rows. The EXISTS operator is often used in combination with a subquery that performs a more complex search or aggregation.  
@@ -813,6 +760,102 @@ WHERE orders.customer_id = customers.customer_id
  
 This statement will return the names of all customers who have placed an order. The subquery checks the "orders" table to see if any rows match the current customer ID, and the EXISTS operator returns true if at least one row is found.  
 Note that the subquery used with the EXISTS operator must return at least one column. The column doesn't need to be used in the outer query, but it must be present in the subquery.  
-Additionally, the EXISTS operator can also be used with a negation operator (NOT EXISTS) to check whether a subquery does not return any rows. The NOT EXISTS operator works in the opposite way to the EXISTS operator, and will return true only if the subquery returns no rows.
+Additionally, the EXISTS operator can also be used with a negation operator (NOT EXISTS) to check whether a subquery does not return any rows. The NOT EXISTS operator works in the opposite way to the EXISTS operator, and will return true only if the subquery returns no rows.  
+
+
+### OPERATORS  
+In SQL, there are several operators that are used to perform various operations on data. Here are some of the most commonly used operators:
+- `Comparison operators`: Comparison operators are used to compare two 
+  values and return a boolean value (true or false) based on the 
+  comparison. Some of the most common comparison operators in SQL 
+  include =, <>, <, >, <=, and >=.
+- `Logical operators`: Logical operators are used to combine two or 
+  more conditions in a SQL statement. The most commonly used logical 
+  operators in SQL include AND, OR, and NOT.
+- `Arithmetic operators`: Arithmetic operators are used to perform 
+  mathematical operations on numeric data in a SQL statement. Some of 
+  the most common arithmetic operators in SQL include +, -, *, /, and 
+  %.
+- `String operators`: String operators are used to manipulate and 
+  compare character data in a SQL statement. The most commonly used 
+  string operators in SQL include CONCAT, LENGTH, and SUBSTRING.
+- Aggregate functions: Aggregate functions are used to perform 
+  calculations on a set of values and return a single value. Some of 
+  the most common aggregate functions in SQL include COUNT, SUM, AVG, 
+  MAX, and MIN.
+- `Set operators`: Set operators are used to combine or exclude data 
+  from two or more SELECT statements. The most commonly used set 
+  operators in SQL include UNION, INTERSECT, and MINUS.   
+ 
+  - #### INTERSECT    
+  The `INTERSECT` operator is used to combine the results of two or 
+  more `SELECT` statements into a single result set that contains only 
+  the rows that appear in all `SELECT` statements.  
+  For example, if you have two tables, `employees` and `managers`, and 
+  you want to find the employees who are also managers, you can use 
+  the `INTERSECT` operator as follows:  
+
+  ```sql
+  SELECT employee_name FROM employees
+  INTERSECT
+  SELECT employee_name FROM managers;
+  ```   
+  Note that the columns selected in all `SELECT` statements must be of 
+  the same data type and in the same order for the `INTERSECT` 
+  operator to work.  
+  
+  - #### MINUS  
+  The `MINUS` operator is used to exclude the results of one `SELECT` 
+  statement from another. The syntax for the `MINUS` operator is as 
+  follows:  
+
+  ```sql
+  SELECT column1, column2, ... FROM table1
+  MINUS
+  SELECT column1, column2, ... FROM table2;
+  ```    
+  The `MINUS` operator will return only the rows that are in the 
+  result set of the first `SELECT` statement but not in the result set 
+  of the second `SELECT` statement.  
+  For example, if you have two tables, "employees" and "managers", and 
+  you want to find the employees who are not managers, you can use the 
+  MINUS operator as follows:  
+
+  ```sql
+  SELECT employee_name, department FROM employees
+  MINUS
+  SELECT employee_name, department FROM managers;
+  ```  
+
+  This statement will return a result set that includes the name and 
+  department of all employees who are not managers.   
+
+  - #### UNION  
+  The `UNION` operator is used to combine the results of two or more 
+  `SELECT` statements into a single result set. The syntax for the 
+  `UNION` operator is as follows:  
+
+  ```sql
+  SELECT column1, column2, ... FROM table1
+  UNION
+  SELECT column1, column2, ... FROM table2;
+  ```  
+
+  The `UNION` operator will remove any duplicate rows from the result 
+  set. If you want to include duplicate rows, you can use the `UNION 
+  ALL` operator instead.  
+  For example, if you have two tables, `customers` and `suppliers`, 
+  and you want to combine the results of two `SELECT` statements that 
+  retrieve data from these tables, you can use the `UNION` operator as 
+  follows:  
+
+  ```sql
+  SELECT customer_name, address, city, country FROM customers
+  UNION
+  SELECT supplier_name, address, city, country FROM suppliers;
+  ```  
+  This statement will return a result set that includes the name, 
+  address, city, and country of all customers and suppliers.    
+
 
 
