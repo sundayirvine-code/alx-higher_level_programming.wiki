@@ -1,4 +1,5 @@
-### INTRO  
+### INTRO   
+***  
 A sorting algorithm is one that puts elements in a list into an order.  
 The most frequently used orders are:  
 - Numerical order  
@@ -15,7 +16,8 @@ Formally , the output of any sorting algorithm must satisfy two conditions.
 - The output is a permutation of the input. i.e. it is a reordering yet retaining all of the original elements.  
 For optimum efficiency, the input data should be stored in a data structure that allows random access rather than one that allows only sequential access.  
 
-### CLASSIFICATION  
+### CLASSIFICATION   
+*** 
 Sorting algorithms can be classified by:  
 - Computational complexity.
   This classifies an algorithm based on its usage of resources. This gives 3 behaviors in terms of the size of the list  
@@ -42,11 +44,13 @@ Sorting algorithms can be classified by:
  online algorithms can sort a constant stream of input.
 
 
-### COMPARISON OF ALGORITHMS  
+### COMPARISON OF ALGORITHMS   
+***
 ![SORT](https://user-images.githubusercontent.com/86722164/213532483-1f2d1b71-fa95-4670-aa24-c4e04e45e275.PNG)  
 
 
-### 1. SELECTION SORT  
+### 1. SELECTION SORT   
+***
 This is a simple and efficient sorting algorithm that works by repeatedly selecting the smallest or largest element from the unsorted portion of the list and moving it to the sorted portion of the list.  
 
 ALGORITHM  
@@ -54,7 +58,7 @@ ALGORITHM
 - In the inner loop, the function compares the current element of the inner loop with the minimum value and index stored in the variables `min_val` and `min_index`. If the current element is smaller than the stored minimum value, the function updates the minimum value and index with the current element's value and index.
 - After the inner loop completes, if the stored minimum value is smaller than the current element of the outer loop, the function swaps the current element and the minimum element. 
 ##### C IMPLEMENTATION
-```
+```c
 #include <stdio.h>
 
 void swap(int *a, int *b) {
@@ -102,7 +106,7 @@ int main() {
 
 ```  
 ##### PYTHON IMPLEMENTATION  
-```
+```Python
 def SelectionSort(arr):
     n = len(arr)
     for i in range(n - 1):
@@ -129,9 +133,8 @@ if __name__ == "__main__":
 - In terms of space complexity, the algorithm only uses a constant amount of extra space for variables such as `min_val` and `min_index`, making the space complexity O(1).
 - The algorithm is stable. This is because it preserves the relative order of elements with equal values. In other words, if two elements have the same value, the algorithm will maintain their original order and not swap them. This is because the algorithm compares and swaps elements based on their values and not their positions in the array.
 
-***
-
-### 2. BUBLE SORT  
+### 2. BUBLE SORT   
+*** 
 Bubble sort is a simple sorting algorithm that repeatedly steps through the list to be sorted, compares each pair of adjacent items and swaps them if they are in the wrong order.  
 The pass trough the list is repeated until no swaps are needed, which indicates the list is sorted.  
 It has a time complexity of `O(n^2)` in the worst and average cases making it inefficient for large data sets.  
@@ -150,7 +153,7 @@ If `current` is not greater than `nex`, decrement the value of `flag` by 1.
 - The function doesn't return anything
  
 #### C IMPLEMENTATION
-```
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -205,7 +208,7 @@ int main(void)
 }
 ```
 #### PYTHON IMPLEMENTATION
-```
+```Python
 def bubble_sort(arr):
     # Array length
     n = len(arr)
@@ -255,7 +258,8 @@ The bubble sort algorithm is stable.
 
 ***
 
-### 3. INSERTION SORT
+### 3. INSERTION SORT  
+***
 It is a simple sorting algorithm that builds the final sorted list one item at a time.  
 It iterates through the list, and for each element, it compares it with the elements on its left and finds the correct position of that element.  
 It is efficient for small data sets and is also useful when the input array is almost sorted.  
@@ -272,7 +276,7 @@ it has a time complexity of `O(n^2)` in the worst and average case.
 - If the current element is not less than the element at index `j-1`, break out of the while loop.  
 
 #### PYTHON IMPLEMENTATION
-```
+```Python
 def insertion_sort(arr):
     n = len(arr)
     for k in range(1, n):
@@ -293,7 +297,7 @@ if __name__ == '__main__':
     print('After: ', arr)
 ```  
 #### C IMPLEMENTATION
-```
+```c
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -342,12 +346,13 @@ BOUNDARY CASES:
 Insertion sort takes maximum time to sort if elements are sorted in reverse order. And it takes minimum time (Order of n) when elements are already sorted.   
 Insertion sort is a stable sorting algorithm.  
 
-### INSERTION SORT FOR DOUBLY LINKED LIST  
+### INSERTION SORT FOR DOUBLY LINKED LIST   
+***
 The code below is an implementation of an in-place insertion sort algorithm for a doubly linked list. The function takes in a pointer to the head of the linked list and sorts the elements of the list in ascending order. The function starts by checking if the list is empty or has only one element, in which case it exits with an error message. Then, it iterates through the list, comparing the current node's data with the data of the previous node, and swapping them if the current node's data is smaller. If the previous node is the first node in the list, the function updates the head pointer accordingly. The function continues to iterate through the list and sort the elements until all elements are in the correct order.  
 
 #### C IMPLEMENTATION
 
-```
+```c
 // Define node of a linked list
 typedef struct Node
 {
@@ -421,7 +426,7 @@ void insertion(Node **head)
 ```
 #### PYTHON IMPLEMENTATION
 
-```
+```Python
 def insertion_sort(head):
     # empty list
     if not head:
