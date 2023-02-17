@@ -4,7 +4,10 @@ With CSS, you can define the layout, colors, fonts, and other visual aspects of 
 CSS works by selecting elements in the HTML document and applying styles to those elements. The styles are defined in a separate CSS file or embedded in the HTML document itself.  
 CSS styles can be applied to elements based on their tag name, class, ID, or other attributes.   
 
-### SELECTORS  
+### SELECTORS   
+
+***
+
 In CSS, selectors are used to target and apply styles to specific elements in an HTML document.   
 Selectors can be based on a variety of criteria, including element names, IDs, classes, attributes, and more.  
 Here are some common CSS selectors:  
@@ -73,7 +76,10 @@ Here are some common CSS selectors:
     background-color: blue;
   }
   ```  
-### Properties  
+### PROPERTIES  
+
+***
+  
 A property is a keyword or a set of keywords that are associated with a value.   
 - `Border`: This property sets the border around an element.
 - `Margin`: This property sets the margin around an element.
@@ -112,7 +118,10 @@ p.intro {
 }
 ```    
 
-### Referencing CSS    
+### REFERENCING  
+
+***
+  
 In order to get our CSS talking to our HTML, we need to reference our CSS file within our HTML. The best practice for referencing our CSS is to include all of our styles in a single external style sheet, which is referenced from within the `<head>` element of our HTML document.  
 To create our external CSS style sheet, we’ll want to use our text editor of choice to create a new plain text file with a `.css` file extension. Our CSS file should be saved within the same folder, or a subfolder, where our HTML file is located.  
 Within the `<head>` element of the HTML document, the `<link>` element is used to define the relationship between the HTML file and the CSS file. Because we are linking to CSS, we use the `rel` attribute with a value of stylesheet to specify their relationship. Furthermore, the `href` (or hyperlink reference) attribute is used to identify the location, or path, of the CSS file.  
@@ -125,7 +134,10 @@ Within the `<head>` element of the HTML document, the `<link>` element is used t
 Other options for referencing CSS include using internal and inline styles.  
 
 
-###  CSS Resets  
+###  RESETS  
+
+***
+ 
 Every web browser has its own default styles for different elements. How Google Chrome renders headings, paragraphs, lists, and so forth may be different from how Internet Explorer does. To ensure cross-browser compatibility, CSS resets have become widely used.  
 CSS resets take every common HTML element with a predefined style and provide one unified style for all browsers. These resets generally involve removing any sizing, margins, paddings, or additional styles and toning these values down. Because CSS cascades from top to bottom our reset needs to be at the very top of our style sheet.     
 Doing so ensures that those styles are read first and that all of the different web browsers are working from a common baseline. 
