@@ -207,7 +207,88 @@ The code also applies the following styles to specific HTML elements:
   menu, nav, and section.
 - Sets the line-height of the body element to 1.
 - Removes the default quotation marks for blockquote and q elements.
-- Removes any spacing between table cells.
+- Removes any spacing between table cells.   
+
+
+### INLINE STYLING  
+Inline styling refers to the practice of adding styles directly to an HTML element using the "style" attribute. This allows you to add styles to an individual element without the need for a separate CSS file. Inline styling is useful for small or one-off changes, but it is generally not recommended for larger projects, as it can become difficult to manage and maintain as the codebase grows.  
+Here's an example of how to add inline styling to an HTML element:   
+
+```HTML
+<p style="color: blue; font-size: 16px;">
+This text is blue and 16 pixels in size.
+</p>
+```   
+
+You can add multiple styles to an element using inline styling, by separating them with a semicolon (;). Here's an example:  
+
+```HTML
+<p style="color: blue; font-size: 16px; margin-top: 20px;">
+This text is blue, 16 pixels in size, and has a top margin of 20 pixels.
+</p>
+```   
+
+Inline styling can be useful in certain situations, such as:
+- Making small or one-off changes: If you need to make a small change 
+  to an element, such as changing its color or font size, inline 
+  styling can be a quick and easy way to do this without having to 
+  create a separate CSS file.
+- Email templates: When creating email templates, it's common to use 
+  inline styling to ensure that the email looks consistent across 
+  different email clients, which may not support external stylesheets.
+- Testing styles: When you're first developing a site, it can be 
+  useful to test different styles on individual elements using inline 
+  styles before finalizing the styles in a separate stylesheet.
+- Overriding external styles: In some cases, you may want to override 
+  a specific style that's defined in an external stylesheet. In this 
+  case, you can use inline styling to apply a specific style to an 
+  individual element.  
+
+
+### SPECIFICITY  
+CSS specificity is a measure of how specific a CSS selector is, and determines which styles are applied to an element when there are conflicting styles defined.  
+In general, the more specific a selector is, the higher its specificity, and the more weight its styles carry.  
+The specificity of a CSS selector is determined by the number of selectors and the types of selectors used. Here's a breakdown of how specificity is calculated:  
+- `ID selectors`: An ID selector is the most specific type of 
+  selector, and has the highest specificity. An ID selector consists 
+  of the "#" symbol followed by the ID of an element, and is written 
+  like this: `#example-id`.
+- `Class selectors`, `attribute selectors`, and `pseudo-classes`: 
+  These selectors are less specific than ID selectors, but more 
+  specific than element selectors. Class selectors start with a "." 
+  symbol, attribute selectors are enclosed in square brackets, and 
+  pseudo-classes start with a ":" symbol.
+- `Element selectors`: These selectors are the least specific, and 
+  have the lowest specificity. An element selector targets all 
+  instances of a specific HTML element on a page. For example, the "p" 
+  selector will target all paragraphs on a page.  
+
+
+When multiple selectors are used to target the same element, the selector with the highest specificity will take precedence. If two selectors have the same specificity, the one that appears last in the stylesheet will take precedence.  
+ 
+If the element has inline styling, that automatically1 wins (1,0,0,0 points)  
+For each ID value, apply 0,1,0,0 points  
+For each class value (or pseudo-class or attribute selector), apply 0,0,1,0 points  
+For each element reference, apply 0,0,0,1 point
+
+N/B:  
+- The universal selector `*` has no specificity value (0,0,0,0)
+- Pseudo-elements (e.g. :first-line) get 0,0,0,1 unlike their psuedo- 
+  class brethren which get 0,0,1,0
+- The pseudo-class `:not()` adds no specificity by itself, only what’s 
+  inside it’s parentheses.
+- The `!important` value appended a CSS property value is an automatic 
+  win. It overrides even inline styles from the markup. The only way 
+  an !important value can be overridden is with another !important 
+  rule declared later in the CSS and with equal or great specificity 
+  value otherwise. You could think of it as adding 1,0,0,0,0 to the 
+  specificity value.  
+
+
+### [CENTERING  ](https://css-tricks.com/centering-css-complete-guide/)
+
+
+
 
 
  
