@@ -263,25 +263,46 @@ The specificity of a CSS selector is determined by the number of selectors and t
   instances of a specific HTML element on a page. For example, the "p" 
   selector will target all paragraphs on a page.  
 
+#### Calculation  
+Here's how to compute the specificity value for a CSS selector:
+- Start with a base specificity 0
+- For each ID selector in the selector, add 100 to the specificity 
+  value.
+- For each class `.class` or pseudo class `:hover` or attribute 
+ `[href]` selector in the selector, add 10 to the specificity value.
+- For each element selector `div` or pseudo-element `:before` in the 
+  selector, add 1 to the specificity value.
+- Inline style gets a specificity value of 1000, and is always given 
+  the highest priority!
+- For each level of nesting in the selector, add the specificity value 
+  of the parent selector.
+- If the selector contains the universal selector (*) or combinators 
+  (+, >, ~), do not add any specificity points.
+- If two selectors have the same specificity value, the one that 
+  appears last in the CSS file will take precedence.  
+
+| Selector | Specificity | Calculation |
+| -------- | -------- | -------- |
+| p | 1 | 1 |
+| p.test | 11 | 1 + 10 |
+| p#demo | 101 | 1 + 100 |
+| `<p style="color: pink;">` | 1000 | 1000 |
+| #demo | 100 | 100 |
+| .test | 10 | 10 |
+| p.test1.test2 | 21 | 1 + 10 + 10 |
+| #navbar p#demo | 201 | 100 + 1 + 100 |
+| `*` | 0 | 0 |  
 
 When multiple selectors are used to target the same element, the selector with the highest specificity will take precedence. If two selectors have the same specificity, the one that appears last in the stylesheet will take precedence.  
- 
-If the element has inline styling, that automatically1 wins (1,0,0,0 points)  
-For each ID value, apply 0,1,0,0 points  
-For each class value (or pseudo-class or attribute selector), apply 0,0,1,0 points  
-For each element reference, apply 0,0,0,1 point
 
 N/B:  
-- The universal selector `*` has no specificity value (0,0,0,0)
-- Pseudo-elements (e.g. :first-line) get 0,0,0,1 unlike their psuedo- 
-  class brethren which get 0,0,1,0
 - The pseudo-class `:not()` adds no specificity by itself, only what’s 
   inside it’s parentheses.
 - The `!important` value appended a CSS property value is an automatic 
   win. It overrides even inline styles from the markup. The only way 
   an !important value can be overridden is with another !important 
   rule declared later in the CSS and with equal or great specificity 
-  value otherwise. You could think of it as adding 1,0,0,0,0 to the 
+  value otherwise. You could think of it as adding 10000 to the 
   specificity value.  
 
 
