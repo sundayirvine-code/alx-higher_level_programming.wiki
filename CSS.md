@@ -1,0 +1,201 @@
+CSS - Cascading Style Sheets  
+a style sheet language used for describing the look and formatting of a document written in a markup language like HTML.  
+With CSS, you can define the layout, colors, fonts, and other visual aspects of a web page.  
+CSS works by selecting elements in the HTML document and applying styles to those elements. The styles are defined in a separate CSS file or embedded in the HTML document itself.  
+CSS styles can be applied to elements based on their tag name, class, ID, or other attributes.   
+
+### SELECTORS  
+In CSS, selectors are used to target and apply styles to specific elements in an HTML document.   
+Selectors can be based on a variety of criteria, including element names, IDs, classes, attributes, and more.  
+Here are some common CSS selectors:  
+- `Element/ Type Selector`: The element selector targets all instances 
+  of a particular HTML element. For example, the selector `p` targets 
+  all paragraph elements in the document.  
+
+  ```CSS
+  p {
+    color: red;
+  }
+  ```  
+
+- `Class Selector`: The class selector targets all elements that have 
+  a specific class attribute. Class selectors are denoted by a dot 
+  (".") followed by the class name. For example, the selector `.my- 
+  class` targets all elements with the class attribute "my-class".
+
+  ```CSS
+  .my-class {
+    font-size: 18px;
+  }
+  ```  
+
+- `ID Selector`: The ID selector targets a single element with a 
+  specific ID attribute. ID selectors are denoted by a hash symbol 
+  ("#") followed by the ID name. For example, the selector `#my-id` 
+  targets the element with the ID attribute "my-id".  
+
+  ```CSS
+  #my-id {
+    background-color: yellow;
+  }
+  ```
+
+- `Descendant Selector`: The descendant selector targets an element 
+  that is a descendant of another element. This selector is denoted by 
+  a space between two other selectors. For example, the selector `ul 
+  li` targets all list items that are descendants of unordered lists.  
+
+  ```CSS
+  ul li {
+    font-weight: bold;
+  }
+  ```  
+
+- `Child Selector`: The child selector targets an element that is a 
+  direct child of another element. This selector is denoted by the ">" 
+  symbol between two other selectors. For example, the selector `ul > 
+  li` targets all list items that are direct children of unordered 
+  lists.  
+
+  ```CSS
+  ul > li {
+    list-style: none;
+  }
+  ```
+
+- `Attribute Selector`: The attribute selector targets elements with a 
+  specific attribute. This selector is denoted by square brackets and 
+  the name of the attribute. For example, the selector `[type="text"]` 
+  targets all input elements with the type attribute set to "text".   
+
+  ```CSS
+  input[type="submit"] {
+    background-color: blue;
+  }
+  ```  
+### Properties  
+A property is a keyword or a set of keywords that are associated with a value.   
+- `Border`: This property sets the border around an element.
+- `Margin`: This property sets the margin around an element.
+- `Padding`: This property sets the padding inside an element.
+- `Text-align`: This property sets the horizontal alignment of text 
+  inside an element.
+- `Text-decoration`: This property sets the decoration (e.g. 
+  underline, strikethrough) on text inside an element.
+- `Display`: This property sets how an element should be displayed 
+  (e.g. block, inline, none).
+- `Position`: This property sets the positioning of an element (e.g. 
+  static, relative, absolute, fixed).
+- `Float`: This property sets the horizontal positioning of an element 
+  (e.g. left, right).
+- `Overflow`: This property sets what happens when an element's 
+  content overflows its container.
+- `Box-sizing`: This property sets how the width and height of an 
+  element are calculated (e.g. content-box, border-box).
+- `Transition`: This property sets the transition effect for an 
+  element when its style changes.
+- `Transform`: This property sets the transformation (e.g. rotation, 
+  scaling) of an element.
+- `Box-shadow`: This property sets the shadow around an element.
+- `Background`-image: This property sets the background image of an 
+  element.
+- `Z-index`: This property sets the stacking order of positioned 
+  elements.
+
+CSS uses a set of rules to define styles. Each rule consists of a selector and one or more declarations.   
+The selector specifies which element or elements the rule applies to, and the declarations define the styles to be applied to those elements.   Declarations consist of a property name and a value, separated by a colon.    
+Here's an example of a CSS rule that sets the font size of all paragraphs with a class of "intro" to 16 pixels:  
+
+```CSS
+p.intro {
+  font-size: 16px;
+}
+```    
+
+### Referencing CSS    
+In order to get our CSS talking to our HTML, we need to reference our CSS file within our HTML. The best practice for referencing our CSS is to include all of our styles in a single external style sheet, which is referenced from within the `<head>` element of our HTML document.  
+To create our external CSS style sheet, we’ll want to use our text editor of choice to create a new plain text file with a `.css` file extension. Our CSS file should be saved within the same folder, or a subfolder, where our HTML file is located.  
+Within the `<head>` element of the HTML document, the `<link>` element is used to define the relationship between the HTML file and the CSS file. Because we are linking to CSS, we use the `rel` attribute with a value of stylesheet to specify their relationship. Furthermore, the `href` (or hyperlink reference) attribute is used to identify the location, or path, of the CSS file.  
+
+```css
+<head>
+  <link rel="stylesheet" href="main.css">
+</head>
+```  
+Other options for referencing CSS include using internal and inline styles.  
+
+
+###  CSS Resets  
+Every web browser has its own default styles for different elements. How Google Chrome renders headings, paragraphs, lists, and so forth may be different from how Internet Explorer does. To ensure cross-browser compatibility, CSS resets have become widely used.  
+CSS resets take every common HTML element with a predefined style and provide one unified style for all browsers. These resets generally involve removing any sizing, margins, paddings, or additional styles and toning these values down. Because CSS cascades from top to bottom our reset needs to be at the very top of our style sheet.     
+Doing so ensures that those styles are read first and that all of the different web browsers are working from a common baseline. 
+
+#### Eric Meyer's CSS reset  
+
+```css
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+```   
+
+The code applies the following styles to all HTML elements:
+- Sets the margin, padding, and border of all elements to 0.
+- Sets the font-size of all elements to 100%.
+- Inherits the font family of the parent element for all elements.
+- Sets the vertical alignment of all elements to baseline.  
+
+The code also applies the following styles to specific HTML elements:
+- Sets the display property of the following elements to block: 
+  article, aside, details, figcaption, figure, footer, header, hgroup, 
+  menu, nav, and section.
+- Sets the line-height of the body element to 1.
+- Removes the default quotation marks for blockquote and q elements.
+- Removes any spacing between table cells.
+
+
+ 
