@@ -306,7 +306,72 @@ N/B:
   specificity value.  
 
 
-### [CENTERING  ](https://css-tricks.com/centering-css-complete-guide/)
+### [CENTERING  ](https://css-tricks.com/centering-css-complete-guide/)  
+
+### BOX MODEL  
+In CSS, the box model is a concept that describes how elements on a web page are laid out and how their size is calculated.  
+It consists of four layers:
+- `Content layer`: This is where the actual content of the element is 
+  located, such as text or an image.
+- `Padding layer`: This layer surrounds the content and provides space 
+  between the content and the border.
+- `Border layer`: This layer surrounds the padding and provides a 
+  visible boundary around the element.
+- `Margin layer`: This layer surrounds the border and provides space 
+  between the element and adjacent elements on the page.   
+
+These layers are visualized as a series of nested boxes, with the content layer being the innermost box and the margin layer being the outermost box.   
+
+```CSS
++--------------------------------+
+|             margin             |
+|                                |
+|  +--------------------------+  |
+|  |          border          |  |
+|  |                          |  |
+|  |  +--------------------+  |  |
+|  |  |       padding      |  |  |
+|  |  |                    |  |  |
+|  |  |  +--------------+  |  |  |
+|  |  |  |   content    |  |  |  |
+|  |  |  |              |  |  |  |
+|  |  |  +--------------+  |  |  |
+|  |  |                    |  |  |
+|  |  +--------------------+  |  |
+|  |                          |  |
+|  +--------------------------+  |
+|                                |
++--------------------------------+
+
+```  
+
+The box model includes several properties that affect the sizing, positioning, and appearance of an element.  
+Here are some of the key box properties in CSS:  
+- `Width` and `height`: These properties set the dimensions of an 
+  element's content area. By default, the width and height do not 
+  include padding, border, or margin.
+- `Padding`: Padding is the space between an element's content area 
+  and its border. You can set padding on all sides of an element using 
+  the padding property, or you can set it separately for each side 
+  using padding-top, padding-right, padding-bottom, and padding-left.
+- `Border`: The border surrounds an element's padding and content 
+  area. You can set the width, style, and color of an element's border 
+  using the border property. You can also set these properties 
+  separately for each side of the border using border-top, border- 
+  right, border-bottom, and border-left.
+- `Margin`: The margin is the space outside an element's border. You 
+  can set margin on all sides of an element using the margin property, 
+  or you can set it separately for each side using margin-top, margin- 
+  right, margin-bottom, and margin-left.
+- `Box-sizing`: This property controls how the size of an element is 
+  calculated. By default, the size of an element is calculated as the 
+  sum of its content width and height, plus any padding, border, and 
+  margin. If you set the box-sizing property to border-box, however, 
+  the size of the element will be calculated as the sum of its content 
+  width and height, including padding and border.
+- `Display`: This property determines how an element is laid out on 
+  the page. Some common values for the display property include block, 
+  inline, and inline-block.
 
 
 
