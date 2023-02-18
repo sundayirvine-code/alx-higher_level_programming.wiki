@@ -371,7 +371,212 @@ Here are some of the key box properties in CSS:
   width and height, including padding and border.
 - `Display`: This property determines how an element is laid out on 
   the page. Some common values for the display property include block, 
-  inline, and inline-block.
+  inline, and inline-block.    
+
+
+### FLEXBOX  
+CSS Flexbox is a layout module in CSS that allows developers to easily arrange and align elements within a container.   
+It aims at providing a more efficient way to lay out, align and distribute space among items in a container, even when their size is unknown and/or dynamic   
+A flex container expands items to fill available free space or shrinks them to prevent overflow.   
+It is a one-dimensional layout system, meaning it deals with either columns or rows, but not both at the same time.  
+The basic idea behind flexbox is to give the container the ability to expand and shrink its items to best fill the available space.   
+This is achieved by using a set of properties on the container(parent element aka flex container)and its children (aka flex items), which allow you to specify the direction, order, alignment, spacing, and sizing of the elements within the container.   
+the flex layout is based on “flex-flow directions”.    
+![flex](https://user-images.githubusercontent.com/86722164/219869977-27cd4355-26d9-45cc-8709-81b9e10ecc06.PNG)
+
+Items will be laid out following either the main axis (from main-start to main-end) or the cross axis (from cross-start to cross-end).   
+ 
+- `main axis` – The primary axis along which flex items are laid out. 
+  It is not necessarily horizontal; it depends on the `flex- 
+  direction` property
+- `main-start | main-end` – The flex items are placed within the 
+  container starting from main-start and going to main-end.
+- `main size` – A flex item’s width or height, whichever is in the 
+  main dimension, is the item’s main size.
+- `cross axis` – The axis perpendicular to the main axis. Its 
+  direction depends on the main axis direction.
+- `cross-start | cross-end` – Flex lines are filled with items and 
+  placed into the container starting on the cross-start side of the 
+  flex container and going toward the cross-end side.
+- `cross size` – The width or height of a flex item, whichever is in 
+  the cross dimension, is the item’s cross size.
+
+Some of the key properties used in flexbox include:  
+- Properties for the Parent (flex container):
+  - `display: flex` - This sets the container to be a flex container.
+    A value of `inline-flex` will set the children to be inline 
+    elements  
+
+    ```css
+    .container{
+      display: flex; /*or inline-flex*/
+    }
+    ```  
+
+  - `flex-direction` - This specifies the direction of the main axis, 
+    which can be row or column.  
+
+    ```css
+    .container {
+      flex-direction: row | row-reverse | column | column-reverse;
+    }
+    ```     
+    - row (default): left to right
+    - row-reverse: right to left in
+    - column: same as row but top to bottom
+    - column-reverse: same as row-reverse but bottom to top  
+
+  - `flex-wrap` - This controls whether the items should wrap to the 
+    next line when they reach the end of the container. By default, 
+    flex items will all try to fit onto one line.   
+
+    ```css
+      .container {
+      flex-wrap: nowrap | wrap | wrap-reverse;
+      }
+    ```  
+    - `nowrap` (default): all flex items will be on one line
+    - `wrap`: flex items will wrap onto multiple lines, from top to 
+      bottom.
+    - `wrap-reverse`: flex items will wrap onto multiple lines from 
+      bottom to top.  
+
+  - `flex-flow`: This is a shorthand for the flex-direction and flex- 
+     wrap   
+
+     ```css
+     .container {
+       flex-flow: column wrap;
+     }
+     ```
+
+  - `justify-content` - This aligns items along the main axis. It 
+    helps distribute extra free space leftover when either all the 
+    flex items on a line are inflexible, or are flexible but have 
+    reached their maximum size.  
+
+    ```css
+    .container {
+      justify-content: flex-start | flex-end | center | space-between 
+    | space-around | space-evenly | start | end | left | right ... + 
+    safe | unsafe;
+    }
+    ```  
+    There are also two additional keywords you can pair with these 
+    values: safe and unsafe. Using safe ensures that however you do 
+    this type of positioning, you can’t push an element such that it 
+    renders off-screen 
+
+  - `align-items` - This aligns items along the cross axis.  
+
+    ```css
+    .container {
+      align-items: stretch | flex-start | flex-end | center | 
+    baseline | first baseline | last baseline | start | end | self- 
+    start | self-end + ... safe | unsafe;
+    }
+    ```   
+    - stretch (default): stretch to fill the container (still respect 
+      min-width/max-width)
+
+  - `align-content`: Used to align a flex container's lines within 
+     the container when there is extra space in the cross axis. It 
+     applies only when the flex container has multiple lines of items 
+     that wrap because of `flex-wrap: wrap` or `flex-wrap: wrap- 
+     reverse`. The align-content property works similar to justify- 
+     content, but it aligns the lines of items in the cross axis 
+     rather than the individual items themselves.  
+
+      ```css
+      .container {
+        align-content: flex-start | flex-end | center | space-between 
+      | space-around | space-evenly | stretch | start | end | 
+      baseline | first baseline | last baseline + ... safe | unsafe;
+      }
+      ```  
+
+  - `gap`, `row-gap`, `column-gap`: explicitly controls the space 
+     between flex items.  
+
+     ```css
+     .container {
+       display: flex;
+       ...
+       gap: 10px;
+       gap: 10px 20px; /* row-gap column gap */
+       row-gap: 10px;
+       column-gap: 20px;
+     }
+     ```  
+
+- Properties for the Children (flex items)  
+
+  - `order` - This specifies the order in which items should appear 
+    in the flex container. By default, flex items are laid out in the 
+    source order. However, the order property controls the order in 
+    which they appear in the flex container. Items with the same 
+    order revert to source order.   
+
+    ```css
+    .item {
+      order: 5; /* default is 0 */
+    }
+    ```  
+
+  - `flex-grow`: This defines the ability for a flex item to grow if 
+     necessary. It accepts a unitless value that serves as a 
+     proportion. It dictates what amount of the available space 
+     inside the flex container the item should take up. If all items 
+     have flex-grow set to 1, the remaining space in the container 
+     will be distributed equally to all children. Negative numbers 
+     are invalid.   
+
+     ```css
+     .item {
+       flex-grow: 4; /* default 0 */
+     }
+     ```  
+
+  - `flex-shrink`: This defines the ability for a flex item to shrink 
+     if necessary. Negative numbers are invalid.  
+
+     ```css
+     .item {
+       flex-shrink: 3; /* default 1 */
+     }
+     ```
+  
+  - flex-basis
+  - `flex`: This is the shorthand for flex-grow, flex-shrink and 
+     flex-basis combined.  The second and third parameters (flex- 
+     shrink and flex-basis) are optional. The default is 0 1 auto, 
+     but if you set it with a single number value, like flex: 5;, 
+     that changes the flex-basis to 0%, so it’s like setting flex- 
+     grow: 5; flex-shrink: 1; flex-basis: 0%;.  
+
+    ```css
+    .item {
+      flex: none | [ <'flex-grow'> <'flex-shrink'>? || <'flex-basis'> 
+    ]
+    }
+    ```  
+
+  - `align-self`: This allows the default alignment (or the one 
+     specified by align-items) to be overridden for individual flex 
+     items.  
+
+    ```css
+    .item {
+      align-self: auto | flex-start | flex-end | center | baseline | 
+    stretch;
+    }
+    ```  
+
+Note that float, clear and vertical-align have no effect on a flex item.  
+
+
+  
+
 
 
 
