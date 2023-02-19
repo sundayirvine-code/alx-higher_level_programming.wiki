@@ -211,6 +211,9 @@ The code also applies the following styles to specific HTML elements:
 
 
 ### INLINE STYLING  
+
+***
+
 Inline styling refers to the practice of adding styles directly to an HTML element using the "style" attribute. This allows you to add styles to an individual element without the need for a separate CSS file. Inline styling is useful for small or one-off changes, but it is generally not recommended for larger projects, as it can become difficult to manage and maintain as the codebase grows.  
 Here's an example of how to add inline styling to an HTML element:   
 
@@ -246,6 +249,9 @@ Inline styling can be useful in certain situations, such as:
 
 
 ### SPECIFICITY  
+
+***
+
 CSS specificity is a measure of how specific a CSS selector is, and determines which styles are applied to an element when there are conflicting styles defined.  
 In general, the more specific a selector is, the higher its specificity, and the more weight its styles carry.  
 The specificity of a CSS selector is determined by the number of selectors and the types of selectors used. Here's a breakdown of how specificity is calculated:  
@@ -309,6 +315,9 @@ N/B:
 ### [CENTERING  ](https://css-tricks.com/centering-css-complete-guide/)  
 
 ### BOX MODEL  
+
+***
+
 In CSS, the box model is a concept that describes how elements on a web page are laid out and how their size is calculated.  
 It consists of four layers:
 - `Content layer`: This is where the actual content of the element is 
@@ -374,7 +383,10 @@ Here are some of the key box properties in CSS:
   inline, and inline-block.    
 
 
-### FLEXBOX  
+### FLEXBOX   
+
+***
+
 CSS Flexbox is a layout module in CSS that allows developers to easily arrange and align elements within a container.   
 It aims at providing a more efficient way to lay out, align and distribute space among items in a container, even when their size is unknown and/or dynamic   
 A flex container expands items to fill available free space or shrinks them to prevent overflow.   
@@ -411,7 +423,7 @@ Some of the key properties used in flexbox include:
     .container{
       display: flex; /*or inline-flex*/
     }
-    ```  
+    ```   
 
   - `flex-direction` - This specifies the direction of the main axis, 
     which can be row or column.  
@@ -424,7 +436,10 @@ Some of the key properties used in flexbox include:
     - row (default): left to right
     - row-reverse: right to left in
     - column: same as row but top to bottom
-    - column-reverse: same as row-reverse but bottom to top  
+    - column-reverse: same as row-reverse but bottom to top    
+
+![direction](https://user-images.githubusercontent.com/86722164/219946137-33ba3730-a8c6-4547-bf5a-46ff994bb94f.PNG)
+
 
   - `flex-wrap` - This controls whether the items should wrap to the 
     next line when they reach the end of the container. By default, 
@@ -439,7 +454,11 @@ Some of the key properties used in flexbox include:
     - `wrap`: flex items will wrap onto multiple lines, from top to 
       bottom.
     - `wrap-reverse`: flex items will wrap onto multiple lines from 
-      bottom to top.  
+      bottom to top.   
+
+![wrap](https://user-images.githubusercontent.com/86722164/219946158-a0346cd7-ea0b-44bc-887b-8887d8da2ae1.PNG)
+
+
 
   - `flex-flow`: This is a shorthand for the flex-direction and flex- 
      wrap   
@@ -448,7 +467,7 @@ Some of the key properties used in flexbox include:
      .container {
        flex-flow: column wrap;
      }
-     ```
+     ```   
 
   - `justify-content` - This aligns items along the main axis. It 
     helps distribute extra free space leftover when either all the 
@@ -465,7 +484,10 @@ Some of the key properties used in flexbox include:
     There are also two additional keywords you can pair with these 
     values: safe and unsafe. Using safe ensures that however you do 
     this type of positioning, you can’t push an element such that it 
-    renders off-screen 
+    renders off-screen   
+
+![justify content](https://user-images.githubusercontent.com/86722164/219946200-9249141f-bde1-46be-a086-a163f45989b7.PNG)
+
 
   - `align-items` - This aligns items along the cross axis.  
 
@@ -493,7 +515,10 @@ Some of the key properties used in flexbox include:
       | space-around | space-evenly | stretch | start | end | 
       baseline | first baseline | last baseline + ... safe | unsafe;
       }
-      ```  
+      ```    
+
+![align items](https://user-images.githubusercontent.com/86722164/219946316-814a3595-f947-4efc-ab01-fc6b660a0f01.PNG)
+
 
   - `gap`, `row-gap`, `column-gap`: explicitly controls the space 
      between flex items.  
@@ -507,7 +532,10 @@ Some of the key properties used in flexbox include:
        row-gap: 10px;
        column-gap: 20px;
      }
-     ```  
+     ```   
+
+![gap](https://user-images.githubusercontent.com/86722164/219946330-c4837930-c9f2-43b6-9d8d-93ab07342e72.PNG)
+
 
 - Properties for the Children (flex items)  
 
@@ -535,7 +563,8 @@ Some of the key properties used in flexbox include:
      .item {
        flex-grow: 4; /* default 0 */
      }
-     ```  
+     ```     
+![grow](https://user-images.githubusercontent.com/86722164/219946341-11a9bac7-967a-410e-b6f3-bce911ce310a.PNG)
 
   - `flex-shrink`: This defines the ability for a flex item to shrink 
      if necessary. Negative numbers are invalid.  
