@@ -602,6 +602,8 @@ Some of the key properties used in flexbox include:
     ```  
 
 Note that float, clear and vertical-align have no effect on a flex item.  
+play with flexbox [here](https://flexboxfroggy.com/)  
+More on flexbox [here](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox)
 
 
   
