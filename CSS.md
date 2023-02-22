@@ -603,8 +603,27 @@ Some of the key properties used in flexbox include:
 
 Note that float, clear and vertical-align have no effect on a flex item.  
 play with flexbox [here](https://flexboxfroggy.com/)  
-More on flexbox [here](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox)
+More on flexbox [here](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox)  
 
+### [ACCESSIBILITY](https://developer.mozilla.org/en-US/docs/Learn/Accessibility) 
+Accessibility is the practice of making your websites usable by as many people as possible.  
+You might also think of accessibility as treating everyone the same, and giving them equal opportunities, no matter what their ability or circumstances      
+- Sites should be accessible to keyboard, mouse, and touch screen users, 
+  and any other way users access the web, including screen readers and 
+  voice assistants like Alexa and Google Home. 
+- Applications should be understandable and usable by people regardless 
+  of auditory, visual, physical, or cognitive abilities.
+- Sites should also not cause harm: web features like motion can cause 
+  migraines or epileptic seizures.   
+
+The Firefox Accessibility Inspector is a very useful tool for checking out accessibility issues on web pages.  
+A great deal of web content can be made accessible just by making sure the correct HTML elements are always used for the correct purpose.   
+
+#### Disabilities  
+- Visual Impairments:
+  blindness, low-level vision, color blindness.
+  Some users will rely on screen readers, which is software that reads 
+  digital text aloud.
 
   
 
