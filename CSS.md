@@ -605,6 +605,314 @@ Note that float, clear and vertical-align have no effect on a flex item.
 play with flexbox [here](https://flexboxfroggy.com/)  
 More on flexbox [here](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox)  
 
+### CSS GRID
+
+***
+CSS grid is a layout system in CSS that allows web developers to create complex, responsive layouts for their web pages. It allows for the creation of grid-based layouts that are divided into rows and columns, and can be used to position and size elements within those rows and columns.  
+CSS grid has two main components: the grid container and the grid items. The grid container is the parent element that contains all the grid items, and is defined using the display: grid property. The grid items are the child elements that are placed within the grid container, and are defined using the grid-column and grid-row properties.  
+CSS grid also allows for the creation of responsive layouts that can adapt to different screen sizes and devices. This is done through the use of media queries and the grid-template-areas property, which allows for the creation of named grid areas that can be rearranged or hidden based on the screen size.  
+Similar to flexbox, the source order of the grid items doesn’t matter. Your CSS can place them in any order, which makes it super easy to rearrange your grid with media queries.  
+
+#### Terminology
+- `Grid Container`: It is the parent element that holds all the grid items. The 
+  element on which `display: grid` is applied.
+- `Grid Item`: It is the child element inside a grid container.
+- `Grid Line`: These are the horizontal and vertical lines that divide the grid 
+  container into rows and columns.
+- `Grid Track`: It is the space between two grid lines, either a row or a 
+  column.
+- `Grid Cell`: It is the space between two adjacent horizontal and vertical grid 
+  lines, which is the intersection of a row and column.
+- `Grid Area`: It is the rectangular area created by the intersection of one or 
+  more grid cells.
+- `Grid Template`: It is the blueprint of the grid that defines the number of 
+  rows and columns, their size, and their order.
+- `Grid Template Areas`: It is a shorthand property that allows you to define 
+  the grid template by giving names to areas in the grid.
+- `Grid Template Columns and Rows`: These are properties that allow you to 
+  define the size and position of columns and rows in the grid.
+- `Grid Gap`: It is the space between two adjacent rows or columns in the grid. 
+  It can be set using the gap property.
+- `Implicit Grid`: It is the grid that is created automatically when there are 
+  more grid items than the number of cells defined in the grid template. 
+
+#### Properties
+##### Container Properties
+- `display`: Defines the element as a grid container and establishes a new grid 
+  formatting context for its contents.
+  values:
+  - grid – generates a block-level grid
+  - inline-grid – generates an inline-level grid  
+
+  ```css
+  .container {
+    display: grid | inline-grid;
+  }
+  ```  
+
+- `grid-template-columns`, `grid-template-rows`: These properties are used to 
+  define the size and number of columns and rows in the grid.
+  - `<track-size>` - a fixed size for a track (e.g. 100px).
+  - `auto` - the size of the track is determined by the size of its content.
+  - `minmax(min, max)` - a size that's at least min and at most max.
+  - `repeat(n, track-size)` - repeats track-size n times.  
+
+  ```css
+  .parent {
+    grid-template-columns: 100px 1fr 2fr; /* Three columns with fixed, flexible, 
+  and flexible sizes respectively */
+    grid-template-rows: repeat(3, 100px); /* Three rows with fixed size of 100px 
+  */
+  }
+  ```  
+
+- `grid-template-areas`: This property is used to create a visual grid template 
+  by assigning names to grid areas.  
+  `.` - empty cell.
+  `name` - a named grid area
+  `none` - no grid areas are defined  
+
+  ```css
+  .parent {
+    display: grid;
+    grid-template-columns: 50px 50px 50px 50px;
+    grid-template-rows: auto;
+    grid-template-areas: 
+      "header header header header"
+      "main main . sidebar"
+      "footer footer footer footer";
+  }
+  .item-a {
+    grid-area: header;
+  }
+  .item-b {
+    grid-area: main;
+  }
+  .item-c {
+    grid-area: sidebar;
+  }
+  .item-d {
+    grid-area: footer;
+  }
+  ```  
+
+  That’ll create a grid that’s four columns wide by three rows tall. The entire 
+  top row will be composed of the header area. The middle row will be composed 
+  of two main areas, one empty cell, and one sidebar area. The last row is all 
+  footer.  
+
+![grid](https://user-images.githubusercontent.com/86722164/223372996-70fc320e-8d0d-4ed7-99b6-6747d462cca6.PNG)
+
+
+- `grid-template`: This is a shorthand property that combines grid-template- 
+  rows, grid-template-columns, and grid-template-areas.  
+
+```css
+.parent {
+  grid-template:
+    "header header header" 100px
+    "sidebar content content" 1fr
+    "footer footer footer" 100px / 1fr 2fr; /* A grid with named areas and different track sizes */
+}
+```
+
+- `grid-column-gap` and `grid-row-gap`: These properties are used to set the 
+  size of the gap between grid columns and rows, respectively.  
+
+  ```css
+  .parent {
+     /* standard */
+    column-gap: <line-size>;
+    row-gap: <line-size>;
+
+    /* old */
+    grid-column-gap: <line-size>;
+    grid-row-gap: <line-size>;
+  }
+  ```  
+  Example:  
+ 
+  ```css
+  .container {
+    grid-template-columns: 100px 50px 100px;
+    grid-template-rows: 80px auto 80px; 
+    column-gap: 10px;
+    row-gap: 15px;
+  }
+  ```  
+
+![gridgap](https://user-images.githubusercontent.com/86722164/223376059-95e6463f-00ad-4519-87f1-997da0fb06fb.PNG)
+
+  The gutters are only created between the columns/rows, not on the outer edges.  
+
+- `grid-gap`: This is a shorthand property that combines grid-column-gap and 
+  grid-row-gap.  
+  - `<length>` - a fixed size for both the gap between columns and the gap 
+  between rows.  
+
+  ```css
+  .parent {
+    grid-gap: 20px; /* 20px gap between columns and rows */
+    gap: 15px 10px;
+  }
+  ```  
+
+- `justify-items` and `align-items`: These properties are used to align grid 
+  items along the horizontal and vertical axis, respectively.  
+  - `start` - aligns the item to the start of the grid cell.
+  - `end` - aligns the item to the end of the grid cell.
+  - `center` - aligns the item to the center of the grid cell.
+  - `stretch` - stretches the item to fill the grid cell.  
+
+  ```css
+  .parent {
+    justify-items: center; /* Horizontally centers all items */
+    align-items: end; /* Vertically aligns all items to the bottom */
+  }
+  ```  
+
+  This behavior can also be set on individual grid items via the [align-self] 
+ (https://css-tricks.com/snippets/css/complete-guide-grid/#prop-align-self) 
+  property.  
+
+- `place-items`: sets both the align-items and justify-items properties in a 
+  single declaration.   
+  - `<align-items> / <justify-items>` – The first value sets align-items, the 
+  second value justify-items. If the second value is omitted, the first value is 
+  assigned to both properties.  
+
+  ```css
+  .center {
+    display: grid;
+    place-items: center;
+   }
+  ```
+
+- `justify-content` and `align-content`: These properties are used to align the 
+  entire grid along the horizontal and vertical axis, respectively.  
+  - `start` - aligns the grid along the start of the container.
+  - `end` - aligns the grid along the end of the container.
+  - `center` - aligns the grid in the center of the container.
+  - `stretch` - stretches the grid to fill the container.  
+
+  ```css
+  .parent {
+    justify-content: center; /* Horizontally centers the entire grid */
+    align-content: space-around; /* Vertically spaces the rows with equal space 
+  around them */
+  }
+  ```  
+
+- `place-content`: sets both the align-content and justify-content properties in 
+  a single declaration. Values:
+  `<align-content> / <justify-content>` – The first value sets align-content, 
+  the second value justify-content. If the second value is omitted, the first 
+  value is assigned to both properties.
+
+- `grid-auto-columns` and `grid-auto-rows`: These properties are used to define 
+  the default size of grid tracks that are created automatically (aka implicit 
+  grid tracks). Implicit tracks get created when there are more grid items than 
+  cells in the grid 
+  - `<track-size>` - a fixed size for automatically created rows or columns. Can 
+    be a length, a percentage, or a fraction of the free space in the grid 
+    (using the [fr](https://css-tricks.com/snippets/css/complete-guide-grid/#fr- 
+    unit) unit)(e.g. 100px).
+  - `auto` - the size of the track is determined by the size of its content.
+  - `minmax(min, max)` - a size that's at least min and at most max.  
+
+  Example:  
+
+  ```css
+  .container {
+    grid-template-columns: 60px 60px;
+    grid-template-rows: 90px 90px;
+  }
+  ```  
+  This creates a 2 x 2 grid.  
+
+![grid](https://user-images.githubusercontent.com/86722164/223380734-2957976c-6b2d-4ab3-9ef3-04299bb5bfd8.PNG)  
+
+  But now imagine you use grid-column and grid-row to position your grid items 
+  like this:  
+
+  ```css
+  .item-a {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+  .item-b {
+    grid-column: 5 / 6;
+    grid-row: 2 / 3;
+  }
+  ```  
+
+![grid](https://user-images.githubusercontent.com/86722164/223381812-775c096a-c337-44ff-b3b4-6525f1222813.PNG)  
+
+  We told `.item-b` to start on column line 5 and end at column line 6, but we 
+  never defined a column line 5 or 6. Because we referenced lines that don’t 
+  exist, implicit tracks with widths of 0 are created to fill in the gaps.  
+  We can use `grid-auto-columns` and `grid-auto-rows` to specify the widths of 
+  these implicit tracks:  
+
+  ```css
+  .container {
+    grid-auto-columns: 60px;
+  }
+  ```  
+![grid](https://user-images.githubusercontent.com/86722164/223382621-cdf94837-d02a-4ef1-b627-f9cd8db916c6.PNG)
+
+- `grid-auto-flow`: This property is used to specify the direction of the flow 
+  of grid items when they exceed the number of cells defined in the grid 
+  template or If you have grid items that you don’t explicitly place on the 
+  grid, the auto-placement algorithm kicks in to automatically place the items.  
+  - `row` - new items are added to new rows when the previous row is full.
+  - `column` - new items are added to new columns when the previous column is 
+    full.
+  - `dense` - items are placed in the first available cell, even if it leaves a 
+    gap elsewhere.  
+
+  Example:   
+Consider this HTML:  
+```html
+<section class="container">
+  <div class="item-a">item-a</div>
+  <div class="item-b">item-b</div>
+  <div class="item-c">item-c</div>
+  <div class="item-d">item-d</div>
+  <div class="item-e">item-e</div>
+</section>
+```  
+You define a grid with five columns and two rows, and set grid-auto-flow to row (which is also the default):  
+
+```css
+.container {
+  display: grid;
+  grid-template-columns: 60px 60px 60px 60px 60px;
+  grid-template-rows: 30px 30px;
+  grid-auto-flow: row;
+}
+```
+When placing the items on the grid, you only specify spots for two of them:  
+
+```css
+.item-a {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+.item-e {
+  grid-column: 5;
+  grid-row: 1 / 3;
+}
+```  
+Because we set grid-auto-flow to row, our grid will look like this. Notice how the three items we didn’t place (item-b, item-c and item-d) flow across the available rows:  
+
+![grid](https://user-images.githubusercontent.com/86722164/223384818-db888596-98e9-4070-bd79-8d6d6005eb43.PNG)  
+
+If we instead set grid-auto-flow to column, item-b, item-c and item-d flow down the columns:
+
+![grid](https://user-images.githubusercontent.com/86722164/223385157-53460913-c0c5-4afd-a77d-fd2bea518ebc.PNG)
+
+
 ### [ACCESSIBILITY](https://developer.mozilla.org/en-US/docs/Learn/Accessibility) 
 Accessibility is the practice of making your websites usable by as many people as possible.  
 You might also think of accessibility as treating everyone the same, and giving them equal opportunities, no matter what their ability or circumstances      
