@@ -872,46 +872,103 @@ Similar to flexbox, the source order of the grid items doesn’t matter. Your CS
     gap elsewhere.  
 
   Example:   
-Consider this HTML:  
-```html
-<section class="container">
-  <div class="item-a">item-a</div>
-  <div class="item-b">item-b</div>
-  <div class="item-c">item-c</div>
-  <div class="item-d">item-d</div>
-  <div class="item-e">item-e</div>
-</section>
-```  
-You define a grid with five columns and two rows, and set grid-auto-flow to row (which is also the default):  
+  Consider this HTML:  
+  ```html
+  <section class="container">
+    <div class="item-a">item-a</div>
+    <div class="item-b">item-b</div>
+    <div class="item-c">item-c</div>
+    <div class="item-d">item-d</div>
+    <div class="item-e">item-e</div>
+  </section>
+  ```  
+  You define a grid with five columns and two rows, and set grid-auto-flow to 
+  row (which is also the default):  
 
-```css
-.container {
-  display: grid;
-  grid-template-columns: 60px 60px 60px 60px 60px;
-  grid-template-rows: 30px 30px;
-  grid-auto-flow: row;
-}
-```
-When placing the items on the grid, you only specify spots for two of them:  
+  ```css
+  .container {
+    display: grid;
+    grid-template-columns: 60px 60px 60px 60px 60px;
+    grid-template-rows: 30px 30px;
+    grid-auto-flow: row;
+  }
+  ```
+  When placing the items on the grid, you only specify spots for two of them:  
 
-```css
-.item-a {
-  grid-column: 1;
-  grid-row: 1 / 3;
-}
-.item-e {
-  grid-column: 5;
-  grid-row: 1 / 3;
-}
-```  
-Because we set grid-auto-flow to row, our grid will look like this. Notice how the three items we didn’t place (item-b, item-c and item-d) flow across the available rows:  
+  ```css
+  .item-a {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+  .item-e {
+    grid-column: 5;
+    grid-row: 1 / 3;
+  }
+  ```  
+  Because we set grid-auto-flow to row, our grid will look like this. Notice 
+  how the three items we didn’t place (item-b, item-c and item-d) flow across 
+  the available rows:  
 
 ![grid](https://user-images.githubusercontent.com/86722164/223384818-db888596-98e9-4070-bd79-8d6d6005eb43.PNG)  
 
-If we instead set grid-auto-flow to column, item-b, item-c and item-d flow down the columns:
+  If we instead set grid-auto-flow to column, item-b, item-c and item-d flow 
+  down the columns:
 
 ![grid](https://user-images.githubusercontent.com/86722164/223385157-53460913-c0c5-4afd-a77d-fd2bea518ebc.PNG)
 
+##### Grid Item Properties  
+- `grid-column-start`, `grid-column-end`, `grid-row-start`, `grid-row-end`: 
+  Determines a grid item’s location within the grid by referring to specific 
+  grid lines. grid-column-start/grid-row-start is the line where the item 
+  begins, and grid-column-end/grid-row-end is the line where the item ends.
+  Values:
+  - `<line>` – can be a number to refer to a numbered grid line, or a name to 
+    refer to a named grid line
+  - `span <number>` – the item will span across the provided number of grid 
+    tracks
+  - `span <name>` – the item will span across until it hits the next line with 
+    the provided name
+  - `auto` – indicates auto-placement, an automatic span, or a default span of 
+    one
+  
+  Example:
+
+  ```css
+  .item-a {
+    grid-column-start: 2;
+    grid-column-end: five;
+    grid-row-start: row1-start;
+    grid-row-end: 3;
+  }
+  ```  
+![grid](https://user-images.githubusercontent.com/86722164/223390380-d1778b95-7316-4a4b-a18c-35d50e9c3d2a.PNG)
+
+  ```css
+  .item-b {
+    grid-column-start: 1;
+    grid-column-end: span col4-start;
+    grid-row-start: 2;
+    grid-row-end: span 2;
+  }
+  ```  
+
+![grid](https://user-images.githubusercontent.com/86722164/223391384-0310fa7a-1d07-4e79-924d-e38c00607e47.PNG)
+
+If no grid-column-end/grid-row-end is declared, the item will span 1 track by default.  
+Items can overlap each other. You can use z-index to control their stacking order.    
+
+- `grid-column`, `grid-row`: shorthand for grid-column-start + grid-column-end 
+  and grid-row-start + grid-row-end respectively. Values:  
+  - <start-line> / <end-line> – each one accepts all the same values as the 
+    longhand version, including span  
+
+```css
+.item-c {
+  grid-column: 3 / span 2;
+  grid-row: third-line / 4;
+}
+```    
+If no end line value is declared, the item will span 1 track by default.
 
 ### [ACCESSIBILITY](https://developer.mozilla.org/en-US/docs/Learn/Accessibility) 
 Accessibility is the practice of making your websites usable by as many people as possible.  
