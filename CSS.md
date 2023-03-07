@@ -962,13 +962,71 @@ Items can overlap each other. You can use z-index to control their stacking orde
   - <start-line> / <end-line> – each one accepts all the same values as the 
     longhand version, including span  
 
+  ```css
+  .item-c {
+    grid-column: 3 / span 2;
+    grid-row: third-line / 4;
+  }
+  ```    
+  If no end line value is declared, the item will span 1 track by default.
+
+- `grid-area`: Gives an item a name so that it can be referenced by a template created with the grid-template-areas property.  Alternatively, this property can be used as an even shorter shorthand for grid-row-start + grid-column-start grid-row-end + grid-column-end  
+
+  ```css
+  .item {
+    grid-area: <name> | <row-start> / <column-start> / <row-end> / <column- 
+ end>;
+  }
+  ```  
+  Examples: 
+  As a way to assign a name to the item: 
+
+  ```css
+  .item-d {
+    grid-area: header; /* The grid item occupies the area named "header" */
+  }
+  ```   
+
+As the short-shorthand:  
+
 ```css
-.item-c {
-  grid-column: 3 / span 2;
-  grid-row: third-line / 4;
+.item-d {
+  grid-area: 1 / col4-start / last-line / 6;
 }
-```    
-If no end line value is declared, the item will span 1 track by default.
+```   
+  
+![grid](https://user-images.githubusercontent.com/86722164/223405276-666195c0-9968-47fb-bc7d-851653e447e7.PNG)  
+
+- `justify-self and align-self`: Horizontally and  Vertically aligns the item 
+  in the grid cell respectively  
+  - `start` - aligns the item to the start of the grid cell.
+  - `end` - aligns the item to the end of the grid cell.
+  - `center` - aligns the item to the center of the grid cell.
+  - `stretch` - stretches the item to fill the grid cell.   
+
+  ```css
+  .child {
+    justify-self: end; /* Horizontally aligns the item to the end of the grid 
+  cell */
+    align-self: center; /* Vertically aligns the item to the center of the grid 
+  cell */
+  }
+  ```  
+
+- `place-self`: place-self sets both the align-self and justify-self properties 
+  in a single declaration. Values:
+  - `auto` – The “default” alignment for the layout mode.
+  - `<align-self> / <justify-self>` – The first value sets align-self, the 
+    second value justify-self. If the second value is omitted, the first value 
+    is assigned to both properties.  
+
+    ```css
+    .item-a {
+      place-self: center;
+    }
+    ```
+
+
 
 ### [ACCESSIBILITY](https://developer.mozilla.org/en-US/docs/Learn/Accessibility) 
 Accessibility is the practice of making your websites usable by as many people as possible.  
