@@ -141,6 +141,74 @@ class User(Base):
 SQLAlchemy never makes any assumptions by itself about the table to which a class refers, 
 
 
+#### Create a Schema  
+With our User class constructed via the Declarative system, we have defined information about our table, known as [table metadata](https://docs.sqlalchemy.org/en/13/glossary.html#term-table-metadata). The object used by SQLAlchemy to represent this information for a specific table is called the [Table](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.Table) object  
+ We can see this object by inspecting the __table__ attribute:  
+```python
+User.__table__ 
+Table('users', MetaData(bind=None),
+            Column('id', Integer(), table=<users>, primary_key=True, nullable=False),
+            Column('name', String(), table=<users>),
+            Column('fullname', String(), table=<users>),
+            Column('nickname', String(), table=<users>), schema=None)
+```    
+
+As our SQLite database does not actually have a users table present, we can use [MetaData](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.MetaData) to issue CREATE TABLE statements to the database for all tables that don’t yet exist. Below, we call the [MetaData.create_all()](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.MetaData.create_all) method, passing in our [Engine](https://docs.sqlalchemy.org/en/13/core/connections.html#sqlalchemy.engine.Engine) as a source of database connectivity.  
+
+```python
+Base.metadata.create_all(engine)
+```  
+
+A full, foolproof [Table](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.Table) generated via our declarative mapping is therefore:  
+```python
+class User(Base):
+    __tablename__ = 'users'
+    id = Column(Integer, Sequence('user_id_seq'), primary_key=True)
+    name = Column(String(50))
+    fullname = Column(String(50))
+    nickname = Column(String(50))
+
+    def __repr__(self):
+        return "<User(name='%s', fullname='%s', nickname='%s')>" % (
+                                self.name, self.fullname, self.nickname)
+```   
+
+#### Create an Instance  
+```python
+ ed_user = User(name='ed', fullname='Ed Jones', nickname='edsnickname')
+ed_user.name
+'ed'
+ed_user.nickname
+'edsnickname'
+str(ed_user.id)
+'None'
+```  
+
+#### Creating a Session  
+We’re now ready to start talking to the database. The ORM’s “handle” to the database is the [Session](https://docs.sqlalchemy.org/en/13/orm/session_api.html#sqlalchemy.orm.session.Session).   
+```python
+from sqlalchemy.orm import sessionmaker
+Session = sessionmaker(bind=engine)
+```   
+
+In the case where your application does not yet have an [Engine](https://docs.sqlalchemy.org/en/13/core/connections.html#sqlalchemy.engine.Engine) when you define your module-level objects, just set it up like this:  
+```python 
+Session = sessionmaker()
+```  
+Later, when you create your engine with [create_engine()](https://docs.sqlalchemy.org/en/13/core/engines.html#sqlalchemy.create_engine), connect it to the [Session](https://docs.sqlalchemy.org/en/13/orm/session_api.html#sqlalchemy.orm.session.Session) using [sessionmaker.configure()](https://docs.sqlalchemy.org/en/13/orm/session_api.html#sqlalchemy.orm.session.sessionmaker.configure):   
+```python
+Session.configure(bind=engine)  # once engine is available
+```    
+
+#### Adding and Updating Objects  
+```python
+ed_user = User(name='ed', fullname='Ed Jones', nickname='edsnickname')
+session.add(ed_user)
+```  
+
+
+
+
 
 
 
