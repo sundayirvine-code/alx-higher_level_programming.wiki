@@ -152,16 +152,18 @@ engine = create_engine('sqlite:///:memory:', echo=True)
 - The `echo=True` parameter enables logging of all SQL statements issued by SQLAlchemy to the 
   console. This can be useful for debugging and understanding what is happening under the hood.
 
-#### Declare a Mapping  
-When using the ORM, the configurational process starts by describing the database tables we’ll be dealing with, and then by defining our own classes which will be mapped to those tables.   
-Classes mapped using the Declarative system are defined in terms of a base class which maintains a catalog of classes and tables relative to that base - this is known as the declarative base class. Our application will usually have just one instance of this base in a commonly imported module.   
+#### Declare a Mapping   
+The base class will be used as the parent class for all ORM models defined in the application.  
+By defining a model as a subclass of the declarative base class, SQLAlchemy can automatically generate the necessary SQL statements to create and modify the corresponding database tables.  
+  
 ```python
 from sqlalchemy.ext.declarative import declarative_base
 
 Base = declarative_base()
 ```   
 
-Now that we have a “base”, we can define any number of mapped classes in terms of it. We will start with just a single table called users, which will store records for the end-users using our application.  
+Now that we have a “base”, we can define any number of mapped classes in terms of it.  
+This code defines a mapped class called `User` that maps to a database table called `users`.
 ```pyhon
 from sqlalchemy import Column, Integer, String
 class User(Base):
@@ -176,12 +178,12 @@ class User(Base):
        return "<User(name='%s', fullname='%s', nickname='%s')>" % (
                             self.name, self.fullname, self.nickname)
 ```   
-SQLAlchemy never makes any assumptions by itself about the table to which a class refers, 
-
+`__tablename__ = 'users'`: This line specifies the name of the database table to which the User class will be mapped.
+A class using Declarative at a minimum needs a __tablename__ attribute, and at least one column which is part of a primary key.
 
 #### Create a Schema  
-With our User class constructed via the Declarative system, we have defined information about our table, known as [table metadata](https://docs.sqlalchemy.org/en/13/glossary.html#term-table-metadata). The object used by SQLAlchemy to represent this information for a specific table is called the [Table](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.Table) object  
- We can see this object by inspecting the __table__ attribute:  
+With our User class constructed via the Declarative system, we have defined information about our table, known as table metadata. The object used by SQLAlchemy to represent this information for a specific table is called the Table object.  
+We can see this object by inspecting the `__table__` attribute. By inspecting the Table object, we can see that it contains metadata about the table, including the table name, the columns in the table, and their data types.
 ```python
 User.__table__ 
 Table('users', MetaData(bind=None),
@@ -191,14 +193,24 @@ Table('users', MetaData(bind=None),
             Column('nickname', String(), table=<users>), schema=None)
 ```    
 
-As our SQLite database does not actually have a users table present, we can use [MetaData](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.MetaData) to issue CREATE TABLE statements to the database for all tables that don’t yet exist. Below, we call the [MetaData.create_all()](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.MetaData.create_all) method, passing in our [Engine](https://docs.sqlalchemy.org/en/13/core/connections.html#sqlalchemy.engine.Engine) as a source of database connectivity.  
+As our SQLite database does not actually have a users table present, we can use metadata to issue CREATE TABLE statements to the database for all tables that don’t yet exist. Below, we call the `MetaData.create_all()` This line creates all the tables defined in our metadata by issuing a CREATE TABLE statement to the database. The engine object passed to the function provides the connection to the database. 
 
 ```python
 Base.metadata.create_all(engine)
-```  
+```    
+This is an important note about the use of String datatype in SQLAlchemy's ORM. The String datatype in SQLAlchemy is a variable-length string type that can be used to store character data. However, different databases have different rules regarding the length of string columns. For example, MySQL requires a maximum length for `VARCHAR` columns.
+To ensure compatibility across different databases, SQLAlchemy provides the option to specify a length parameter for the String datatype. This can be done by passing an integer value to the String constructor, as shown below:  
 
-A full, foolproof [Table](https://docs.sqlalchemy.org/en/13/core/metadata.html#sqlalchemy.schema.Table) generated via our declarative mapping is therefore:  
+```sql
+Column(String(50))
+```  
+This specifies that the column should be of type `VARCHAR(50)`.   
+Another point to keep in mind is that some databases require sequences to generate new primary key identifiers. For example, Firebird and Oracle require sequences. In such cases, you can use the `Sequence` construct in SQLAlchemy to generate a sequence object and use it to assign primary key values to new records.
+
+A full, foolproof Table generated via our declarative mapping is therefore:  
 ```python
+from sqlalchemy import Sequence 
+
 class User(Base):
     __tablename__ = 'users'
     id = Column(Integer, Sequence('user_id_seq'), primary_key=True)
@@ -223,27 +235,106 @@ str(ed_user.id)
 ```  
 
 #### Creating a Session  
-We’re now ready to start talking to the database. The ORM’s “handle” to the database is the [Session](https://docs.sqlalchemy.org/en/13/orm/session_api.html#sqlalchemy.orm.session.Session).   
+We’re now ready to start talking to the database. The ORM’s “handle” to the database is the Session.  
+We can create a factory for new Session objects by defining a Session class using the `sessionmaker` function. This function takes the engine as a parameter and returns a new Session class that we can use to instantiate new session objects.  
+
 ```python
 from sqlalchemy.orm import sessionmaker
 Session = sessionmaker(bind=engine)
 ```   
 
-In the case where your application does not yet have an [Engine](https://docs.sqlalchemy.org/en/13/core/connections.html#sqlalchemy.engine.Engine) when you define your module-level objects, just set it up like this:  
+We can define the Session class at the same level as our `create_engine()` statement, or we can define it later if we don't yet have an engine. Once the engine is available, we can connect it to the Session using `sessionmaker.configure()`.  
+
 ```python 
 Session = sessionmaker()
 ```  
-Later, when you create your engine with [create_engine()](https://docs.sqlalchemy.org/en/13/core/engines.html#sqlalchemy.create_engine), connect it to the [Session](https://docs.sqlalchemy.org/en/13/orm/session_api.html#sqlalchemy.orm.session.Session) using [sessionmaker.configure()](https://docs.sqlalchemy.org/en/13/orm/session_api.html#sqlalchemy.orm.session.sessionmaker.configure):   
+  
 ```python
 Session.configure(bind=engine)  # once engine is available
-```    
+``` 
+
+whenever you need to have a conversation with the database, you instantiate a Session.
+
+```python   
+session = Session()
+```  
 
 #### Adding and Updating Objects  
 ```python
-ed_user = User(name='ed', fullname='Ed Jones', nickname='edsnickname')
-session.add(ed_user)
+# create a new User object
+new_user = User(name='John', fullname='John Doe', nickname='johndoe')
+
+# add the new user to the session
+session.add(new_user)
+
+# commit the session to persist the changes to the database
+session.commit()
+```   
+
+To update an existing object, we can simply modify its attributes and commit the changes through the Session:
+
+```python
+# Query the user we want to update
+our_user = session.query(User).filter_by(name='ed').first()
+
+# Modify the object
+our_user.nickname = 'newnickname'
+
+# Add the modified object to the session
+session.add(our_user)
+
+# Commit the changes
+session.commit()
+```     
+
+The `add_all()` method allows you to add multiple objects to the session at once, which can be more efficient than adding them one at a time. Here's an example of how you can use it:   
+
+```python
+users = [
+    User(name='wendy', fullname='Wendy Williams', nickname='windy'),
+    User(name='mary', fullname='Mary Contrary', nickname='mary'),
+    User(name='fred', fullname='Fred Flintstone', nickname='freddy')
+]
+
+session.add_all(users)
 ```  
 
+After adding or updating objects, we need to commit the changes to the database using `session.commit()`. This will flush any remaining changes to the database and end the current transaction.
+It's important to note that commit() will raise an exception if there are any conflicts with the database, such as violating a unique constraint or a foreign key constraint. In such cases, the transaction will be rolled back and the exception will be propagated to the calling code.
+
+### QUERYING  
+In SQLAlchemy, querying is done using the Query object, which is created by calling the query() method on a Session object.  
+
+```PYTHON
+users = session.query(User).all()
+```  
+This will return a list of all `User` objects in the database.
+
+To filter the results, you can chain one or more filter() calls to the query:  
+
+```python
+user = session.query(User).filter_by(name='ed').first()
+```  
+This will return the first User object in the database where the name attribute is 'ed'.
+
+You can also use comparison operators in the filter() call:  
+
+```python
+users = session.query(User).filter(User.id > 1).all()
+```  
+Additionally, you can use other methods like `order_by()` to specify the order in which the results should be returned, `limit()` to limit the number of results returned, and `offset()` to skip a certain number of results.  
+
+```python
+users = session.query(User).order_by(User.name.desc()).limit(2).offset(1).all()
+```
+This will return the second and third User objects in the database, ordered by their name attribute in descending order.  
+
+Finally, you can use aggregate functions like count() and sum() to retrieve aggregated data:  
+
+```python
+user_count = session.query(User).count()
+```  
+This will return the total number of User objects in the database.
 
 
 
