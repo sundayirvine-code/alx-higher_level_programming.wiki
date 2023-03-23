@@ -46,7 +46,7 @@ There are numerous ORM implementations written in Python, including:
   (https://github.com/tortoise/tortoise-orm/))
 
 ### MySQLdb.  
-MySQLdb is a popular Python interface for connecting to MySQL databases. It is a third-party library that provides a simple and easy-to-use API for working with MySQL databases from Python.  
+MySQLdb is a Python module that allows Python programs to interface with MySQL databases. It is a third-party library that provides a Python interface to MySQL, which is a popular open-source relational database management system. MySQLdb supports a wide range of MySQL functionality, including transactions, stored procedures, and advanced data types.  
 To use MySQLdb in your Python project, you first need to install it. You can install it using pip, the Python package manager, with the following command:  
   
 ```python
@@ -58,14 +58,20 @@ Once installed, you can use MySQLdb to connect to a MySQL database using the `co
 ```python
 import MySQLdb
 
+# Connect to the database
 conn = MySQLdb.connect(host='localhost', user='root', passwd='password', db='mydatabase')
 ```    
 
 Once you have a connection object, you can use it to execute SQL statements using the `execute()` method, and retrieve the results using the `fetchone()` and `fetchall()` methods. For example, to execute a simple SQL statement to retrieve all rows from a table named `mytable`, you can use the following code:  
 
 ```python
+# Create a cursor object to execute SQL queries
 cur = conn.cursor()
+
+# Execute a query
 cur.execute('SELECT * FROM mytable')
+
+# Fetch the results
 rows = cur.fetchall()
 ```    
 
@@ -93,11 +99,15 @@ cur.close()
 conn.close()
 ```   
 
-By doing this, you ensure that you're freeing up any resources used by your database connection and cursor. This is especially important if your application needs to connect to a database multiple times or for long periods of time.  
-
+By doing this, you ensure that you're freeing up any resources used by your database connection and cursor. This is especially important if your application needs to connect to a database multiple times or for long periods of time.   
 
 ### SQLAlchemy  
 The SQLAlchemy Object Relational Mapper presents a method of associating user-defined Python classes with database tables, and instances of those classes (objects) with rows in their corresponding tables.  
+
+To start using SQLAlchemy, you'll need to install it first. You can install it using pip by running the following command:
+```python
+pip install SQLAlchemy
+```  
 
 #### Version Check  
 ```python
@@ -106,13 +116,41 @@ sqlalchemy.__version__
 1.3.0
 ```   
 #### Connecting  
+```python
+engine = create_engine('mysql+mysqldb://{}:{}@localhost/{}'.format("root", "root", "my_db"), pool_pre_ping=True)
+Base.metadata.create_all(engine)
+
+session = Session(engine)
+for state in session.query(State).order_by(State.id).all(): # HERE: no SQL query, only objects!
+    print("{}: {}".format(state.id, state.name))
+session.close()
+```  
+The code shows how to use SQLAlchemy to interact with a MySQL database using Python. Here's a breakdown of what the code does:
+- The first line creates a database engine using the `create_engine` function from SQLAlchemy. 
+  The engine connects to a MySQL database named "my_db" running on localhost, using the username 
+  and password "root". The `pool_pre_ping=True` parameter enables automatic pinging of 
+  connections before using them, to check if they are still valid.
+- The `Base.metadata.create_all(engine)` line creates all the tables defined in the Base class 
+  using the metadata of the database engine. This ensures that the tables are created in the 
+  database before any data is inserted.
+- The `Session(engine)` line creates a session object that represents a transactional unit of 
+  work with the database. The session object is used to issue queries and manage data.
+- The for loop queries all the `State` objects in the database, sorts them by their id attribute, 
+  and prints their id and name attributes.
+- The `session.close()` line closes the session and releases any resources associated with it.
+
+
 we will use an in-memory-only SQLite database. To connect we use [create_engine()](https://docs.sqlalchemy.org/en/13/core/engines.html#sqlalchemy.create_engine):  
 ```python
 from sqlalchemy import create_engine
 engine = create_engine('sqlite:///:memory:', echo=True)
 ```    
 
-The `echo` flag is a shortcut to setting up SQLAlchemy logging, which is accomplished via Python’s standard logging module. With it enabled, we’ll see all the generated SQL produced. The return value of [create_engine()](https://docs.sqlalchemy.org/en/13/core/engines.html#sqlalchemy.create_engine) is an instance of [Engine](https://docs.sqlalchemy.org/en/13/core/connections.html#sqlalchemy.engine.Engine), and it represents the core interface to the database   
+- The `create_engine` function takes a database URL as its argument. In this case, the URL is `'sqlite:///:memory:'`, which instructs SQLAlchemy to create a SQLite database in memory. This 
+  means that the database will exist only for the duration of the Python session and will be 
+  deleted when the session ends.
+- The `echo=True` parameter enables logging of all SQL statements issued by SQLAlchemy to the 
+  console. This can be useful for debugging and understanding what is happening under the hood.
 
 #### Declare a Mapping  
 When using the ORM, the configurational process starts by describing the database tables we’ll be dealing with, and then by defining our own classes which will be mapped to those tables.   
