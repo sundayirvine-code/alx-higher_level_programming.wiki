@@ -239,7 +239,7 @@ By using public methods to access and modify private methods, you can encapsulat
 
 ### MAGIC METHODS  
 These are special methods in Python that are used to implement operator overloading.  
-They are called "magic methods" because they are not visible to the user, but they are called begind the scenes to perform certain actions.  
+They are called "magic methods" because they are not visible to the user, but they are called behind the scenes to perform certain actions.  
 Magic methods are defined with a double underscore prefix and a double underscore suffix, such as `__init__` or `__add__`. They are used to define the behavior of certain operators, such as the `+ `operator or the `[]` operator, when they are applied to objects of a class.  
 
 Examples:  
