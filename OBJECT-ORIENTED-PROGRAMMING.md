@@ -21,7 +21,7 @@ These terminology help to differenciate between Independent functions and variab
 
 ### CLASS CREATION
 To create a class in Python, you use the `class` keyword followed by the name of the class and a colon. The class definition should be indented, and the methods and attributes of the class should be defined inside the class definition.(Body of the class)  
-```
+```python
 class Dog:
   def __init__(self, name, breed):
     self.name = name
@@ -32,7 +32,7 @@ class Dog:
 ```
 The class defines a `Dog` class with two attributes: `name` and `breed` and a method called `bark`.  
 To create an object from a class, you use the class name followed by parentheses and any necessary arguments. For example:  
-```
+```python
 dog1 = Dog("Fido", "Labrador")
 dog2 = Dog("Buddy", "Poodle")
 ```
@@ -43,7 +43,7 @@ In OOP, an attribute is avariable defined inside a class. It is used to store in
 #### 1. INSTANCE ATTRIBUTES 
 variables that are unique to each instance(object) of a class. alsocalled `object variables`.  
 They are defined inside the constructor method (`__init__`) and are used to store information that is specific to each object. For example, if you have a Person class, each person object might have a unique name and age, which would be stored as instance attributes.  
-```
+```python
 class Person:
   def __init__(self, name, age):
     self.name = name  # instance attribute
@@ -59,10 +59,10 @@ also called class variables.
 They are variables that are shared by all instances of a class.  
 They are defined outside the constructor method and are the same for all objects.  
 There is only one copy of the class variable and when any object makes changes to a class variable, that change will be seen by all the other instances.
-An object variable with the same name as a class variable will vide the class variable.  
+An object variable with the same name as a class variable will hide the class variable.  
 
 Example:  
-```
+```python
 class Car:
   make = "Toyota"  # class attribute
   model = "Corolla"  # class attribute
@@ -78,7 +78,7 @@ In this example, `make` and `model` are class attributes of the `Car class`, and
 
 ### PUBLIC INSTANCE VARIABLES
  In Python, instance variables are considered public by default, which means they can be accessed and modified from outside the class.  
- ```
+ ```python
  class Person:
   def __init__(self, name, age):
     self.name = name  # public instance variable
@@ -93,7 +93,7 @@ They don't have any special prefixes or suffixes. These instance variables can b
 ### PRIVATE INSTANCE VARIABLES  
 Instance variables are variables that are associated with an instace of a class. In python you can make an instance variable private by adding a double underscore prefix to its name. This is the convention used to indicate that the instance variable should not be directly accessed or modified from outside the class.  
 Example:  
-```
+```python
 class Person:
   def __init__(self, name, age):
     self.__name = name  # private instance variable
@@ -105,7 +105,7 @@ print(person.__name)  # this will raise an AttributeError
 ```  
 These instance variables can only be accessed or modified from within the Person class using setter and getter methods.  
 It's worth noting that the double underscore prefix does not actually make the instance variables completely private in Python. It only renames the instance variables to include the class name as a prefix, which makes it more difficult to access them from outside the class. However, the instance variables can still be accessed using the _classname__variablename notation.  
-```
+```python
 print(person._Person__name)  # prints "John"
 ```
 `object._classname__variablename` notation  
@@ -115,7 +115,7 @@ Although it's possible to access private instance variables using the `_classnam
 ### PRIVATE CLASS VARIABLES 
  class variables are variables that are associated with a class and are shared among all instances of the class.   In Python, you can make a class variable private by adding a double underscore prefix to its name. This is a convention used to indicate that the class variable should not be directly accessed or modified from outside the class.  
 Example:  
-```
+```python
 class Person:
   # private class variable
   __total_count = 0
@@ -139,7 +139,7 @@ In Python, class variables are considered public by default, which means they ca
 Class methods have one specific difference from ordinary functions. They have an extra first argument that has to be added to the beginning of the parameter list. But you do not give a value for this parameter when you call the method. Python will provide it.  
 It is a special variable that refers to the current instance of a class. It is used to access the attributes and methods of the current object from within the class. by convention it is called `self` but you could call it anything.
 Example:  
-```
+```python
 class Dog:
   def __init__(self, name, breed):
     self.name = name
@@ -149,19 +149,19 @@ class Dog:
     print("Woof!")
 ```
 The `__init__` method takes three arguments: `self, name and breed` but when its called during the creation of an object only` name and breed` are provided.
-```
+```python
 dog1 = Dog("Fido", "Labrador")
 ```
 similarly, the `bark` function takes one parameter `self` but when calling the function, no arguments are provided.  
-```
+```python
 dog1.bark()  # prints "Woof!"
 ```
 This is because when the method is called, its automatically converted to:  
-```
+```python
 Dog.bark(dog1)
 ```  
 and   
-```
+```python
 Dog.__init__(dog1, name, breed)
 ```
 The `self` argument is not specified when calling the method, but it is automatically passed to the method when it is called.  
@@ -180,7 +180,7 @@ These are functions that operate on the class itself rather than on a specific i
 These are functions that are associated with a class, but they do not operate on the class or on the instance of the class. They are defined using the `@staticmethod` decorator and they do not take any special arguments.  
 
 Example:  
-```
+```python
 class Dog:
   # class attribute
   species = "Canis familiaris"  
@@ -213,7 +213,7 @@ In Python, methods are considered public by default, which means they can be cal
 In Python, you can make a method private by adding a double underscore prefix to its name. This is a convention used to indicate that the method should not be directly called from outside the class.  
  Private methods are meant to be an implementation detail of the class and you should use public methods to access and modify private methods.  
 Example:  
-```
+```python
 class Person:
   def __init__(self, name, age):
     self.name = name
@@ -265,7 +265,7 @@ Examples:
 
 11. `__del__`: This method is used to clean up resources when an object is deleted. It is called automatically when an object is deleted and is used to release resources that the object was using.
 
-```
+```python
 class Vector:
   def __init__(self, x, y):
     self.x = x
@@ -297,7 +297,7 @@ A setter is a method that updates the value of an instance variable.
 A getter is a method that retrieves the value of an instance variable.  
 setters and getters are used to give you more control over how instance variables are accessed and modified.  
 Example:  
-```
+```python
 class Person:
   def __init__(self, name, age):
     self.__name = name  # private instance variable
@@ -322,7 +322,7 @@ class Person:
 ```
 In Python, you can also use decorators to define setters and getters. Here is an example of how to use decorators to define setters and getters:  
 
-```
+```python
 class Person:
   def __init__(self, name, age):
     self.__name = name  # private instance variable
@@ -370,7 +370,7 @@ Inheritance is a way to define a new class that is a modified version of an exis
 The new class is called a `subclass` and the existing class is called the `superclass` or `baseclass`.  
 The `subclass` inherits characteristics from the `superclass` and can also have characteristics of its own.  
 Example:  
-```
+```python
 class Dog:
     def __init__(self, name, breed):
         self.name = name
@@ -396,7 +396,7 @@ The `name` and `breed` attributes were inherited from the `Dog` class.
 
 In Python, you can use inheritance to create a hierarchy of classes. A subclass can inherit from a superclass, and a subclass of that subclass can also inherit from the original superclass. This creates a tree-like structure, with the original superclass at the root and the subclasses branching out from it.  
 Example:  
-```
+```python
 class Animal:
     def __init__(self, name, species):
         self.name = name
@@ -415,8 +415,8 @@ class Lab(Dog):
 ````  
 
 In this example, the `Lab` class is a subclass of the `Dog` class, which is itself a subclass of the `Animal` class. The `Lab` class inherits characteristics from both the `Dog` class and the `Animal` class.  
-```
- dog = Lab("Daisy", "Yellow")
+```python
+dog = Lab("Daisy", "Yellow")
 print(dog.name)  # Output: "Daisy"
 print(dog.species)  # Output: "Dog"
 print(dog.breed)  # Output: "Labrador"
@@ -426,7 +426,7 @@ print(dog.coat_color)  # Output: "Yellow"
 In this example, the `Lab` object `dog` has the attributes `name`, `species`, `breed`, and `coat_color`.  
 The `name` and `specie`s attributes were inherited from the `Animal` class, and the `breed` and `coat_color` attributes were inherited from the Dog class.  
 You can also override methods from the superclass in the subclass. For example, you might want to define a different implementation of the `__str__` method for the `Lab` class:  
-```
+```python
 class Lab(Dog):
     def __init__(self, name, coat_color, breed="Labrador"):
         super().__init__(name, breed, coat_color)
@@ -440,7 +440,7 @@ print(dog)  # Output: "Daisy is a Yellow Labrador"
 ```   
 
 In Python, you can use the `issubclass()` function to check if a class is a subclass of another class. For example:  
-```
+```python
 class Animal:
     pass
 
@@ -458,7 +458,7 @@ print(issubclass(Animal, Dog))  # Output: False
 ```  
 In this example, the `Lab` class is a subclass of the `Dog` class, which is itself a subclass of the `Animal` class. Therefore, the `issubclass()` function returns True when called with `Lab` and `Animal` as arguments, and also when called with `Lab` and `Dog` as arguments.  
 You can also use the `isinstance()` function to check if an object is an instance of a particular class or a subclass of that class. For example:  
-```
+```python
 dog = Lab("Daisy", "Yellow")
 
 print(isinstance(dog, Lab))  # Output: True
@@ -474,7 +474,7 @@ In this example, the `dog` object is an instance of the `Lab` class, which is a 
 In Python, multiple inheritance is a way to define a class that inherits characteristics from multiple superclasses.  
 This means that the subclass has access to all attributes and methods of all its superclasses.  '
 Example:  
-```
+```python
 class A:
     def method1(self):
         print("Method 1 from class A")
@@ -499,7 +499,7 @@ Multiple inheritance can be useful in certain situations, but it can also be com
 ### METHOD RESOLUTION ORDER (MRO)  
 When a class inherits from multiple superclasses, it's important to define a method resolution order (MRO) to determine the order in which methods are inherited. In Python, the MRO is determined using the `C3 algorithm`, which ensures that a subclass always appears before its superclasses in the MRO.  
 Example:  
-```
+```python
 class A:
     def method(self):
         print("Method from class A")
@@ -526,7 +526,7 @@ Polymorphism refers to the ability of a single function or method to behave diff
 For example, suppose you have a base class `Shape` and derived classes `Circle`, `Square`, and `Triangle`. You could define a method `area` in the `Shape` class that calculates the area of the shape, and then define the method in each of the derived classes to calculate the area of the specific shape.  
 Then, you could create a list of shapes and call the `area` method on each of them, and the method would behave differently depending on the type of shape it is called on.  
 Example:  
-```
+```python
 class Shape:
     def area(self):
         pass
@@ -561,7 +561,7 @@ for shape in shapes:
     print(shape.area())
 ```  
 Another way that polymorphism can be implemented in Python is through the use of `duck typing`. In Python, an object is considered "duck-typed" if it has the required methods or attributes, regardless of its actual type.  
-```
+```python
 class Dog:
     def __init__(self, name):
         self.name = name
@@ -590,7 +590,7 @@ make_sound(cat)
 
 ```  
 output:  
-```
+```python
 Buddy says Woof!
 Fluffy says Meow!
 ```
