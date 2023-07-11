@@ -3,7 +3,7 @@ ECMAScript 2015 was the second major revision to JavaScript. It is also known as
 - [Let Keyword](#let-keyword)
 - [Const Keyword](#const-keyword)
 - [Arrow Functions](#arrow-functions)
-- The `...` Operator
+- [The `...` Spread Operator](#spread-operator)
 - For/ of 
 - Map Objects
 - set Objects
@@ -185,3 +185,21 @@ document.getElementById("btn").addEventListener("click", hello);
 </script>
 ```
 returns the window object twice, because the window object is the "owner" of the function.
+
+#### Spread Operator
+The ... operator expands an iterable (like an array) into more elements:
+```JavaScript
+const q1 = ["Jan", "Feb", "Mar"];
+const q2 = ["Apr", "May", "Jun"];
+const q3 = ["Jul", "Aug", "Sep"];
+const q4 = ["Oct", "Nov", "May"];
+
+const year = [...q1, ...q2, ...q3, ...q4];
+console.log(year)
+// ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'May']
+
+const numbers = [23,55,21,87,56];
+let maxValue = Math.max(...numbers);
+console.log(maxValue)
+//87
+```
