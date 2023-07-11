@@ -1,8 +1,8 @@
 ECMAScript 2015 was the second major revision to JavaScript. It is also known as ECMAScript 6 or ES6.  
 ### New Features in ES6
-- Let Keyword
-- Const Keyword
-- Arrow Functions
+- [Let Keyword](#let-keyword)
+- [Const Keyword](#const-keyword)
+- [Arrow Functions](#arrow-functions)
 - The `...` Operator
 - For/ of 
 - Map Objects
