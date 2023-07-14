@@ -4,8 +4,8 @@ ECMAScript 2015 was the second major revision to JavaScript. It is also known as
 - [Const Keyword](#const-keyword)
 - [Arrow Functions](#arrow-functions)
 - [The `...` Spread Operator](#spread-operator)
-- For/ of 
-- Map Objects
+- [For/ of](#for-of)
+- [Map Objects](#map-objects)
 - set Objects
 - Classes
 - Promises
@@ -203,3 +203,147 @@ let maxValue = Math.max(...numbers);
 console.log(maxValue)
 //87
 ```
+
+#### The For/Of Loop
+Lets you loop over data structures that are iterable such as Arrays, Strings, Maps, NodeLists, and more.  
+syntax:
+```JavaScript
+for (variable of iterable) {
+  // code block to be executed
+}
+```
+variable - For every iteration the value of the next property is assigned to the variable. Variable can be declared with const, let, or var.   
+iterable - An object that has iterable properties.   
+Example:
+```JavaScript
+// Looping over an Array
+const cars = ["BMW", "Volvo", "Mini"];
+
+for (let x of cars) {
+  console.log(x)
+}
+/*
+BMW
+Volvo
+Mini
+*/
+
+// Looping over a String
+let language = "Java";
+
+for (let x of language) {
+    console.log(x)
+}
+
+/*
+J
+a
+v
+a
+*/
+```
+
+#### JavaScript Maps
+A Map is a built in data structure that allows you to store key-value pairs.  
+Maps are Objects. typeof returns object   
+Maps provide an efficient way to store and retrieve data based on keys and offer several advantages over regular JavaScript objects, such as:
+- Key flexibility: Unlike objects, Maps allow any data type to be used as keys, 
+  including objects, functions, and primitive types like strings, numbers, and 
+  symbols.
+- Order preservation: Maps preserve the insertion order of elements. When iterating 
+  over a Map, the elements will be returned in the order they were added.
+- Size tracking: Maps have a built-in property, `size`, that allows you to easily 
+  determine the number of key-value pairs present in the Map.
+- Built-in methods: Maps provide a set of methods to manipulate and retrieve data, 
+  such as `set()`, `get()`, `has()`, `delete()`, and `clear()`.  
+```JavaScript
+// Creating a Map
+const myMap = new Map();
+
+// Adding or changing key-value pairs
+myMap.set('name', 'John');
+myMap.set('age', 25);
+myMap.set({ id: 1 }, 'Some data');
+
+// Getting the size of the Map
+console.log(myMap.size); // Output: 3
+
+// Retrieving values
+console.log(myMap.get('name')); // Output: John
+console.log(myMap.get('age')); // Output: 25
+
+const objKey = { id: 1 };
+console.log(myMap.get(objKey)); // Output: Some data
+
+// Checking if a key exists
+console.log(myMap.has('name')); // Output: true
+console.log(myMap.has('occupation')); // Output: false
+
+// Iterating over the Map keys
+for (const key of myMap.keys()) {
+  console.log(key);
+}
+/* Output:
+   name
+   age
+   { id: 1 }
+*/
+
+// Iterating over the Map values
+for (const value of myMap.values()) {
+  console.log(value);
+}
+/* Output:
+   John
+   25
+   some data
+*/
+
+// Iterating over the Map entries
+for (const [key, value] of myMap.entries()) {
+  console.log(`${key}: ${value}`);
+}
+/* Output:
+   name: John
+   age: 25
+   [object Object] : some data
+*/
+
+// Iterating over the Map using forEach
+myMap.forEach((value, key) => {
+  console.log(`${key}: ${value}`);
+});
+/* Output:
+   name: John
+   age: 25
+   [object Object] : some data
+*/
+
+// Deleting a key-value pair
+myMap.delete('age');
+console.log(myMap.has('age')); // Output: false
+
+// Clearing the Map
+myMap.clear();
+console.log(myMap.size); // Output: 0
+```
+You can create a Map by passing an Array to the new Map() constructor:
+```JavaScript
+// Create a Map
+const fruits = new Map([
+  ["apples", 500],
+  ["bananas", 300],
+  ["oranges", 200]
+]);
+```
+JavaScript Objects vs Maps
+| Object  | Map |
+| ------------- | ------------- |
+| Not directly iterable | Directly iterable  |
+| Do not have a size property  | Have a size property  |
+| Keys must be Strings (or Symbols)  | Keys can be any datatype  |
+| Keys are not well ordered  | Keys are ordered by insertion  |
+| Have default keys  | Do not have default keys  |  
+
+
+#### JavaScript Maps
