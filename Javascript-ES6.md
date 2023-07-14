@@ -5,7 +5,7 @@ ECMAScript 2015 was the second major revision to JavaScript. It is also known as
 - [Arrow Functions](#arrow-functions)
 - [The `...` Spread Operator](#spread-operator)
 - [For/ of](#for-of)
-- [Map Objects](#map-objects)
+- [JavaScript Maps](#javascript-maps)
 - set Objects
 - Classes
 - Promises
@@ -204,7 +204,7 @@ console.log(maxValue)
 //87
 ```
 
-#### The For/Of Loop
+#### For/ of
 Lets you loop over data structures that are iterable such as Arrays, Strings, Maps, NodeLists, and more.  
 syntax:
 ```JavaScript
