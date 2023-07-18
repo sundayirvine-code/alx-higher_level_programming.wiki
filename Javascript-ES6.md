@@ -9,7 +9,7 @@ ECMAScript 2015 was the second major revision to JavaScript. It is also known as
 - [JavaScript Sets](#javascript-sets)
 - [JavaScript Classes](#javascript-classes)
 - [JavaScript Promises](#javascript-promises)
-- Symbol
+- [The Symbol Type](#the-symbol-type)
 - Default Parameters
 
 #### Let Keyword
@@ -500,6 +500,64 @@ myPromise.then(
   }  
   );
 ```
+
+#### The Symbol Type
+A JavaScript Symbol is a primitive datatype just like Number, String, or Boolean.  
+Symbols are unique and immutable values that can be used as property keys in objects. Each Symbol value is unique and can be used to avoid property name clashes when defining object properties.  
+For instance, if different coders want to add a person.id property to a person object belonging to a third-party code, they could mix each others values. Using Symbol() to create a unique identifiers, solves this problem: 
+```JavaScript
+const person = {
+  firstName: "John",
+  lastName: "Doe",
+  age: 50,
+  eyeColor: "blue"
+};
+
+let id = Symbol('id');
+person[id] = 140353;
+// Now person[id] = 140353
+// but person.id is still undefined
+```
+If you create two symbols with the same description they will have different values:
+```JavaScript
+Symbol("id") == Symbol("id"); // false
+```
+```JavaScript
+// Creating a Symbol
+const mySymbol = Symbol();
+
+// Using a Symbol as a property key
+const obj = {};
+obj[mySymbol] = "Hello";
+
+console.log(obj[mySymbol]); // Output: Hello
+console.log(obj); // Output: { [Symbol()]: 'Hello' }
+
+// Retrieving all symbol properties from an object
+const symbolKeys = Object.getOwnPropertySymbols(obj);
+console.log(symbolKeys); // Output: [ Symbol() ]
+```
+When printing the object `obj`, the Symbol key `[Symbol()]` is shown, indicating the presence of a Symbol property. However, the Symbol itself is not directly accessible or readable.  
+To retrieve all Symbol properties from an object, you can use the Object.getOwnPropertySymbols() method, which returns an array of all Symbol keys associated with the object.  
+Symbols have a few important characteristics:
+- Symbols are unique: Each Symbol value is unique, and two Symbols are never equal, 
+  even if they have the same description.
+- Symbols are not enumerable: Symbols are not included in regular object enumerations 
+  using `for...in` or `Object.keys()`. This helps in hiding Symbol properties from 
+  unintentional iteration.
+- Symbols can have descriptions: Symbols can optionally be created with a description 
+  string as an argument, which can be helpful for debugging or identifying the purpose 
+  of a Symbol.
+
+
+
+
+
+
+
+
+
+
 
 
 
