@@ -8,7 +8,7 @@ ECMAScript 2015 was the second major revision to JavaScript. It is also known as
 - [JavaScript Maps](#javascript-maps)
 - [JavaScript Sets](#javascript-sets)
 - [JavaScript Classes](#javascript-classes)
-- Promises
+- [JavaScript Promises](#javascript-promises)
 - Symbol
 - Default Parameters
 
@@ -446,6 +446,60 @@ The constructor method is a special method:
 - It is executed automatically when a new object is created
 - It is used to initialize object properties  
 If you do not define a constructor method, JavaScript will add an empty constructor method.
+
+#### JavaScript Promises
+A Promise is a JavaScript object that links "Producing Code" and "Consuming Code".  
+"Producing Code" can take some time and "Consuming Code" must wait for the result.
+```JavaScript
+const myPromise = new Promise(function(myResolve, myReject) {
+// "Producing Code" (May take some time)
+
+  myResolve(); // when successful
+  myReject();  // when error
+});
+
+// "Consuming Code" (Must wait for a fulfilled Promise).
+myPromise.then(
+  function(value) { /* code if successful */ },
+  function(error) { /* code if some error */ }
+);
+```
+A Promise can be in one of three states:
+- Pending: The initial state of a Promise before it is settled, i.e., before it is resolved or rejected.
+- Fulfilled: The Promise is resolved, meaning the operation completed successfully.
+- Rejected: The Promise is rejected, indicating that an error occurred during the operation.  
+The Promise object supports two properties: state and result.  
+While a Promise object is "pending" (working), the result is undefined.
+When a Promise object is "fulfilled", the result is a value.  
+When a Promise object is "rejected", the result is an error object.  
+`Promise.then()` takes two arguments, a callback for success and another for failure. Both are optional, so you can add a callback for success or failure only.
+
+```JavaScript
+// Creating a Promise
+const myPromise = new Promise((resolve, reject) => {
+  // Simulating an asynchronous operation
+  setTimeout(() => {
+    const randomNumber = Math.random();
+    if (randomNumber < 0.5) {
+      // Resolving the Promise
+      resolve(randomNumber);
+    } else {
+      // Rejecting the Promise
+      reject(new Error("Random number is too high!"));
+    }
+  }, 2000);
+});
+
+// Consuming the Promise
+myPromise.then(
+  function(value){
+      console.log("Promise resolved with result:", result);
+  },
+  function(value){
+      console.log("Promise rejected with error:", error.message);
+  }  
+  );
+```
 
 
 
