@@ -6,8 +6,8 @@ ECMAScript 2015 was the second major revision to JavaScript. It is also known as
 - [The `...` Spread Operator](#spread-operator)
 - [For/ of](#for-of)
 - [JavaScript Maps](#javascript-maps)
-- set Objects
-- Classes
+- [JavaScript Sets](#javascript-sets)
+- [JavaScript Classes](#javascript-classes)
 - Promises
 - Symbol
 - Default Parameters
@@ -409,7 +409,43 @@ mySet.clear();
 console.log(mySet); // Output: Set {}
 ```
 
+#### JavaScript Classes
+JavaScript Classes are templates for JavaScript Objects.  
+Use the keyword `class` to create a class.  
+Always add a method named `constructor()`  
+A JavaScript class is not an object.  
+```JavaScript
+class Animal {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
 
+  // Method defined inside the class
+  eat() {
+    console.log(`${this.name} is eating.`);
+  }
+
+  // Another method defined inside the class
+  sleep() {
+    console.log(`${this.name} is sleeping.`);
+  }
+}
+
+// Creating an instance of the Animal class
+const dog = new Animal("Buddy", 3);
+
+console.log(dog.name); // Output: Buddy
+console.log(dog.age); // Output: 3
+
+dog.eat(); // Output: Buddy is eating.
+dog.sleep(); // Output: Buddy is sleeping.
+```
+The constructor method is a special method:
+- It has to have the exact name "constructor"
+- It is executed automatically when a new object is created
+- It is used to initialize object properties  
+If you do not define a constructor method, JavaScript will add an empty constructor method.
 
 
 
