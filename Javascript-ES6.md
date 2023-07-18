@@ -346,4 +346,70 @@ JavaScript Objects vs Maps
 | Have default keys  | Do not have default keys  |  
 
 
-#### JavaScript Maps
+#### JavaScript Sets
+A JavaScript Set is a collection of unique values. Each value can only occur once in a Set.  
+A Set can hold any value of any data type.  
+Unlike arrays, sets do not maintain any specific order of elements. They provide methods for adding, removing, and checking the presence of elements.  
+`Size` property returns the numbber of elements in a set.   
+For a Set, typeof returns object:
+```JavaScript
+// Creating a new Set
+const letters = new Set(["a","b","c"]);
+const mySet = new Set();
+
+// Adding elements to the Set
+mySet.add(1);
+mySet.add("Hello");
+mySet.add(true);
+
+console.log(mySet); // Output: Set { 1, "Hello", true }
+
+// Checking the size of the Set
+console.log(mySet.size); // Output: 3
+
+// Checking if an element exists in the Set
+console.log(mySet.has("Hello")); // Output: true
+console.log(mySet.has(false)); // Output: false
+
+// Using values() or keys() to iterate over the elements of the Set:
+for (const value of mySet.values()) {
+  console.log(value);
+}
+// Output:
+// 1
+// "Hello"
+// true
+
+for (const key of mySet.keys()) {
+  console.log(key);
+}
+// Output:
+// 1
+// "Hello"
+// true
+
+Using entries() to iterate over the [value, value] pairs of the Set:
+for (const entry of mySet.entries()) {
+  console.log(entry);
+}
+// Output:
+// [1, 1]
+// ["Hello", "Hello"]
+// [true, true]
+
+// Removing an element from the Set
+mySet.delete(1);
+
+// Iterating over the Set
+mySet.forEach((value) => {
+  console.log(value);
+});
+
+mySet.clear();
+console.log(mySet); // Output: Set {}
+```
+
+
+
+
+
