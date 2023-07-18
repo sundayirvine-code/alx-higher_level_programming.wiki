@@ -549,15 +549,158 @@ Symbols have a few important characteristics:
   string as an argument, which can be helpful for debugging or identifying the purpose 
   of a Symbol.
 
+#### Default Parameter Values
+. If a function is called without providing a value for a parameter or if the value passed is undefined, the default value assigned to that parameter will be used instead.
+```JavaScript
+function myFunction(x, y = 10) {
+  // y is 10 if not passed or undefined
+  return x + y;
+}
+myFunction(5); // will return 15
+```
+Default parameter values are useful when you want to handle cases where a value is not provided or when you want to provide a fallback value. 
+
+#### Function Rest Parameter
+The rest parameter in JavaScript allows a function to accept an indefinite number of arguments as an array.   
+ It is denoted by three dots `(...)` followed by a parameter name. The rest parameter collects all the remaining arguments passed to the function into an array.
+```JavaScript
+function sum(...numbers) {
+  let total = 0;
+  for (let number of numbers) {
+    total += number;
+  }
+  return total;
+}
+
+console.log(sum(1, 2, 3)); // Output: 6
+console.log(sum(4, 5, 6, 7, 8)); // Output: 30
+```
+The rest parameter is useful when you want to write functions that can accept a variable number of arguments and process them as an array. It provides flexibility and simplifies handling functions with varying numbers of inputs.
+
+#### String.startsWith()
+The startsWith() method returns true if a string begins with a specified value, otherwise false:  
+```JavaScript
+// syntax
+string.startsWith(searchString[, position]);
+
+const str = "Hello, world!";
+
+console.log(str.startsWith("Hello")); // Output: true
+console.log(str.startsWith("ello")); // Output: false
+console.log(str.startsWith("Hello", 6)); // Output: false (starting position is 6)
+console.log(str.startsWith("world", 7)); // Output: true (starting position is 7)
+```
+
+#### String.endsWith()
+The endsWith() method returns true if a string ends with a specified value, otherwise false:
+```JavaScript
+// syntax
+string.endsWith(searchString[, length]);
+
+const str = "Hello, world!";
+
+console.log(str.endsWith("world!")); // Output: true
+console.log(str.endsWith("world")); // Output: false
+console.log(str.endsWith("Hello", 6)); // Output: true (considering the first 6 characters)
+console.log(str.endsWith("Hello", 5)); // Output: false (considering the first 5 characters)
+```
 
 
+#### String.includes()
+The includes() method returns true if a string contains a specified value, otherwise false:
+```JavaScript
+// syntax
+string.includes(searchString[, position]);
 
+const str = "Hello, world!";
 
+console.log(str.includes("Hello")); // Output: true
+console.log(str.includes("hello")); // Output: false (case-sensitive)
+console.log(str.includes("world")); // Output: true
+console.log(str.includes("world", 7)); // Output: false (starting position is 7)
+```
 
+#### Array.from()
+The Array.from() method returns an Array object from any object with a length property or any iterable object.  
+It allows you to convert iterable or array-like objects into actual arrays.
+```JavaScript
+//  syntax
+Array.from(iterable[, mapFn[, thisArg]]);
 
+// Converting a string into an array
+const str = "Hello";
+const strArray = Array.from(str);
+console.log(strArray); // Output: ["H", "e", "l", "l", "o"]
 
+// Converting a Set into an array
+const mySet = new Set([1, 2, 3]);
+const setArray = Array.from(mySet);
+console.log(setArray); // Output: [1, 2, 3]
 
+// Converting an array-like object (arguments) into an array
+function convertToArray() {
+  const argsArray = Array.from(arguments);
+  console.log(argsArray);
+}
 
+convertToArray("Hello", 1, true); // Output: ["Hello", 1, true]
+```
+`iterable`: An iterable object or an array-like object to be converted into an array.
+`mapFn (optional)`: A mapping function to be applied to each element of the iterable. 
+ It allows you to transform the elements before they are added to the new array.
+`thisArg` (optional): A value to be used as `this` when executing the `mapFn` function.
 
+#### Modules
+In JavaScript, modules are a way to organize and structure your code by dividing it into separate files, each focusing on a specific functionality or feature. Modules allow you to encapsulate related code, making it more maintainable, reusable, and easier to understand.  
+Modules are imported from external files with the import statement.  
+Modules also rely on `type="module"` in the <script> tag.  
+```HTML
+<script type="module">
+import message from "./message.js";
+</script>
+```
+Modules with functions or variables can be stored in any external file.  
+There are two types of exports: `Named Exports` and `Default Exports`.
+##### Named Exports
+You can create named exports two ways. In-line individually, or all at once at the bottom.
+```JavaScript
+// person.js
 
+export const name = "Jesse";
+export const age = 40;
+
+// or 
+
+const name = "Jesse";
+const age = 40;
+
+export {name, age};
+```
+##### Default Exports
+You can only have one default export in a file.
+```JavaScript
+// message.js
+
+const message = () => {
+const name = "Jesse";
+const age = 40;
+return name + ' is ' + age + 'years old.';
+};
+
+export default message;
+```
+##### Import
+You can import modules into a file in two ways, based on if they are named exports or default exports.  
+Named exports are constructed using curly braces. Default exports are not.
+```JavaScript
+// Import named exports from the file person.js:
+
+import { name, age } from "./person.js";
+
+// Import a default export from the file message.js:
+
+import message from "./message.js";
+```
+Modules only work with the HTTP(s) protocol.
+A web-page opened via the file:// protocol cannot use import / export.
 
