@@ -650,6 +650,23 @@ convertToArray("Hello", 1, true); // Output: ["Hello", 1, true]
  It allows you to transform the elements before they are added to the new array.
 `thisArg` (optional): A value to be used as `this` when executing the `mapFn` function.
 
+#### Array keys()
+The keys() method returns an Array Iterator object with the keys of an array.
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+const keysIterator = fruits.keys();
+
+for (let key of keysIterator) {
+  console.log(key);
+}
+
+// output
+0
+1
+2
+3
+```
+
 #### Modules
 In JavaScript, modules are a way to organize and structure your code by dividing it into separate files, each focusing on a specific functionality or feature. Modules allow you to encapsulate related code, making it more maintainable, reusable, and easier to understand.  
 Modules are imported from external files with the import statement.  
@@ -704,3 +721,41 @@ import message from "./message.js";
 Modules only work with the HTTP(s) protocol.
 A web-page opened via the file:// protocol cannot use import / export.
 
+#### New Math methods
+- `Math.trunc(x)`: Returns the integer part of a number x by removing any fractional 
+  digits without rounding. It essentially truncates the decimal portion and returns the 
+  whole number.
+- `Math.sign(x)`: Returns the sign of a number x as 1 (positive), -1 (negative), or 0 
+  (zero). It indicates whether the number is positive, negative, or zero, without 
+  changing its sign.
+- `Math.cbrt(x)`: Returns the cube root of a number x. It calculates the value that, 
+  when multiplied by itself three times, gives x.
+- `Math.log2(x)`: Returns the base 2 logarithm of a positive number x. It calculates 
+  the exponent to which the base 2 must be raised to obtain x.
+- `Math.log10(x)`: Returns the base 10 logarithm of a positive number x. It calculates 
+  the exponent to which the base 10 must be raised to obtain x.
+
+```JavaScript
+console.log(Math.trunc(3.8)); // Output: 3
+console.log(Math.sign(-7)); // Output: -1
+console.log(Math.cbrt(27)); // Output: 3
+console.log(Math.log2(8)); // Output: 3
+console.log(Math.log10(100)); // Output: 2
+```
+
+#### Object entries()
+The `Object.entries()` method is a built-in function in JavaScript that returns an array of key-value pairs for the enumerable properties of an object. The order of the key-value pairs in the resulting array is the same as the order in which they would be iterated by a `for...in` loop.
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+const f = fruits.entries();
+
+for (let entry of f) {
+  console.log(entry);
+}
+
+// output
+[0, "Banana"]
+[1, "Orange"]
+[2, "Apple"]
+[3, "Mango"]
+```
