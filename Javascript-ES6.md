@@ -545,6 +545,47 @@ If there's an error during the API request or JSON parsing, we catch the error a
 When consuming the Promise, we chain a `.then()` method to handle the resolved state. Inside the resolved callback function, we have access to the Chuck Norris joke, and in this case, we log it to the console.  
 If there's an error during the API request, we catch the error using the `.catch()` method and log the error message.  
 
+#### Promise Chaining
+```JavaScript
+// Simulating an asynchronous operation that fetches user data
+function fetchUserData() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const userData = { id: 1, name: "John Doe", email: "john@example.com" };
+      resolve(userData);
+    }, 1000);
+  });
+}
+
+// Simulating another asynchronous operation that fetches user orders
+function fetchUserOrders(userId) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const userOrders = [
+        { id: 101, product: "Phone", price: 599.99 },
+        { id: 102, product: "Laptop", price: 1299.99 },
+      ];
+      resolve(userOrders);
+    }, 1500);
+  });
+}
+
+// Chaining the Promises to fetch user data and then their orders
+fetchUserData()
+  .then((userData) => {
+    console.log("User Data:", userData);
+    return fetchUserOrders(userData.id); // Returning a new Promise for chaining
+  })
+  .then((userOrders) => {
+    console.log("User Orders:", userOrders);
+    // You can continue chaining more Promises here if needed
+  })
+  .catch((error) => {
+    console.log("Error:", error.message);
+  });
+```
+In this example, we have two asynchronous functions: `fetchUserData()` and `fetchUserOrders(userId)`. The `fetchUserData()` function returns a Promise that resolves with some user data, and the `fetchUserOrders(userId)` function takes a user ID as input and returns a Promise that resolves with the user's orders.  
+
 #### The Symbol Type
 A JavaScript Symbol is a primitive datatype just like Number, String, or Boolean.  
 Symbols are unique and immutable values that can be used as property keys in objects. Each Symbol value is unique and can be used to avoid property name clashes when defining object properties.  
