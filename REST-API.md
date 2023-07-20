@@ -98,35 +98,33 @@ Key principles of a REST API include:
   - `POST /posts`: Create a new blog post.
   - `GET /posts/{post_id}`: Get a specific blog post.
   - `PUT /posts/{post_id}`: Update a specific blog post.
-  - `DELETE /posts/{post_id}`: Delete a specific blog post.  
-
+  - `DELETE /posts/{post_id}`: Delete a specific blog post.
+  
   ```
-  GET /api/products/123
-  Response Body:
+  GET /accounts/12345 HTTP/1.1
+  Host: bank.example.com
+  ```
+  ```JSON
+  HTTP/1.1 200 OK
+
   {
-    "id": 123,
-    "name": "Sample Product",
-    "price": 19.99,
-    "links": [
-      {
-        "rel": "self",
-        "href": "/api/products/123"
-      },
-      {
-        "rel": "update",
-        "href": "/api/products/123",
-        "method": "PUT"
-      },
-      {
-        "rel": "delete",
-        "href": "/api/products/123",
-        "method": "DELETE"
+      "account": {
+          "account_number": 12345,
+          "balance": {
+              "currency": "usd",
+              "value": 100.00
+          },
+          "links": {
+              "deposits": "/accounts/12345/deposits",
+              "withdrawals": "/accounts/12345/withdrawals",
+              "transfers": "/accounts/12345/transfers",
+              "close-requests": "/accounts/12345/close-requests"
+          }
       }
-    ]
   }
   ```
-  In this example, the response contains hypermedia links for self, update, and delete 
-  actions for the product with ID 123.  
+  In this example, the response contains hypermedia links for deposits, withdrawals, 
+  transfers and close-requests actions for the account with account_number 12345.  
 
 ### Authentication and Authorization:
 Security is a critical aspect of any API, especially when dealing with sensitive data or performing actions that require user authentication. REST APIs commonly use various authentication methods such as API keys, OAuth tokens, JWT (JSON Web Tokens), or Basic Authentication. Authorization mechanisms ensure that users have the necessary permissions to perform specific actions. 
@@ -246,12 +244,57 @@ There are different approaches for implementing filtering in REST API URLs. Each
 
 
 ### Sorting:
-Sorting allows clients to specify the order in which the results should be returned.   Clients can include sorting parameters in the request to determine whether the results should be sorted in ascending or descending order based on specific attributes.   
+Sorting allows clients to specify the order in which the results should be returned.   Clients can include sorting parameters in the request to determine whether the results should be sorted in ascending or descending order based on specific attributes.  
+To support sorting, APIs often use a sort or sort_by URL parameter that takes the field name as its value.   
 Example (Sorting products by price in descending order):
 ```
 GET /api/products?sort=price&order=desc
 ```
-In this example, the API uses the `sort` parameter to specify the attribute to sort (price), and the `order` parameter to specify the sorting order (descending). The server returns the products sorted by price in descending order.
+In this example, the API uses the `sort` parameter to specify the attribute to sort (price), and the `order` parameter to specify the sorting order (descending). The server returns the products sorted by price in descending order.  
+Here are some example formats for enabling sorting in API requests:
+- Using "asc" and "desc" keywords:
+  Example Usage: To sort users by email in ascending order:
+  ```
+  GET /users?sort_by=asc(email)
+  ```
+  To sort users by email in descending order:
+  ```
+  GET /users?sort_by=desc(email)
+  ```
+  This format clearly indicates the desired order for the specified field.
+
+- Using "+" and "-" symbols:
+  Example Usage: To achieve the same sorting as in the previous example:
+  ```bash
+  GET /users?sort_by=+email
+  ```
+  ```bash
+  GET /users?sort_by=-email
+  ```
+
+- Using field name and order as separate parameters:
+  Example Usage: To sort users by email in ascending order:
+  ```
+  GET /users?sort_by=email&order_by=asc
+  ```
+  To sort users by email in descending order:
+  ```
+  GET /users?sort_by=email&order_by=desc
+  ```
+  This approach separates the field name and order into distinct parameters.  
+  When dealing with multi-column sorting, it's crucial to ensure that the field names 
+  and their corresponding orderings are correctly paired to avoid ambiguity. Here's an 
+  example of how multi-column sorting can be encoded in the API request:  
+  Example Usage: To sort users by last modified date in descending order, and then by 
+  email in ascending order:
+  ```
+  GET /users?sort_by=desc(last_modified),asc(email)
+  ```
+
+  ```
+  GET /users?sort_by=-last_modified,+email
+  ```
+
 
 ### Pagination:
 Pagination helps manage large datasets by splitting the results into smaller, manageable chunks or pages.   
