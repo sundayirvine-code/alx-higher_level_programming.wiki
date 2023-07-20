@@ -6,6 +6,7 @@ Key principles of a REST API include:
 - `Resources`: In REST, everything is considered as a resource, which can be a piece 
   of data or an object. Each resource is uniquely identified by a URL (Uniform 
   Resource Locator).
+
   ```
   https://api.example.com/users
   https://api.example.com/products/123
@@ -15,10 +16,12 @@ Key principles of a REST API include:
   Update, Delete) operations on resources. The four main HTTP methods used in REST 
   are:
   - `GET`: Used to retrieve data from the server.
+
     ```
     GET /api/products
     ```
   - `POST`: Used to create new resources on the server.
+
     ```
     POST /api/users
     Request Body:
@@ -29,6 +32,7 @@ Key principles of a REST API include:
     }
     ```
   - `PUT`: Used to update existing resources on the server.
+
     ```
     PUT /api/products/123
     Request Body:
@@ -38,6 +42,7 @@ Key principles of a REST API include:
     }
     ```
   - `DELETE`: Used to remove resources from the server.
+
     ```
     DELETE /api/users/456
     ```
@@ -50,6 +55,7 @@ Key principles of a REST API include:
   the data interchange format because of its simplicity and widespread support. Data 
   is usually sent in the request body for POST and PUT operations in JSON format.  
   Data is returned in the response body in JSON format.
+
   ```
   // Request
 
@@ -183,10 +189,61 @@ Webhooks enable real-time communication from the server to the client. Instead o
 ### Filtering
 Filtering allows clients to specify criteria to narrow down the data they want to retrieve from the server. Clients can pass query parameters in the API request to filter the results based on specific attributes or conditions.  
 Example (Filtering products by category and price range):
+
 ```
 GET /api/products?category=electronics&min_price=100&max_price=500
 ```
-In this example, the API is designed to accept query parameters like `category`, `min_price`, and `max_price`. The server filters the products based on the specified criteria and returns only those that match the conditions.
+In this example, the API is designed to accept query parameters like `category`, `min_price`, and `max_price`. The server filters the products based on the specified criteria and returns only those that match the conditions.   
+There are different approaches for implementing filtering in REST API URLs. Each approach has its pros and cons, and the choice depends on the specific requirements and complexity of your API. 
+- LHS Brackets:
+  Example Usage: To find all items where the price is greater than or equal to 10 and 
+  less than or equal to 100, the client would make the following API request:
+  ```
+  GET /items?price[gte]=10&price[lte]=100
+  ```
+  Benefits:
+  - Ease of use for clients with libraries that support nested JSON objects and square 
+    brackets.
+  - Flexibility in defining multiple operators.
+  - No need to escape special characters in filter values for literal filter terms.
+  Downsides:
+  - May require custom parsing on the server-side to group filters.
+  - Special characters in variable names can be awkward.
+  - Hard to manage custom combinational filters (AND vs. OR).
+
+- RHS Colon:
+  Example Usage: To achieve the same filtering as in the LHS Brackets example, the 
+  client would make the following API request:
+  ```
+  GET /items?price=gte:10&price=lte:100
+  ```
+  Benefits:
+  - Easiest to parse on the server-side without custom binders for non-duplicate 
+    filters.
+  - No need for special handling of literal filter values.
+  Downsides:
+  - Literal values may need special handling.
+  - Hard to manage custom combinational filters (AND vs. OR).
+
+- Search Query Param:
+  Example Usage: If the API supports full-text search and advanced filtering, the 
+  client can use the search query parameter as follows:
+  ```
+  GET /items?q=title:red chair AND price:[10 TO 100]
+  ```
+  In this example, the client is searching for items where the title contains "red 
+  chair" (`title:red chair`) and the price falls within the range of 10 to 100 
+  (`price:[10 TO 100]`).  
+  Benefits:
+  - Most flexible queries for API users.
+  - Little parsing required on the backend if integrated with search engines or 
+    databases.
+  Downsides:
+  - Harder for beginners to start working with the API due to the need to understand 
+    Lucene syntax.
+  - Full-text search may not make sense for all resources.
+
+
 
 ### Sorting:
 Sorting allows clients to specify the order in which the results should be returned.   Clients can include sorting parameters in the request to determine whether the results should be sorted in ascending or descending order based on specific attributes.   
@@ -203,7 +260,72 @@ Example (Fetching the second page of products with 10 items per page):
 ```
 GET /api/products?page=2&limit=10
 ```
-In this example, the API uses the `page` parameter to specify the page number (2), and the `limit` parameter to specify the number of items per page (10). The server returns the second set of 10 products.  
+In this example, the API uses the `page` parameter to specify the page number (2), and the `limit` parameter to specify the number of items per page (10). The server returns the second set of 10 products.   
+There are several pagination strategies commonly used in APIs. Let's explore each of them with example usage:  
+- Offset Pagination
+  Example Usage: To retrieve the first 20 items, the client would make the following 
+  API request:
+
+  ```
+  GET /items?limit=20&offset=0
+  ```
+  To fetch the next page of 20 items, the client would use an offset of 20:
+  
+  ```
+  GET /items?limit=20&offset=20
+  ```
+  Benefits:
+  - Easy to implement with standard SQL databases that support LIMIT and OFFSET.
+  - Stateless on the server.
+  Downsides:
+  - Not performant for large offset values, as the database needs to scan and skip 
+    rows.
+  - Not consistent when new items are inserted, leading to page drift.
+
+- Keyset Pagination:
+  Example Usage: Assuming the API is ordered by created date descending, the client 
+  would make the following requests:
+
+  ```bash
+  GET /items?limit=20
+  ```
+  To get the next page, the client would use the created date of the last item from 
+  the previous response as a filter:
+
+  ```bash
+  GET /items?limit=20&created:lte=2021-01-20T00:00:00
+  ```
+  Benefits:
+  - Works with existing filters without additional backend logic.
+  - Consistent ordering even when newer items are inserted.
+  - Consistent performance even with large offsets.  
+
+  Downsides:
+  - Tight coupling of paging mechanism to filters and sorting.
+  - Does not work well for low cardinality fields.  
+
+- Seek Pagination:
+  Example Usage: Assuming the API is ordered by created date ascending, the client 
+  would make the following requests:
+
+  ```bash
+  GET /items?limit=20
+  ```
+  To get the next page, the client would use the ID of the last item from the previous 
+  response as a starting point:
+
+  ```bash
+  GET /items?limit=20&after_id=20
+  ```
+  To handle custom sorting, additional queries are needed to obtain the pivot values.    
+
+  Benefits:
+  - No coupling of pagination logic to filter logic.
+  - Consistent ordering and performance.  
+
+  Downsides:
+  - More complex for the backend to implement relative to other pagination strategies.
+  - May require additional queries for custom sorting.
 
 Clients can combine filtering, sorting, and pagination to get precisely the data they need from the API.  
 Example (Filtering, sorting, and paginating products):
