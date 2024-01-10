@@ -45,12 +45,18 @@ Use the following command to create a new Django project:
 ```python
 django-admin startproject mysite
 ```
-This will a Django project with the name `mysite`. The project structure generated looks like this:  
-mysite/
-   manage.py
-   mysite/
-      __init__.py
-      asgi.py
-      wsgi.py
-      settings.py
+This will a Django project with the name `mysite`. The project structure generated looks like this:
+```  
+mysite/   
+   manage.py  
+   mysite/  
+      __init__.py   
+      asgi.py  
+      wsgi.py  
+      settings.py  
       urls.py
+```
+manage.py: Command-line utility for managing the project.  
+__init__.py: An empty file that tells Python to treat the mysite directory as a python module.
+settings.py: Configuration settings.
+urls.py: URL routing for the project.
