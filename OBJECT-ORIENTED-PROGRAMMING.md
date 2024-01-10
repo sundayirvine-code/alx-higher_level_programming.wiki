@@ -1,20 +1,21 @@
+It's a programming paradigm that uses objects and classes to organize code.   
 Programs designed around functions are called `procedure oriented` programms  
 while those designed around classes are called `object oriented`.  
-It's a programming paradigm that uses objects and classes in programming.  
+An object is a self-contained unit that consists of both data and the methods that operate on that data.   
 The main concept of OOP is to bind data and the functions that work with that 
-data together as a single unit so that no other part of the code can access this data.  
+data together as a single unit so that no other part of the code can access this data.   
 
 ### BASIC CONCEPTS:
- - `Class`: A class is a template for creating objects. It contains methods and attributes  
-that define the behavior of the objects created from the class.  
- - `Object`: An object is an instance of a class. It's a real world entity that has attributes  
-and behaviors. Objects can store data using ordinary variables that belong to the object called '`fields` or `attributes`
+ - `Class`: A class is a blueprint or template for creating objects. It defines a set of attributes and methods (functions) that the objects will have.  
+ - `Object`: An object is an instance of a class. It is a self-contained unit that contains both data and the methods that operate on that data.
  - `Attribute`: A variable defined inside a class. It is used to store informaion about the object.  
  - `Method`: A method is a function that is defined inside a class. It is used to perform some action or calculation on the object.  
- - `Inheritance`: A way to create a new class that is a modified version of an existing class. This new class is called the `derived class` and the existing class is the `base class`
- - `Polymorphism`: It is the ability of a class to take on multiple forms. It's achieved in Python through inheritance and method overloading.
+ - `Inheritance`: Inheritance is a mechanism that allows a class (subclass or derived class) to inherit properties and behaviors from another class (superclass or base class). This promotes code reuse and the creation of a hierarchy of classes.
+ - `Polymorphism`: It is the ability of a class to take on multiple forms. It involves the ability of a function or method to behave differently based on the context. It's achieved in Python through inheritance and method overloading.
  - `Encapsulation`: The idea of building data and methods that operate on that data within a single unit(object). This is done to protect the data from outside access and modification.
- - `Data Abstraction` : The process of exposing only the essential features of an object but huding its implementation details. It's a way of simplifying complex systems. 
+ - `Data Abstraction` : The process of exposing only the essential features of an object but hiding its implementation details. It's a way of simplifying complex systems. 
+- `Method Overloading:` : Method overloading allows a class to define multiple methods with the same name but different parameters. The appropriate method is selected based on the number or types of arguments.
+- `Method Overriding` : Method overriding occurs when a subclass provides a specific implementation for a method that is already defined in its superclass. This allows a subclass to customize or extend the behavior of the inherited method. 
 
 
 These terminology help to differenciate between Independent functions and variables and those that belong to a class or object.    
@@ -253,7 +254,7 @@ Examples:
 
 5. `__getitem__`: This method is called when the `[]` operator is applied to an object of a class. It should return the element at the specified index.  
 
-6. `__repr__`: This method is called when the `repr()` function is applied to an object. It should return a string representation of Python code needed to rebuild the object ising `eval()`.  
+6. `__repr__`: This method is called when the `repr()` function is applied to an object. It should return a string representation of Python code needed to rebuild the object uising `eval()`.  
 
 7. `__setitem__`: This method is called when an object is indexed and assigned a value such as `object[key] = value`. It should set the value at he specified index.  
 
