@@ -12,22 +12,22 @@ syntax:
 - `file_name` is a string that specifies the name of the file to be opened.  
 - `mode` is an optional string that specifies the mode in which the file is opened. The mode can be:  
    - 'r': for reading (default)
-```
+```python
 with open('file.txt', 'r') as f:
     data = f.read()
     print(data)
 ```  
 Python does not consider reading past end-of-file to be an error; it simply returns an empty string.
 
-   - 'r+': opens a file for both reading a nd writing
-```
+- 'r+': opens a file for both reading a nd writing
+```python
 with open('file.txt', 'r+') as f:
     data = f.read()
     print(data)
     f.seek(0)
     f.write("Modified data")
 ```
-   - 'w': for writing (overwrites the file or creates it if it does not exist)
+- 'w': for writing (overwrites the file or creates it if it does not exist)
 ```
 with open('file.txt', 'w') as f:
     f.write("Some data to be written")
