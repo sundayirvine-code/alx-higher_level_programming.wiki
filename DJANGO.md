@@ -360,4 +360,75 @@ super().save(*args, **kwargs) ensures that the overridden save method of the par
 
 `__str__ method`:  
 Defines a human-readable representation of the model instance.  
-In this case, it returns the title of the blog post.  
+In this case, it returns the title of the blog post.   
+
+## Field Types:
+In Django models, various field types are used to define the type of data that can be stored in a particular field of a model. Here are some commonly used field types in Django models:  
+
+`CharField`:  
+Represents a short text field (character field).  
+Usage: `models.CharField(max_length=255)`  
+
+`TextField`:  
+Represents a longer text field.  
+Usage: `models.TextField()`  
+
+`IntegerField`:  
+Represents a field for storing integers.  
+Usage: `models.IntegerField()`  
+
+`FloatField`:  
+Represents a field for storing floating-point numbers.  
+Usage: `models.FloatField()`  
+
+`DecimalField`:  
+Represents a field for storing decimal numbers with a fixed number of decimal places.  
+Usage: `models.DecimalField(max_digits=5, decimal_places=2)`
+
+`DateField`:  
+Represents a field for storing dates.  
+Usage: `models.DateField()`  
+
+`TimeField`:  
+Represents a field for storing times.  
+Usage: `models.TimeField()`  
+
+`DateTimeField`:  
+Represents a field for storing both date and time.  
+Usage: `models.DateTimeField()`  
+
+`BooleanField`:  
+Represents a field for storing Boolean (True/False) values.  
+Usage: `models.BooleanField()`  
+
+`EmailField`:  
+Represents a field for storing email addresses. It includes validation for ensuring the input conforms to a typical email format.  
+Usage: `models.EmailField()`  
+
+`ImageField`:  
+Represents a field for storing image files.  
+Usage: `models.ImageField(upload_to='images/')`
+
+`FileField`:  
+Represents a field for storing any type of file.  
+Usage: `models.FileField(upload_to='files/')`  
+
+`URLField`:  
+Represents a field for storing URLs.  
+Usage: `models.URLField()`  
+
+`SlugField`:  
+Represents a field for storing a short label that can be used in a URL.  
+Usage: `models.SlugField()`  
+
+`ForeignKey`:  
+Represents a many-to-one relationship to another model. It is used to create a foreign key in the database.
+Usage: `models.ForeignKey(OtherModel, on_delete=models.CASCADE)`  
+
+`ManyToManyField`:  
+Represents a many-to-many relationship to another model. It is used to create a many-to-many relationship table in the database.
+Usage: `models.ManyToManyField(OtherModel)`  
+
+`OneToOneField`:  
+Represents a one-to-one relationship to another model. It is used to create a one-to-one relationship in the database.
+Usage: `models.OneToOneField(OtherModel, on_delete=models.CASCADE)`
