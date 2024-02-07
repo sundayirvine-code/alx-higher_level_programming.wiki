@@ -600,4 +600,76 @@ with transaction.atomic():
     post2 = Post(title='Post 2', content='Content 2')
     post2.save()
 ```
+### Relationships:
+Django ORM supports various relationships between models, including ForeignKey (many-to-one), OneToOneField (one-to-one), and ManyToManyField (many-to-many).  
 
+### Raw SQL Queries:
+While Django encourages the use of its ORM, it also provides the option to execute raw SQL queries when necessary.  
+Example:
+
+```python
+from django.db import connection
+
+with connection.cursor() as cursor:
+    cursor.execute("SELECT * FROM myapp_post WHERE title LIKE %s", ['%keyword%'])
+    results = cursor.fetchall()
+```  
+
+### Database Configuration:
+Django ORM supports multiple database backends, including PostgreSQL, MySQL, SQLite, and Oracle.
+Database configuration is specified in the settings.py file.  
+
+### Database Indexing:
+Django ORM allows you to define indexes on specific fields for better query performance.  
+Example:
+
+```python
+class Post(models.Model):
+    title = models.CharField(max_length=200, db_index=True)
+    content = models.TextField()
+```  
+
+## QuerySets:
+Django QuerySets are a powerful and expressive feature of the Django ORM that allows you to interact with the database using Python. QuerySets abstract the underlying SQL queries, making it easier to retrieve, filter, and manipulate data from the database.  
+
+`Retrieving All Objects`:    
+
+```python
+all_posts = Post.objects.all()
+```
+Filtering Objects:   
+You can filter objects based on specific conditions   
+Django supports various lookup types (e.g., exact, iexact, contains, icontains, gt, lt, etc.) for precise filtering.  
+
+```python
+recent_posts = Post.objects.filter(pub_date__gte=datetime.now() - timedelta(days=7))
+```  
+
+`Chaining Filters`:  
+Multiple filters can be chained together to create more complex queries.  
+
+```python
+filtered_posts = Post.objects.filter(category='Django').filter(pub_date__year=2022)
+```  
+Alternatively, you can use the Q object for complex OR queries.  
+
+```python
+from django.db.models import Q
+
+filtered_posts = Post.objects.filter(Q(category='Django') | Q(category='Python'))
+```  
+
+`Slicing`:  
+You can use Python slicing to limit the number of results retrieved.  
+
+```python
+first_five_posts = Post.objects.all()[:5]
+```  
+
+`Ordering`:  
+The order_by() method allows you to specify the order in which results should be returned.  
+
+```python
+ordered_posts = Post.objects.all().order_by('-pub_date')
+```  
+You can order by multiple fields or use the - prefix for descending order.  
