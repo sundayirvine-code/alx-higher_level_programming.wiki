@@ -635,20 +635,56 @@ class Post(models.Model):
 ```  
 
 ## QuerySets:
+A QuerySet is a collection of data from a database.  
+A QuerySet is built up as a list of objects.  
 Django QuerySets are a powerful and expressive feature of the Django ORM that allows you to interact with the database using Python. QuerySets abstract the underlying SQL queries, making it easier to retrieve, filter, and manipulate data from the database.  
 
 `Retrieving All Objects`:    
 
 ```python
 all_posts = Post.objects.all()
-```
-Filtering Objects:   
-You can filter objects based on specific conditions   
+```  
+`Values() Method`:  
+It allows you to return each object as a Python dictionary.   
+
+```python
+all_posts = Post.objects.all().values()
+```   
+`values_list() Method`:  
+It allows you to return only the columns that you specify.  
+
+```python
+mydata = Member.objects.values_list('firstname')
+```  
+
+`Filtering Objects`:     
+You can filter objects based on specific conditions  
+Returns specific rows/records    
 Django supports various lookup types (e.g., exact, iexact, contains, icontains, gt, lt, etc.) for precise filtering.  
 
 ```python
 recent_posts = Post.objects.filter(pub_date__gte=datetime.now() - timedelta(days=7))
+```    
+
+The filter() method takes the arguments as **kwargs (keyword arguments), so you can filter on more than one field by separating them by a comma. This performs an AND SQL query 
+
+```python
+mydata = Member.objects.filter(lastname='Refsnes', id=2).values()
 ```  
+To perform an OR SQL query:  
+We can use multiple filter() methods, separated by a pipe | character. The results will merge into one model.  
+
+```python
+ydata = Member.objects.filter(firstname='Emil').values() | Member.objects.filter(firstname='Tobias').values()
+```    
+
+Another common method is to import and use Q expressions:  
+
+```python
+from django.db.models import Q
+mydata = Member.objects.filter(Q(firstname='Emil') | Q(firstname='Tobias')).values()
+```  
+
 
 `Chaining Filters`:  
 Multiple filters can be chained together to create more complex queries.  
@@ -679,7 +715,11 @@ ordered_posts = Post.objects.all().order_by('-pub_date')
 ```  
 You can order by multiple fields or use the - prefix for descending order.   
 
- `Updating Records`:  
+```python
+mydata = Member.objects.all().order_by('lastname', '-id').values()
+```   
+
+`Updating Records`:  
 
 ```python
 Post.objects.filter(category='Old').update(category='New')
