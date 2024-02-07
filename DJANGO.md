@@ -1,18 +1,20 @@
-Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. It follows the model-view-controller (MVC) architectural pattern. This pattern separates an application into three interconnected components, each with its own distinct responsibility:  
-### Model:
+## Introduction:
+Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. It follows the model-view-controller (MVC) architectural pattern. This pattern separates an application into three interconnected components, each with its own distinct responsibility:   
+
+`Model`:
 * The Model represents the application's data and business logic.
 * It is responsible for managing the data, processing user inputs, and responding to requests from the View and Controller.
 * The Model notifies the View of any changes in the data, allowing the View to update itself accordingly.
 
-### View:
+`View`:
 * The View is responsible for presenting the data to the user and receiving user inputs.
 * It displays the information from the Model to the user and sends user inputs to the Controller for processing.
 * The View is passive and doesn't directly interact with the Model. Instead, it observes changes in the Model and updates its presentation accordingly.
 
-### Controller:
-The Controller handles user inputs and updates the Model accordingly.
-It acts as an intermediary between the View and the Model, processing user actions and updating the data in the Model.
-The Controller also updates the View based on changes in the Model.  
+`Controller`:
+* The Controller handles user inputs and updates the Model accordingly.
+* It acts as an intermediary between the View and the Model, processing user actions and updating the data in the Model.
+* The Controller also updates the View based on changes in the Model.  
 
 ## Install Django:
 Django comes as a python package and can therefore be installed in any python environment.  
