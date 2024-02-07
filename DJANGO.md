@@ -745,4 +745,235 @@ prefetch_related() is used to fetch related objects in a separate query, improvi
 ```python
 # Using prefetch_related for ManyToManyField relationship
 authors = Author.objects.prefetch_related('posts').filter(name='John Doe')
+```   
+
+## Field Lookups:
+To make specific where clauses in Django, use "Field lookups".  
+Field lookups are keywords that represents specific SQL keywords.   
+All Field lookup keywords must be specified with the fieldname, followed by two underscore characters, and the keyword.    
+
+`contains`:  
+Contains the phrase.  
+
+```python
+matching_posts = Post.objects.filter(title__contains='Django')
 ```  
+
+`icontains`:  
+Same as contains, but case-insensitive.   
+
+```python
+matching_posts = Post.objects.filter(title__icontains='django')
+```   
+
+`date`:  
+Matches a date.   
+
+```python
+matching_posts = Post.objects.filter(pub_date__date=date(2022, 1, 1))
+```  
+
+`day`:
+Matches a day of the month (1-31) for date fields.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__day=15)
+```   
+
+`endswith`:  
+Ends with.  
+
+```python
+matching_posts = Post.objects.filter(title__endswith='Tutorial')
+```  
+
+`iendswith`:  
+Same as endswith, but case-insensitive.  
+
+```python
+matching_posts = Post.objects.filter(title__iendswith='tutorial')
+```    
+
+`exact`:  
+An exact match.  
+
+```python
+matching_posts = Post.objects.filter(id__exact=1)
+```  
+
+`iexact`:
+Same as exact, but case-insensitive.  
+
+```python
+matching_posts = Post.objects.filter(title__iexact='django tutorial')
+```   
+
+`in`:  
+Matches one of the values.   
+
+```python
+matching_posts = Post.objects.filter(category__in=['Django', 'Python'])
+```   
+
+`isnull`:  
+Matches NULL values  
+
+```python
+null_posts = Post.objects.filter(author__isnull=True)
+```  
+
+`gt`:  
+Greater than.  
+
+```python
+greater_than_posts = Post.objects.filter(views__gt=100)
+```  
+
+`gte`:  
+Greater than or equal to.  
+
+```python
+greater_than_or_equal_posts = Post.objects.filter(views__gte=100)
+```  
+
+`hour`:  
+Matches an hour for datetime fields.   
+
+```python
+matching_posts = Post.objects.filter(pub_date__hour=12)
+```  
+
+`lt`:  
+Less than.  
+
+```python
+less_than_posts = Post.objects.filter(views__lt=100)
+```  
+
+`lte`:    
+Less than or equal to.  
+
+```python
+less_than_or_equal_posts = Post.objects.filter(views__lte=100)
+```  
+`minute`:  
+Matches a minute for datetime fields.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__minute=30)
+```
+`month`:  
+Matches a month for date fields.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__month=6)
+```  
+
+`quarter`:  
+Matches a quarter of the year (1-4) for date fields.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__quarter=3)
+```  
+
+`range`:
+Match between.  
+
+```python
+range_posts = Post.objects.filter(views__range=(50, 100))
+```  
+
+`regex`:  
+Matches a regular expression.  
+
+```python
+regex_posts = Post.objects.filter(title__regex=r'^[A-Z]')
+```  
+
+`iregex`:  
+Same as `regex`, but case-insensitive.  
+
+```python
+iregex_posts = Post.objects.filter(title__iregex=r'^django')
+```  
+`second`:  
+Matches a second for datetime fields.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__second=0)
+```  
+`startswith`:   
+
+```python
+matching_posts = Post.objects.filter(title__startswith='Django')
+```  
+`istartswith`:  
+Same as `startswith`, but case-insensitive.
+
+```python
+matching_posts = Post.objects.filter(title__istartswith='django')
+```  
+`time`:  
+Matches a time for datetime fields.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__time__hour=12, pub_date__time__minute=30)
+```  
+
+`week`:  
+Matches a week number (1-53) for date fields.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__week=25)
+```  
+
+`week_day`:  
+Matches a day of the week (1-7), where 1 is Sunday.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__week_day=1)
+```  
+
+`iso_week_day`:    
+Matches an ISO 8601 day of the week (1-7), where 1 is Monday.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__iso_week_day=1)
+```  
+`year`:  
+Matches a year for date fields.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__year=2022)
+```  
+
+`iso_year`:  
+Matches an ISO 8601 year for date fields.  
+
+```python
+matching_posts = Post.objects.filter(pub_date__iso_year=2022)
+```  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
