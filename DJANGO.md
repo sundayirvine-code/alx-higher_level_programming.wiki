@@ -117,7 +117,8 @@ After configuring the database, you need to apply migrations to create the neces
 ```python
 python manage.py makemigrations
 python manage.py migrate
-```  
+```   
+By applying migrations, the tables for the initial applications are created in the database.
 
 ## Create a Django App:
 Django projects are made up of apps, which are modular components that can be reused in other projects.   
@@ -125,4 +126,110 @@ To create a new app, run:
 ```python
 python manage.py startapp myapp
 ```  
-This will create a new directory called myapp with its own set of files and folders.
+This will create a new directory called myapp with its own set of files and folders.    
+
+## Registering the App:
+Registering an app in the Django project involves adding the app's name to the INSTALLED_APPS setting in the settings.py file. This step is essential for Django to recognize and include the app in the project.  
+Open the settings.py file in your Django project (mysite/settings.py). Locate the INSTALLED_APPS setting, and add the name of your app to the list. For example:  
+
+```python
+INSTALLED_APPS = [
+    # ...
+    'myapp',
+    # ...
+]
+```
+
+## Run The Server:
+Django comes with a lightweight web server to run your code quickly, without needing to spend time configuring the production server.  
+When you run the django development server, it keeps checking for changes in your code. It reloads automatically, freeing you from manually reloading it after code changes. However it might not notice some actions such as adding new files to the project, so you will have to restart the server manually in these cases.  
+Start the development server by typing the following command:  
+
+```python
+python manage.py runserver
+```  
+
+At this point, open `http://127.0.0.1:8000/` in your browser. You should see a page stating that the project is successfully running.  
+If you look at the console, you will see that a `GET` request was performed by your browser.  
+Each Http request and any errors that occur while running the development server will also appear in the console.  
+You can run the Django development server on a custom host and port:  
+```python
+python manage.py runserver 127.0.0.1:8001
+```  
+This server is only intended for development and is not suitable for production use. In order to deploy Django in a production environment, you should run it as a WSGI application using a web server such as Apache, Gunicorn, uWSGI etc or as an ASGI application using a server like Uvicorn or Daphne.  
+
+## Create a Simple View:
+Open views.py in your app directory (myapp/views.py).  
+Define a simple view function:  
+```python
+from django.shortcuts import render
+from django.http import HttpResponse
+
+def index(request):
+    return HttpResponse("Hello, Django!")
+```  
+
+## Create URLs:
+Create a URL pattern for this view in urls.py (in your app directory)  
+
+```python
+from django.urls import path
+from .views import index
+
+urlpatterns = [
+    path('', index, name='index'),
+]
+```  
+
+Include the app's URLs in the project's urls.py (located in the project's main directory):   
+
+```python
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('myapp.urls')),  # Include the app's URLs
+]
+```  
+
+## Important Settings
+`DEBUG`:  
+This setting controls whether Django is in debug mode. It should be set to False in a production environment for security reasons (avoids exposing sensitive project related data).  
+If its set to True, Django will display displaye detailed error pages when an uncaught exception is thrown by your application.  
+
+`ALLOWED_HOSTS`:  
+Specifies a list of valid host/domain names for the production server. Set it to your domain when deploying to production.  
+
+`DATABASES`:  
+This setting defines the database configuration. Adjust the database engine, name, user, password, host, and port as per your requirements.  
+There must always be a default database. The default confuguration uses SQLite3 database.    
+
+`TIME_ZONE`:  
+Set your project's time zone. For example, 'UTC' or 'America/New_York'.   
+
+`STATIC_URL` and `STATIC_ROOT`:  
+These settings define the URL and root directory for static files (CSS, JavaScript, images). Ensure proper configuration for static file serving in production.  
+
+`INSTALLED_APPS`:  
+This setting tells Django which applications are active for this site.  
+
+`MEDIA_URL` and `MEDIA_ROOT`:  
+Similar to static files, these settings define the URL and root directory for media files (uploads). Configure for production deployment accordingly.  
+
+`TEMPLATES`:  
+This setting defines the configuration for template engines. The default is usually fine, but you can customize it based on your needs.  
+
+`MIDDLEWARE`:  
+Middleware is a way to process requests globally before they reach the view. Django includes various built-in middleware. Review and modify as needed.  
+
+`AUTHENTICATION_BACKENDS`:   
+
+`LANGUAGE_CODE` and `USE_TZ`:  
+Set the language code and whether to use time zone support.  
+
+`ROOT_URLCONF`:  
+Specifies the root URL configuration for the project. By default, it points to 'mysite.urls'.  
+
+`WSGI_APPLICATION` and `ASGI_APPLICATION`:
+These settings point to the application object used to run the ASGI/WSGI server. Typically, they point to 'mysite.wsgi.application' and 'mysite.asgi.application'.
