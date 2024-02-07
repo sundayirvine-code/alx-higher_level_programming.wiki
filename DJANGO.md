@@ -528,3 +528,76 @@ In this example, there's a custom action named make_published.
 `make_published`:  
 This is a custom action method that marks selected posts as published.  
 It's accompanied by a short_description attribute that provides a human-readable name for the action.   
+
+
+## Django ORM:
+Django's Object-Relational Mapping (ORM) is a powerful feature that allows developers to interact with a relational database using Python objects. The Django ORM abstracts the underlying database structure, making it easier to perform database operations without writing raw SQL queries.    
+Django ORM is based on QuerySets. A QuerySet is a collection of database queries to retrieve objects from a database.  
+Querysets are a Django ORM feature that allows you to retrieve, filter, and manipulate data from the database using a Pythonic syntax.   
+
+Examples:
+
+```python
+# Retrieve all posts
+all_posts = Post.objects.all()
+
+# Filter posts based on a condition
+recent_posts = Post.objects.filter(pub_date__gte=datetime.now() - timedelta(days=7))
+
+# Order posts by publication date
+ordered_posts = Post.objects.order_by('-pub_date')
+```  
+
+### CRUD Operations:
+Django ORM supports the basic CRUD operations (Create, Read, Update, Delete) on database records.  
+`Create`:  
+
+```python
+new_post = Post(title='New Post', content='This is the content.')
+new_post.save()
+```
+
+`Read`:  
+
+```python
+post = Post.objects.get(id=1)
+```  
+
+`Update`:  
+
+```python
+post = Post.objects.get(id=1)
+post.title = 'Updated Title'
+post.save()
+```  
+
+`Delete`:  
+
+```python
+post = Post.objects.get(id=1)
+post.delete()
+```  
+
+### Aggregation and Annotation:
+Django ORM provides aggregation functions like count(), sum(), avg(), etc., for complex queries.  
+```python
+from django.db.models import Count
+
+# Count the number of posts per author
+author_post_count = Post.objects.values('author').annotate(post_count=Count('id'))
+```  
+
+###  Transactions:
+Django ORM supports database transactions, ensuring that a series of operations either succeed or fail as a single unit.  
+```python
+from django.db import transaction
+
+with transaction.atomic():
+    # Perform multiple operations as part of a transaction
+    post1 = Post(title='Post 1', content='Content 1')
+    post1.save()
+
+    post2 = Post(title='Post 2', content='Content 2')
+    post2.save()
+```
+
