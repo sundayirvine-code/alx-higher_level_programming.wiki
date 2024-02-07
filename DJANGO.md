@@ -1049,7 +1049,56 @@ Matches an ISO 8601 year for date fields.
 
 ```python
 matching_posts = Post.objects.filter(pub_date__iso_year=2022)
+```    
+
+## Deployment
+To deploy a project means to make it visible for other people on the internet.  
+we have made a Django project that runs locally on your computer. This is often called, "in development", and when we have deployed it, we call it "in production".  
+There are many providers out there that offers servers for Django projects. In this tutorial we will use the Amazon Web Services (AWS) platform, mainly because they offer a free solution that only requires you to create an AWS account.    
+
+`Lock in Dependencies`:  
+When you create a Django application, there are some Python packages that your project depends on.  
+Django itself is a Python package, and we have to make sure that the server where we deploy our project also has the Django package installed, and all the other packages your project requires.  
+Luckily there is a command for this as well, just run this command in the command view:  
+
+```python
+py -m pip freeze > requirements.txt
 ```  
+The result of the above command, is a file called requirements.txt being created in the project. The file contains all the packages that this project depends on    
+Now the hosting provider knows which packages to install when we deploy our project.    
+
+`Provider-Specific Settings`:  
+We have chosen AWS as our hosting provider, and Elastic Beanstalk as a service to deploy the Django project, and it has some specific requirements:  
+It requires that you create a folder on the root level of your project called `.ebextensions`  
+In the .ebextensions folder, create a file called `django.config`   
+Open the file and insert these settings:  
+
+```
+ option_settings:
+  aws:elasticbeanstalk:container:python:
+    WSGIPath: my_tennis_club.wsgi:application
+```  
+
+`Zip Your Project`:   
+To wrap your project into a .zip file, you cannot zip the entire project folder, but choose the files and folders manually.  
+The files to included in the .zip file are:
+
+```
+my_tennis_club
+    .ebextensions/
+    members/
+    my_tennis_club/
+    productionfiles/
+    manage.py
+    requirements.txt
+```  
+With your file explorer, navigate to the project folder, select these files and folders, right-click and choose to create a zip file.  
+Now you have a .zip file of your project which you can upload to Elastic beanstalk:
+
+
+
+
+
 
 
 
