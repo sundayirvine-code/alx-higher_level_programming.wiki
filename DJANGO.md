@@ -290,4 +290,74 @@ Set the language code and whether to use time zone support.
 Specifies the root URL configuration for the project. By default, it points to 'mysite.urls'.  
 
 `WSGI_APPLICATION` and `ASGI_APPLICATION`:
-These settings point to the application object used to run the ASGI/WSGI server. Typically, they point to 'mysite.wsgi.application' and 'mysite.asgi.application'.
+These settings point to the application object used to run the ASGI/WSGI server. Typically, they point to 'mysite.wsgi.application' and 'mysite.asgi.application'.  
+
+## Creating Models:
+A model is a python class that subclasses `django.db.models.Model` in which each attribute represents a database field.  
+Django will create a table for each model defined in the models.py file.  
+When you create a model, django will provide you with a practical API to query objects in the datanbase easily.  
+
+```python
+from django.db import models
+from django.contrib.auth.models import User
+from django.utils import timezone
+from django.template.defaultfilters import slugify
+
+class Post(models.Model):
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=200, unique=True, null=True, blank=True)
+    content = models.TextField()
+    author = models.ForeignKey(User, on_delete=models.CASCADE)
+    published_date = models.DateTimeField(default=timezone.now)
+    created_date = models.DateTimeField(auto_now_add=True)
+    modified_date = models.DateTimeField(auto_now=True)
+
+    def save(self, *args, **kwargs):
+        # Auto-generate slug when saving
+        if not self.slug:
+            self.slug = slugify(self.title)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title
+```   
+Let's break down the key components of this model:  
+
+`title` (CharField):  
+Represents the title of the blog post.  
+It is a character field with a maximum length of 200 characters.  
+
+`slug` (SlugField):  
+Represents a URL-friendly version of the post title.  
+SlugField is often used for creating SEO-friendly URLs.  
+unique=True ensures that each post has a unique slug.  
+null=True and blank=True allow the slug to be optional.  
+
+`content` (TextField):  
+Represents the main content of the blog post.  
+It is a text field, suitable for longer content.  
+
+`author` (ForeignKey to User model):  
+Represents the author of the blog post.  
+ForeignKey establishes a many-to-one relationship with the built-in User model.  
+on_delete=models.CASCADE specifies that if the referenced user is deleted, the corresponding posts should also be deleted.  
+
+`published_date` (DateTimeField with default value):
+Represents the date and time when the post is published.  
+DateTimeField is used for storing date and time information.  
+`default=timezone.now` sets the default value to the current date and time.  
+
+`created_date` and `modified_date` (DateTimeFields with auto values):  
+created_date represents the date and time when the post was created.  
+modified_date represents the date and time when the post was last modified.  
+`auto_now_add=True` sets created_date to the current date and time when the post is created.  
+`auto_now=True` updates modified_date to the current date and time whenever the post is saved.  
+
+`save method`:  
+Overrides the default save method to auto-generate the slug if it's not provided.  
+The slugify function from django.template.defaultfilters is used to create a URL-friendly version of the title.  
+super().save(*args, **kwargs) ensures that the overridden save method of the parent class (models.Model) is called.  
+
+`__str__ method`:  
+Defines a human-readable representation of the model instance.  
+In this case, it returns the title of the blog post.  
