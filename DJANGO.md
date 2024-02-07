@@ -527,7 +527,104 @@ In this example, there's a custom action named make_published.
 
 `make_published`:  
 This is a custom action method that marks selected posts as published.  
-It's accompanied by a short_description attribute that provides a human-readable name for the action.   
+It's accompanied by a short_description attribute that provides a human-readable name for the action.    
+
+## Add Static File
+Adding static files to a Django project involves serving and managing static resources such as CSS, JavaScript, and images.  
+`Organize Static Files`:     
+Create a static directory in your Django app to store static files.  
+
+```
+mysite/
+├── manage.py
+└── mysite/
+    ├── __init__.py
+    ├── asgi.py
+    ├── settings.py
+    ├── urls.py
+    └── wsgi.py
+    └── myapp/
+        ├── static/
+        │   ├── css/
+        │   │   └── styles.css
+        │   ├── js/
+        │   └── img/
+        └── ...
+```  
+`Configure Static Files in Settings`:  
+Open settings.py and add the following lines to configure static files.  
+
+```python
+# settings.py
+
+import os
+
+# ...
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATIC_ROOT = BASE_DIR / 'productionfiles'
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'myapp/static')]
+```  
+
+Here, STATIC_URL specifies the base URL for serving static files, and STATICFILES_DIRS is a list of directories where Django will look for static files.   
+
+` Link Static Files in Templates`:  
+
+```html
+<!-- myapp/templates/myapp/base.html -->
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}MyApp{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    {% block content %}{% endblock %}
+</body>
+</html>
+```  
+Use the {% static %} template tag to generate the URL for a static file.  
+If you just want to play around, and not going to deploy your work, you can set DEBUG = True in the settings.py file, and the example above will work.  
+If you plan to deploy your work, you should set DEBUG = False in the settings.py file. The example above will fail, because Django has no built-in solution for serving static files, but there are other ways to serve static files.  
+You will have install a third-party library in order to handle static files.  
+When using DEBUG = False you have to specify which host name(s) are allowed to host your work. You could choose '127.0.0.1' or 'localhost' which both represents the address of your local machine.  
+We choose '*', which means any address is allowed to host this site. This should be changed into a real domain name when you deploy your project to a public server.    
+
+`WhiteNoise`:  
+A Python library, built for serving static files.  
+To install WhiteNoise in your virtual environment, type the command below:  
+
+```python
+pip install whitenoise
+```  
+To make Django aware of you wanting to run WhitNoise, you have to specify it in the MIDDLEWARE list in settings.py file:  
+
+```python
+MIDDLEWARE = [
+    #.....
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+]
+```  
+
+`Collect Static Files`:  
+To collect all necessary static files for your project, start by specifying a STATIC_ROOT property in the settings.py file.  
+This specifies a folder where you want to collect your static files.   
+You can call the folder whatever you like, we will call it productionfiles:  
+
+```python
+#settings.py
+
+STATIC_ROOT = BASE_DIR / 'productionfiles'
+STATIC_URL = 'static/'
+```   
+
+You could manually create this folder and collect and put all static files of your project into this folder, but Django has a command that do this for you:  
+
+```python
+py manage.py collectstatic
+```  
 
 
 ## Django ORM:
