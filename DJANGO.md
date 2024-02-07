@@ -613,7 +613,12 @@ from django.db import connection
 with connection.cursor() as cursor:
     cursor.execute("SELECT * FROM myapp_post WHERE title LIKE %s", ['%keyword%'])
     results = cursor.fetchall()
-```  
+``` 
+`Using raw() Method`:   
+Django provides a raw() method for executing raw SQL queries and returning model instances.   
+```python
+results = Post.objects.raw("SELECT * FROM myapp_post WHERE title LIKE %s", ['%keyword%'])
+```
 
 ### Database Configuration:
 Django ORM supports multiple database backends, including PostgreSQL, MySQL, SQLite, and Oracle.
@@ -672,4 +677,32 @@ The order_by() method allows you to specify the order in which results should be
 ```python
 ordered_posts = Post.objects.all().order_by('-pub_date')
 ```  
-You can order by multiple fields or use the - prefix for descending order.  
+You can order by multiple fields or use the - prefix for descending order.   
+
+ `Updating Records`:  
+
+```python
+Post.objects.filter(category='Old').update(category='New')
+```  
+
+`Deleting Records`:  
+
+```python
+old_posts = Post.objects.filter(category='Old')
+old_posts.delete()
+```   
+
+`QuerySet Optimization`:  
+select_related() is used to fetch related objects in a single query instead of separate queries for each relationship. In the example, it fetches the Author object related to each Post in a single query.  
+
+```python
+# Using select_related for ForeignKey relationship
+posts = Post.objects.select_related('author').filter(category='Django')
+```  
+
+prefetch_related() is used to fetch related objects in a separate query, improving performance when dealing with ManyToManyField relationships. In the example, it fetches all the Post objects related to each Author in a single query.  
+
+```python
+# Using prefetch_related for ManyToManyField relationship
+authors = Author.objects.prefetch_related('posts').filter(name='John Doe')
+```  
