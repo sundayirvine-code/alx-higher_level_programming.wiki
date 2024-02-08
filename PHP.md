@@ -200,12 +200,39 @@ function myTest() {
   $x++;
 }
 
-myTest();
-myTest();
-myTest();
+myTest();  // 0
+myTest();  // 1
+myTest();  // 2
 ```   
 
-Then, each time the function is called, that variable will still have the information it contained from the last time the function was called.
+Then, each time the function is called, that variable will still have the information it contained from the last time the function was called.  
+
+## echo and print
+With PHP, there are two basic ways to get output: echo and print.  
+echo has no return value while print has a return value of 1 so it can be used in expressions.   
+echo can take multiple parameters (although such usage is rare) while print can take one argument.   
+echo is marginally faster than print.  
+The echo statement can be used with or without parentheses: `echo` or `echo()`.  
+
+```php
+echo "<h2>PHP is Fun!</h2>";
+echo "Hello world!<br>";
+echo "I'm about to learn PHP!<br>";
+echo "This ", "string ", "was ", "made ", "with multiple parameters.";
+```    
+
+The print statement can be used with or without parentheses: print or print().  
+
+```php
+$txt1 = "Learn PHP";
+$txt2 = "W3Schools.com";
+$x = 5;
+$y = 4;
+
+print "<h2>" . $txt1 . "</h2>";
+print "Study PHP at " . $txt2 . "<br>";
+print $x + $y;
+```
 
 
 ## Data Types
@@ -219,27 +246,100 @@ PHP supports the following data types:
 * NULL
 * Resource  
 
-To get the data type of a variable, use the `var_dump()` function.  
+To get the data type of a variable, use the `var_dump()` function.    
+
+### String
+A string is a sequence of characters.   
+A string can be any text inside quotes. You can use single or double quotes:  
 
 ```php
-var_dump(5);
-var_dump("John");
-var_dump(3.14);
-var_dump(true);
-var_dump([2, 3, 56]);
-var_dump(NULL);
+ var_dump("John"); // string(4) "John"
+```  
 
-/* int(5)
-string(4) "John"
-float(3.14)
-bool(true)
+### Integer
+An integer data type is a non-decimal number between -2,147,483,648 and 2,147,483,647.  
+Rules for integers:
+* An integer must have at least one digit
+* An integer must not have a decimal point
+* An integer can be either positive or negative
+* Integers can be specified in: decimal (base 10), hexadecimal (base 16), octal (base 8), or binary (base 2) notation  
+
+```php
+ var_dump(5); // int(5)
+```   
+
+### Float
+A float (floating point number) is a number with a decimal point or a number in exponential form.  
+
+
+```php
+ var_dump(3.14); // float(3.14)
+```   
+
+### Boolean
+A Boolean represents two possible states: TRUE or FALSE.  
+
+```php
+$x = true;
+var_dump($x); // bool(true)
+```
+
+### Array
+An array stores multiple values in one single variable.  
+In the following example $cars is an array. The PHP var_dump() function returns the data type and value:   
+
+```php
+$cars = array("Volvo","BMW","Toyota");
+var_dump($cars);  
+
+/*
 array(3) {
   [0]=>
-  int(2)
+  string(5) "Volvo"
   [1]=>
-  int(3)
+  string(3) "BMW"
   [2]=>
-  int(56)
-}*/
-```
+  string(6) "Toyota"
+}
+*/
+```  
+
+### Object
+Classes and objects are the two main aspects of object-oriented programming.  
+A class is a template for objects, and an object is an instance of a class.  
+When the individual objects are created, they inherit all the properties and behaviors from the class, but each object will have different values for the properties.   
+Let's assume we have a class named Car that can have properties like model, color, etc. We can define variables like $model, $color, and so on, to hold the values of these properties. When the individual objects (Volvo, BMW, Toyota, etc.) are created, they inherit all the properties and behaviors from the class, but each object will have different values for the properties.  
+If you create a `__construct()` function, PHP will automatically call this function when you create an object from a class.  
+
+```php
+class Car {
+  public $color;
+  public $model;
+  public function __construct($color, $model) {
+    $this->color = $color;
+    $this->model = $model;
+  }
+  public function message() {
+    return "My car is a " . $this->color . " " . $this->model . "!";
+  }
+}
+
+$myCar = new Car("red", "Volvo");
+var_dump($myCar); // object(Car)#1 (2) { ["color"]=> string(3) "red" ["model"]=> string(5) "Volvo" }
+```    
+
+### NULL
+Null is a special data type which can have only one value: `NULL`.  
+A variable of data type NULL is a variable that has no value assigned to it.   
+If a variable is created without a value, it is automatically assigned a value of NULL.  
+Variables can also be emptied by setting the value to NULL:  
+
+```php
+$x = "Hello world!";
+$x = null;
+var_dump($x); // NULL
+```   
+
+
+
 
