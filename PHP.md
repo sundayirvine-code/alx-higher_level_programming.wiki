@@ -254,7 +254,20 @@ A string can be any text inside quotes. You can use single or double quotes:
 
 ```php
  var_dump("John"); // string(4) "John"
-```  
+```   
+
+There is a big difference between double quotes and single quotes in PHP.
+Double quotes process special characters, E.g. when there is a variable in the string, it returns the value of the variable.      
+Single quoted strings does not perform such actions, it returns the string like it was written, with the variable name:    
+
+```php
+<?php
+$x = "John";
+echo "Hello $x"; // Hello John
+
+echo 'Hello $x'; // Hello $x
+?>
+```    
 
 ### Integer
 An integer data type is a non-decimal number between -2,147,483,648 and 2,147,483,647.  
@@ -387,6 +400,277 @@ if (is_resource($fileHandle)) {
     echo "Failed to open the file.";
 }
 ?>
+```   
+
+## String Reference:
+The PHP `strlen()` function returns the length of a string. 
+
+```php
+<?php
+echo strlen("Hello world!");  // 12
+?> 
+```  
+
+The PHP `str_word_count()` function counts the number of words in a string.  
+
+```php
+<?php
+echo str_word_count("Hello world!"); // 2
+?> 
+```  
+
+The PHP `strpos()` function searches for a specific text within a string.
+If a match is found, the function returns the character position of the first match. If no match is found, it will return FALSE.  
+The first character position in a string is 0  
+
+```php
+<?php
+echo strpos("Hello world!", "world"); // 6
+?> 
+```  
+
+PHP has a set of built-in functions that you can use to modify strings     
+The `strtoupper()` function returns the string in upper case:  
+
+```php
+$x = "Hello World!";
+echo strtoupper($x); // HELLO WORLD!
+?> 
+```  
+
+The `strtolower()` function returns the string in lower case:  
+
+```php
+<?php
+$x = "Hello World!";
+echo strtolower($x);  // hello world!
+?> 
+```  
+
+The PHP `str_replace()` function replaces some characters with some other characters in a string.  
+Replace the text "World" with "Dolly":  
+
+```php
+<?php
+$x = "Hello World!";
+echo str_replace("World", "Dolly", $x); // Hello Dolly!
+?> 
+```   
+
+The PHP `strrev()` function reverses a string.  
+
+```php
+<?php
+$x = "Hello World!";
+echo strrev($x); // !dlroW olleH
+?> 
+```  
+
+The `trim()` removes any whitespace from the beginning or the end:  
+
+```php
+<?php
+$x = " Hello World! ";
+echo trim($x); // 'Hello World!'
+?>
+```  
+
+The PHP `explode()` function splits a string into an array.  
+The first parameter of the explode() function represents the "separator". The "separator" specifies where to split the string.  
+The separator is required.  
+Use the space character as separator:  
+
+```php
+<?php
+$x = "Hello World!";
+$y = explode(" ", $x);
+
+//Use the print_r() function to display the result:
+print_r($y);
+/*
+Result:
+Array ( [0] => Hello [1] => World! )
+*/
+?> 
+```   
+
+To concatenate, or combine, two strings you can use the . operator:  
+
+```php
+<?php
+$x = "Hello";
+$y = "World";
+$z = $x . $y;
+echo $z;
+?>
+
+//HelloWorld
+```  
+
+You can add a space character like this:  
+
+```php
+<?php
+$x = "Hello";
+$y = "World";
+$z = $x . " " . $y;
+echo $z;
+?>
+
+// Hello World
+```  
+
+An easier and better way is by using the power of double quotes.  
+By surrounding the two variables in double quotes with a white space between them, the white space will also be present in the result:  
+
+```php
+<?php
+$x = "Hello";
+$y = "World";
+$z = "$x $y";
+echo $z;
+?>
+
+// Hello World
+```  
+
+Slicing: You can return a range of characters by using the `substr()` function. Specify the start index and the number of characters you want to return.  
+Start the slice at index 6 and end the slice 5 positions later:  
+
+```php
+<?php
+$x = "Hello World!";
+echo substr($x, 6, 5); // World
+?> 
+```  
+
+The first character has index 0.  
+By leaving out the length parameter, the range will go to the end:  
+
+```php
+<?php
+$x = "Hello World!";
+echo substr($x, 6); // World!
+?> 
+```  
+
+Use negative indexes to start the slice from the end of the string:  
+
+```php
+<?php
+$x = "Hello World!";
+echo substr($x, -5, 3);
+?> 
+```  
+
+The last character has index -1.  
+
+Use negative length to specify how many characters to omit, starting from the end of the string.   
+Get the characters starting from the "W" in "World" (index 5) and continue until 3 characters from the end.  
+
+```php
+<?php
+$x = "Hello World!";
+echo substr($x, 5, -3); // Wor
+?> 
+```    
+
+Escape Character  
+To insert characters that are illegal in a string, use an escape character.  
+An escape character is a backslash `\` followed by the character you want to insert.  
+An example of an illegal character is a double quote inside a string that is surrounded by double quotes:  
+
+```php
+<?php
+$x = "We are the so-called \"Vikings\" from the north.";
+echo $x; // We are the so-called "Vikings" from the north.
+?> 
+```    
+
+1. \' - Single Quote
+Description: Represents a single quote within a string.  
+
+```php
+$str = 'This is a single quote: \' within a string.';
+echo $str;
+// Output: This is a single quote: ' within a string.
+```  
+
+2. \" - Double Quote
+Description: Represents a double quote within a string.  
+
+```php
+$str = "This is a double quote: \" within a string.";
+echo $str;
+// Output: This is a double quote: " within a string.
+```  
+
+3. \$ - PHP Variables
+Description: Represents the dollar sign $ within a string, preventing the interpretation of a variable.  
+
+```php
+$name = "John";
+$str = "Hello, my name is \$name.";
+echo $str;
+// Output: Hello, my name is $name.
+```  
+
+4. \n - New Line
+Description: Represents a new line character.   
+
+```php
+$str = "This is the first line.\nThis is the second line.";
+echo $str;
+// Output:
+// This is the first line.
+// This is the second line.
+```  
+
+5. \r - Carriage Return
+Description: Represents a carriage return character.  
+
+```php
+$str = "This is before.\rThis is after.";
+echo $str;
+// Output: This is after.before.
+```  
+
+6. \t - Tab
+Description: Represents a tab character.  
+
+``php
+$str = "First column\tSecond column\tThird column";
+echo $str;
+// Output: First column    Second column    Third column
+```  
+
+7. \f - Form Feed
+Description: Represents a form feed character.
+
+```php
+$str = "This is before.\fThis is after.";
+echo $str;
+// Output: This is before.
+//          This is after.
+```  
+
+8. \ooo - Octal Value
+Description: Represents a character based on its octal value.  
+
+```php
+$str = "\110\145\154\154\157"; // Octal values for 'Hello'
+echo $str;
+// Output: Hello
+```  
+
+9. \xhh - Hex Value
+Description: Represents a character based on its hexadecimal value.
+
+```php
+Copy code
+$str = "\x48\x65\x6C\x6C\x6F"; // Hex values for 'Hello'
+echo $str;
+// Output: Hello
 ```
 
 
