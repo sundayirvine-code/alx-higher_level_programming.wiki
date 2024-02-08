@@ -338,7 +338,56 @@ Variables can also be emptied by setting the value to NULL:
 $x = "Hello world!";
 $x = null;
 var_dump($x); // NULL
+```    
+
+If you assign an integer value to a variable, the type will automatically be an integer.
+If you assign a string to the same variable, the type will change to a string:  
+
+```php
+$x = 5;
+var_dump($x);
+
+$x = "Hello";
+var_dump($x);
+```  
+
+If you want to change the data type of an existing variable, but not by changing the value, you can use casting.
+Casting allows you to change data type on variables:  
+
+```php
+$x = 5;
+var_dump($x); // int(5)
+
+$x = (string) $x;
+var_dump($x); // string(1) "5"
 ```   
+
+### Resource
+The special resource type is not an actual data type. It is the storing of a reference to resources external to PHP.    
+Resources are typically created and managed by external libraries or extensions, and they provide a way for PHP to interact with resources outside of its typical data types like integers, strings, and arrays.   
+Some common examples of resources include file handles, database connections, image representations, and more. When you work with functions or extensions that deal with external resources, they often return a resource type, and you use this resource handle to manipulate or interact with the underlying resource.  
+Here is an example using the fopen function, which opens a file and returns a file handle resource:  
+
+```php
+<?php
+// Open a file for reading
+$fileHandle = fopen("example.txt", "r");
+
+// Check if the file handle is a resource
+if (is_resource($fileHandle)) {
+    echo "File opened successfully.";
+    
+    // Read the content of the file
+    $content = fread($fileHandle, filesize("example.txt"));
+    echo "File content: " . $content;
+    
+    // Close the file handle
+    fclose($fileHandle);
+} else {
+    echo "Failed to open the file.";
+}
+?>
+```
 
 
 
