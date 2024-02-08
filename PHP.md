@@ -30,4 +30,85 @@ Typically, you won’t install all this software separately because connecting t
   
 Therefore, it’s easier to find an all-in-one software package that includes PHP, a web server, and a database server. One of the most popular PHP development environments is XAMPP.  
 XAMPP is an easy install Apache distribution that contains PHP, MariaDB, and Apache webserver. XAMPP supports Windows, Linux, and macOS.  
-To install XAMPP on windows, you can go to the [XAMPP official website](https://www.apachefriends.org/index.html) and download the suitable version for your platform.
+To install XAMPP on windows, you can go to the [XAMPP official website](https://www.apachefriends.org/index.html) and download the suitable version for your platform.  
+
+## PHP Syntax
+A PHP script starts with <?php and ends with ?>  
+A PHP script can be placed anywhere in the document.  
+PHP statements end with a semicolon (;).  
+In PHP, keywords (e.g. if, else, while, echo, etc.), classes, functions, and user-defined functions are not case-sensitive. However; all variable names are case-sensitive!   
+
+```php
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>My first PHP page</h1>
+
+<?php
+echo "Hello World!";
+?>
+
+</body>
+</html>
+```  
+
+## PHP Comments
+A comment in PHP code is a line that is not executed as a part of the program. Its only purpose is to be read by someone who is looking at the code.  
+Comments can be used to:
+* Let others understand your code
+* Remind yourself of what you did - Comments can remind you of what you were thinking when you wrote the code
+* Leave out some parts of your code  
+
+```php
+// This is a single-line comment
+
+# This is also a single-line comment
+
+/* This is a
+multi-line comment */
+```  
+
+The multi-line comment syntax can also be used to prevent execution of parts inside a code-line:  
+
+```php
+$x = 5 /* + 15 */ + 5;
+echo $x;
+```  
+
+## PHP Variables
+Variables are "containers" for storing information.  
+In PHP, a variable starts with the $ sign, followed by the name of the variable:  
+
+```php
+$x = 5;
+$y = "John"
+```  
+
+In the example above, the variable $x will hold the value 5, and the variable $y will hold the value "John".  
+When you assign a text value to a variable, put quotes around the value.   
+Unlike other programming languages, PHP has no command for declaring a variable. It is created the moment you first assign a value to it.  
+A variable can have a short name (like $x and $y) or a more descriptive name ($age, $carname, $total_volume).  
+
+Rules for PHP variables:
+* A variable starts with the $ sign, followed by the name of the variable
+* A variable name must start with a letter or the underscore character
+* A variable name cannot start with a number
+* A variable name can only contain alpha-numeric characters and underscores (A-z, 0-9, and _ )
+* Variable names are case-sensitive ($age and $AGE are two different variables)  
+
+The PHP echo statement is often used to output data to the screen.  
+
+```php
+$txt = "W3Schools.com";
+echo "I love $txt!";
+
+# or
+
+echo "I love " . $txt . "!";
+
+$x = 5;
+$y = 4;
+echo $x + $y;
+```  
+
