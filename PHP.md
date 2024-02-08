@@ -110,5 +110,136 @@ echo "I love " . $txt . "!";
 $x = 5;
 $y = 4;
 echo $x + $y;
+```    
+
+You can assign the same value to multiple variables in one line:  
+
+```php
+$x = $y = $z = "Fruit";
 ```  
+
+PHP is a loosley typed language. You do not have to tell it what datatype a variable is. The datatype depends on the value of the variable.    
+PHP automatically associates a data type to the variable, depending on its value. Since the data types are not set in a strict sense, you can do things like adding a string to an integer without causing an error.  
+In PHP 7, type declarations were added. This gives an option to specify the data type expected when declaring a function, and by enabling the strict requirement, it will throw a "Fatal Error" on a type mismatch.    
+
+## PHP Variables Scope
+In PHP, variables can be declared anywhere in the script.  
+The scope of a variable is the part of the script where the variable can be referenced/used.  
+PHP has three different variable scopes:
+* local
+* global
+* static
+
+A variable declared outside a function has a GLOBAL SCOPE and can only be accessed outside a function:  
+
+```php
+$x = 5; // global scope
+
+function myTest() {
+  // using x inside this function will generate an error
+  echo "<p>Variable x inside function is: $x</p>";
+}
+myTest();
+
+echo "<p>Variable x outside function is: $x</p>";
+```   
+
+A variable declared within a function has a LOCAL SCOPE and can only be accessed within that function:  
+
+```php
+function myTest() {
+  $x = 5; // local scope
+  echo "<p>Variable x inside function is: $x</p>";
+}
+myTest();
+
+// using x outside the function will generate an error
+echo "<p>Variable x outside function is: $x</p>";
+```  
+
+You can have local variables with the same name in different functions, because local variables are only recognized by the function in which they are declared.   
+
+The `global` keyword is used to access a global variable from within a function.  
+To do this, use the global keyword before the variables (inside the function):  
+
+```php
+$x = 5;
+$y = 10;
+
+function myTest() {
+  global $x, $y;
+  $y = $x + $y;
+}
+
+myTest();
+echo $y; // outputs 15
+```  
+
+PHP also stores all global variables in an array called $GLOBALS[index]. The index holds the name of the variable. This array is also accessible from within functions and can be used to update global variables directly.  
+The example above can be rewritten like this:  
+
+```php
+$x = 5;
+$y = 10;
+
+function myTest() {
+  $GLOBALS['y'] = $GLOBALS['x'] + $GLOBALS['y'];
+}
+
+myTest();
+echo $y; // outputs 15
+```  
+
+Normally, when a function is completed/executed, all of its variables are deleted. However, sometimes we want a local variable NOT to be deleted. We need it for a further job.  
+To do this, use the static keyword when you first declare the variable:  
+
+```php
+function myTest() {
+  static $x = 0;
+  echo $x;
+  $x++;
+}
+
+myTest();
+myTest();
+myTest();
+```   
+
+Then, each time the function is called, that variable will still have the information it contained from the last time the function was called.
+
+
+## Data Types
+PHP supports the following data types:
+* String
+* Integer
+* Float (floating point numbers - also called double)
+* Boolean
+* Array
+* Object
+* NULL
+* Resource  
+
+To get the data type of a variable, use the `var_dump()` function.  
+
+```php
+var_dump(5);
+var_dump("John");
+var_dump(3.14);
+var_dump(true);
+var_dump([2, 3, 56]);
+var_dump(NULL);
+
+/* int(5)
+string(4) "John"
+float(3.14)
+bool(true)
+array(3) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+  [2]=>
+  int(56)
+}*/
+```
 
