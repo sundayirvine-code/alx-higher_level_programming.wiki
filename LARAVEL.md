@@ -76,4 +76,123 @@ Start the Laravel Service:
 After installation, start the Laravel service using the command `php artisan serve`.   
  
 Access Laravel in the Browser:  
-Copy the provided URL (usually http://localhost:8000) and open it in a web browser. If the installation is successful, you'll see the Laravel welcome screen.
+Copy the provided URL (usually http://localhost:8000) and open it in a web browser. If the installation is successful, you'll see the Laravel welcome screen.  
+
+## Application Structure:  
+The application structure in Laravel is basically the structure of folders, sub-folders and files included in a project. Once we create a project in Laravel, we get an overview of the application structure as shown in the image here.  
+
+```
+laravel-app/
+│
+├── app/
+│   ├── Console/
+│   ├── Exceptions/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   ├── Middleware/
+│   │   └── ...
+│   ├── Providers/
+│   └── ...
+│
+├── bootstrap/
+│   └── ...
+│
+├── config/
+│   └── ...
+│
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   └── ...
+│
+├── public/
+│   ├── index.php
+│   └── ...
+│
+├── resources/
+│   ├── views/
+│   ├── lang/
+│   ├── assets/
+│   └── ...
+│
+├── routes/
+│   ├── web.php
+│   ├── api.php
+│   ├── console.php
+│   └── ...
+│
+├── storage/
+│   ├── app/
+│   ├── framework/
+│   └── ...
+│
+├── tests/
+│   └── ...
+│
+├── vendor/
+│   └── ...
+│
+├── .env
+├── artisan
+└── ...
+```    
+
+App Directory:  
+It is the application folder and includes the entire source code of the project. It contains events, exceptions and middleware declaration.  
+The app folder comprises various sub folders as explained below:  
+* Console: Artisan commands and their configuration.
+* Events: Events triggered in the application. Events are used to trigger activities, raise errors or 
+  necessary validations and provide greater flexibility. Laravel keeps all the events under one 
+  directory. The default file included is `event.php` where all the basic events are declared.
+* Exceptions: This folder contains all the methods needed to handle exceptions. It also contains the 
+  file handle.php that handles all the exceptions.
+* Http: Core directory for MVC structure, including controllers, middleware, and requests.
+    * The Middleware sub-folder includes middleware mechanism, comprising the filter mechanism and 
+      communication between response and request.
+    * The Requests sub-folder includes all the requests of the application.
+* Jobs: Queued jobs for the application.
+* Listeners: Listeners for event handling. Listeners are event-dependent, For example, the login event 
+  declared includes a LoginListener event.
+* Policies: Policies are the PHP classes which includes the authorization logic. Laravel includes a 
+  feature to create all authorization logic within policy classes inside this sub folde
+* Providers: This folder includes all the service providers required to register events for core servers 
+  and to configure a Laravel application.
+
+bootstrap Directory:   
+This folder encloses all the application bootstrap scripts. It contains a sub-folder namely cache, which includes all the files associated for caching a web application. You can also find the file app.php, which initializes the scripts necessary for bootstrap.   
+
+config Directory:  
+Configuration files for various aspects of the Laravel application.  
+
+database Directory:  
+This directory includes various parameters for database functionalities. It includes three sub-directories as given below:
+* Seeds: This contains the classes used for unit testing database.
+* Migrations: This folder helps in queries for migrating the database used in the web application.
+* Factories: This folder is used to generate large number of data records.
+
+public Directory:  
+Root folder for initializing the Laravel application.  
+It includes the following files and folders: 
+*.htaccess: This file gives the server configuration.
+* JavaScript, CSS: These files are considered as assets.
+* index.php This file is required for the initialization of a web application.   
+
+resources Directory:    
+Resources directory contains the files which enhances your web application. The sub-folders included in this directory and their purpose is explained below:  
+* assets: Files for styling the application (LESS and SCSS).
+* lang: Configuration for localization or internationalization.
+* views: HTML files or templates for user interaction in MVC architecture.
+
+storage Directory:    
+This is the folder that stores all the logs and necessary files which are needed frequently when a Laravel project is running.  
+* app: Files called in succession.
+* framework: Sessions, cache, and views.
+* logs: Exception and error logs.    
+
+tests Directory:  
+Unit test cases for the application.  
+he naming convention for naming test case classes is camel_case and follows the convention as per the functionality of the class.  
+
+
+vendor Directory:  
+Includes all Composer dependencies for Laravel.
