@@ -68,4 +68,6 @@ Advantages of Linux:
 * The flexibility of Linux is high. There is no need to install a complete Linux suite; you are allowed to install only the required components.
 * Linux is compatible with a large number of file formats.
 * It is fast and easy to install from the web. It can also install it on any hardware even on your old computer system.
-* It performs all tasks properly even if it has limited space on the hard disk.
+* It performs all tasks properly even if it has limited space on the hard disk.  
+
+continue here: https://www.geeksforgeeks.org/linux-tutorial/
