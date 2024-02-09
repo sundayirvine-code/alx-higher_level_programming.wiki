@@ -237,7 +237,27 @@ MAIL_HOST = mailtrap.ioMAIL_PORT = 2525
 MAIL_USERNAME = null
 MAIL_PASSWORD = null
 MAIL_ENCRYPTION = null
-``` 
+```   
+
+## Routing
+Routing in Laravel refers to the mechanism of defining how the application responds to HTTP requests. It plays a crucial role in determining which controllers should handle specific requests. Routing in Laravel includes the following categories:   
+
+### Basic Routing:
+All the application routes are registered within the app/routes.php file. This file tells Laravel the URIs it should respond to and the associated controller to call.   
+Routes in Laravel are registered in the `app/Http/routes.php` file, specifying URIs and associated controllers.  
+
+```php
+// An example route for the welcome page
+
+<?php
+Route::get('/', function () {
+   return view('welcome');
+});
+```  
+The associated view file (resources/views/welcome.blade.php.) is a basic HTML template displaying "Laravel 5.1."  
+When the root URL is executed, Laravel matches the URL with the appropriate method in routes.php.
+In this example, it matches the root URL ('/') and executes the associated function, which renders the welcome.blade.php view with the argument `welcome'
+
 
 
 
