@@ -195,4 +195,49 @@ he naming convention for naming test case classes is camel_case and follows the 
 
 
 vendor Directory:  
-Includes all Composer dependencies for Laravel.
+Includes all Composer dependencies for Laravel.  
+
+## Configuration
+Laravel provides a flexible and organized configuration system that allows developers to manage various settings and options for their applications. The configuration files are stored in the config directory, and they cover a wide range of aspects, from database connections to caching and session settings. Here's an overview of Laravel configuration:    
+
+Environment Configuration:  
+Laravel uses an `.env` file at the root of the project to manage environment-specific configuration settings.  
+The .env file contains key-value pairs, defining variables such as database credentials, application key, and more.   
+The .env file should not be committed to the application source control, since each developer or user has some predefined environment configuration for the web application.  
+For backup options, the development team should include the .env.example file, which should contain the default configuration.   
+Variables from the .env file are accessed in the configuration files using the `env()` function. or   the `$_ENV` global variable.  
+Exaple: `'env' => env('APP_ENV', 'production')` retrieves the 'APP_ENV' variable with a default of 'production'.   
+Use the global `config` helper function to access configuration values anywhere in the application.  
+Example: `config(['app.timezone' => 'Asia/Kolkata'])` sets the default time zone.    
+To increase the performance and to boost the web application, it is important to cache all the configuration values. The command for caching the configuration values is `php artisan config:cache`    
+Sometimes you may need to update some configuration values or perform maintenance on your website. In such cases, keeping it in maintenance mode, makes it easier for you. Such web applications which are kept in maintenance mode, throw an exception namely MaintenanceModeException with a status code of 503.   
+You can enable the maintenance mode on your Laravel web application using the following command: `php artisan down`  
+Once you finish working on updates and other maintenance, you can disable the maintenance mode on your web application using following command: `php artisan up` 
+By default, the .env file includes following parameters:
+
+```
+APP_ENV = local
+APP_DEBUG = true
+APP_KEY = base64:ZPt2wmKE/X4eEhrzJU6XX4R93rCwYG8E2f8QUA7kGK8 =
+APP_URL = http://localhost
+DB_CONNECTION = mysql
+DB_HOST = 127.0.0.1
+DB_PORT = 3306
+DB_DATABASE = homestead
+DB_USERNAME = homestead
+DB_PASSWORD = secret
+CACHE_DRIVER = file
+SESSION_DRIVER = file
+QUEUE_DRIVER = sync
+REDIS_HOST = 127.0.0.1
+REDIS_PASSWORD = null
+REDIS_PORT = 6379
+MAIL_DRIVER = smtp
+MAIL_HOST = mailtrap.ioMAIL_PORT = 2525
+MAIL_USERNAME = null
+MAIL_PASSWORD = null
+MAIL_ENCRYPTION = null
+``` 
+
+
+
