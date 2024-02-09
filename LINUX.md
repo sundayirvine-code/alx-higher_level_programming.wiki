@@ -33,4 +33,6 @@ Around 600 + Linux Distributions are available and some of the popular Linux dis
 * Solus
 * Fedora
 * openSUSE
-* Deepin
+* Deepin  
+
+## Architecture of Linux
