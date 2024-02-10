@@ -707,6 +707,8 @@ In this structure:
 * The `home.blade.php` and `about.blade.php` files are directly within the views directory.  
 
 ## Database Connection:
+A model in Laravel represents a specific table in your database. It is a PHP class that extends the Illuminate\Database\Eloquent\Model class. Models allow you to interact with your database tables using an object-oriented syntax.  
+
 To connect to a database from Laravel, you need to configure your database connection settings in the config/database.php file. Laravel supports various database systems such as MySQL, PostgreSQL, SQLite, and SQL Server.   
 Here are the general steps to connect to a database in Laravel  
 
@@ -747,7 +749,107 @@ DB_DATABASE=laravel-10-task-list
 DB_USERNAME=root
 DB_PASSWORD=root
 ```  
-run `php artisan migrate` to create the databse and the default tables.
+run `php artisan migrate` to create the databse and the default tables.  
+
+Eloquent ORM:  
+Laravel uses Eloquent, an ORM (Object-Relational Mapping), to interact with databases. Eloquent makes it easy to perform database operations using PHP.   You can create a model using the Artisan command:  
+
+```bash
+php artisan make:model YourModelName
+```    
+ 
+```php
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class ModelName extends Model
+{
+    protected $table = 'table_name'; // specify the table name
+
+    // define relationships, attributes, etc.
+}
+```   
+
+The model will be created in the app directory, and you can define the table name and other details in the model file.   
+You can then create the migration later:  
+
+```php
+php artisan make:migration create_table_name
+```  
+
+Use the -m to create the model and run the corresponding migration  
+
+```php
+php artisan make:model Task -m
+```   
+
+Example of migration from the above:  
+
+```php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('tasks', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('tasks');
+    }
+};
+```    
+
+Migrations are a way to version control your database schema. They allow you to modify your database structure using code rather than SQL statements. Migrations are often paired with models to ensure that your database schema matches your application's codebase.  
+
+Rolling Back Migrations:  
+If you need to undo the last batch of migrations, you can use the `migrate:rollback` command. This command will undo the last set of migrations that were run.  
+
+```bash
+php artisan migrate:rollback  
+```  
+
+Refreshing the Database:  
+The migrate:refresh command rolls back all migrations and then re-runs them. This can be useful during development when you want to reset the database to its initial state.  
+
+``bash
+php artisan migrate:refresh
+```    
+
+4. Model Relationships:  
+Laravel provides eloquent relationships to define the connections between models. For example:  
+
+```php
+class User extends Model
+{
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
+}
+```  
+
+This example indicates that a User model has many Post models.
+
+Migrations:
 
 
 
