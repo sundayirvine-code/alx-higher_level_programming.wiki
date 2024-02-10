@@ -372,8 +372,105 @@ You can also assign names to routes when using controllers.
 ```php
 Route::get('/my-route', [MyController::class, 'index'])->name('my.index');
 Route::get('/my-route/{id}', [MyController::class, 'show'])->name('my.show');
+```    
+
+## Blade Templates
+Laravel 5.1 introduces the concept of using Blade, a templating engine to design a unique layout. The layout thus designed can be used by other views, and includes a consistent design and structure.  
+When compared to other templating engines, Blade is unique in the following ways:
+* It does not restrict the developer from using plain PHP code in views.
+* The blade views thus designed, are compiled and cached until they are modified.  
+
+all views are stored in the `resources/views` directory and the default view for Laravel framework is welcome.blade.php.  
+
+Here are some key features and syntax elements of Laravel Blade templates:  
+Variable Output:  
+You can output variables using double curly braces: `{{ $variable }}`.
+This will automatically escape the content, preventing cross-site scripting `(XSS)` attacks.  
+
+Echoing Data:  
+You can use `{{ }}` to echo content in the template.
+For unescaped content, you can use `{!! !!}`.  
+
+Comments:  
+Blade allows you to add comments in your templates using `{{-- This is a comment --}}`.  
+
+Control Structures:  
+Blade provides common control structures such as `@if, @else, @elseif, @endif, @unless, @for, @foreach, and @while`.  
+
+```php
+@if($condition)
+    // Code to execute if condition is true
+@else
+    // Code to execute if condition is false
+@endif
 ```  
 
+Template Inheritance:  
+Blade supports template inheritance, allowing you to define a master layout and extend it in child views.  
+
+```php
+{{-- master.blade.php --}}
+<html>
+    <head>
+        <title>@yield('title')</title>
+    </head>
+    <body>
+        @yield('content')
+    </body>
+</html>
+```    
+
+```php
+{{-- child.blade.php --}}
+@extends('master')
+
+@section('title', 'Page Title')
+
+@section('content')
+    <p>This is the content of the page.</p>
+@endsection
+```  
+
+Sections:  
+Sections allow you to define content in a child view that will replace a specific section in the master layout.  
+
+```php
+{{-- master.blade.php --}}
+<html>
+    <head>
+        <title>@yield('title')</title>
+    </head>
+    <body>
+        @yield('content')
+    </body>
+</html>
+```  
+
+```php
+{{-- child.blade.php --}}
+@extends('master')
+
+@section('title', 'Page Title')
+
+@section('content')
+    <p>This is the content of the page.</p>
+@endsection
+```  
+
+Stacks:  
+Stacks allow you to push content to a stack and then output it at a later point.  
+
+``blade
+@push('scripts')
+    <script src="example.js"></script>
+@endpush  
+```  
+
+In your layout:  
+
+``blade
+@stack('scripts')
+```
 
 
 
