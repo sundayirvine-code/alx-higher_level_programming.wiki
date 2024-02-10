@@ -517,7 +517,7 @@ Control Structures:
 @while(condition) ... @endwhile: Basic while loop.
 @switch($variable) ... @endswitch: Switch statement.   
 
-```php
+```blade
 @if($isAdmin)
     <p>Welcome, Admin!</p>
 @else
@@ -538,7 +538,7 @@ Sections and Layouts:
 @extends('layout.name'): Extends a layout view.
 @parent: Inserts the content of the parent section.   
 
-```php
+```blade
 @extends('layouts.app')
 
 @section('content')
@@ -555,7 +555,7 @@ Authentication Directives:
 @auth: Checks if the user is authenticated.
 @guest: Checks if the user is a guest (not authenticated).    
 
-```php
+```blade
 @auth
     <p>Welcome, {{ auth()->user()->name }}!</p>
 @else
@@ -568,7 +568,7 @@ Displays a welcome message if the user is authenticated; otherwise, prompts the 
 Environment Directives:  
 @env('environment'): Checks the application environment.    
 
-```php
+```blade
 @env('production')
     <p>This is the production environment.</p>
 @endenv
@@ -580,7 +580,7 @@ Error Handling:
 @error('field'): Displays validation error messages for a specific field.
 @if($errors->any()) ... @endif: Checks if there are any validation errors.    
 
-```php
+```blade
 @if($errors->any())
     <ul>
         @foreach($errors->all() as $error)
@@ -596,7 +596,7 @@ Miscellaneous:
 @php ... @endphp: Embeds PHP code directly into the view.
 @csrf: Outputs a hidden CSRF token field.    
 
-```php
+```blade
 @php
     $result = 10 + 5;
     echo "The result is: $result";
