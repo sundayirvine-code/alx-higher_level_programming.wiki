@@ -470,6 +470,31 @@ In your layout:
 
 ```blade
 @stack('scripts')
+```   
+
+Steps for Creating a Blade Template Layout:  
+Create Layout Folder
+Inside the resources/views folder, create a new folder named "layouts" to store all layouts.  
+
+Create Master Blade Template  
+Inside the "layouts" folder, create a file named master.blade.php  
+
+Extend the Layout  
+Extend the layout by creating a child view (e.g., child.blade.php) and use the @extends directive to specify the master layout. Define sections using @section.  
+
+Implement Child Elements:  
+Define the layout in the way it is needed in the views.
+For example, create hyperlinks as child elements using Blade templates.  
+
+file structure
+```
+resources
+|-- views
+    |-- layouts
+    |   |-- master.blade.php
+    |   |-- child.blade.php  (or any other child views you create)
+    |
+    |-- landing.blade.php   (or any other views you create)
 ```
 
 
