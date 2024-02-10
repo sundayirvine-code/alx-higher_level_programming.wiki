@@ -397,7 +397,7 @@ Blade allows you to add comments in your templates using `{{-- This is a comment
 Control Structures:  
 Blade provides common control structures such as `@if, @else, @elseif, @endif, @unless, @for, @foreach, and @while`.  
 
-```php
+```blade
 @if($condition)
     // Code to execute if condition is true
 @else
@@ -408,7 +408,7 @@ Blade provides common control structures such as `@if, @else, @elseif, @endif, @
 Template Inheritance:  
 Blade supports template inheritance, allowing you to define a master layout and extend it in child views.  
 
-```php
+```blade
 {{-- master.blade.php --}}
 <html>
     <head>
@@ -420,7 +420,7 @@ Blade supports template inheritance, allowing you to define a master layout and 
 </html>
 ```    
 
-```php
+```blade
 {{-- child.blade.php --}}
 @extends('master')
 
@@ -434,7 +434,7 @@ Blade supports template inheritance, allowing you to define a master layout and 
 Sections:  
 Sections allow you to define content in a child view that will replace a specific section in the master layout.  
 
-```php
+```blade
 {{-- master.blade.php --}}
 <html>
     <head>
@@ -446,7 +446,7 @@ Sections allow you to define content in a child view that will replace a specifi
 </html>
 ```  
 
-```php
+```blade
 {{-- child.blade.php --}}
 @extends('master')
 
