@@ -603,7 +603,92 @@ Miscellaneous:
 @endphp
 ```    
 
-Embeds PHP code directly into the view to perform calculations or execute PHP logic.  
+Embeds PHP code directly into the view to perform calculations or execute PHP logic.    
+
+## Template Inheritance:
+In Laravel, template inheritance allows you to create a consistent layout for your views by defining a master layout and extending it in child views. This is often achieved using the `@extends`, `@section`, and `@yield directives`. Let's go through an example to demonstrate template inheritance.    
+
+Create a master layout that includes the common structure of your application (master.blade.php). For example:
+
+```blade
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'My Laravel App')</title>
+</head>
+<body>
+    <header>
+        <h1>@yield('header')</h1>
+    </header>
+
+    <nav>
+        <!-- Your navigation menu goes here -->
+    </nav>
+
+    <main>
+        @yield('content')
+    </main>
+
+    <footer>
+        <!-- Your footer content goes here -->
+    </footer>
+</body>
+</html>
+```  
+
+In this example, the `@yield` directives define placeholders for the title, header, and content sections.  
+
+Create a Child View (home.blade.php). Extend the master layout in the child view and fill in the content for specific sections:  
+
+```blade
+@extends('layouts.master')
+
+@section('title', 'Home Page')
+
+@section('header', 'Welcome to My Laravel App')
+
+@section('content')
+    <p>This is the home page content.</p>
+@endsection
+```  
+
+Here, the `@extends` directive tells Laravel to use the 'layouts.master' file as the master layout. The `@section` directives define the content for the 'title', 'header', and 'content' sections.   
+
+Create Another Child View (about.blade.php) that extends the master layout:    
+
+```blade
+@extends('layouts.master')
+
+@section('title', 'About Us')
+
+@section('header', 'About Our Laravel App')
+
+@section('content')
+    <p>This is the about us page content.</p>
+@endsection
+```  
+
+Now, when you render these views in your routes or controllers, Laravel will combine the content of the master layout and the child view, replacing the placeholders with the specified content. For instance, in a controller method or route:  
+
+```php
+Route::get('/home', function () {
+    return view('home');
+});
+
+Route::get('/about', function () {
+    return view('about');
+});
+```  
+
+Visiting /home or /about will render the respective views with the common layout structure from 'layouts.master'. This approach helps maintain a consistent look and feel across different pages of your application.
+
+
+
+
+
+
 
 
 
