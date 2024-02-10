@@ -682,7 +682,30 @@ Route::get('/about', function () {
 });
 ```  
 
-Visiting /home or /about will render the respective views with the common layout structure from 'layouts.master'. This approach helps maintain a consistent look and feel across different pages of your application.
+Visiting /home or /about will render the respective views with the common layout structure from 'layouts.master'. This approach helps maintain a consistent look and feel across different pages of your application.   
+
+Below is a simplified folder structure for the example template inheritance in a Laravel project:   
+```
+laravel_project/
+│
+├── resources/
+│   ├── views/
+│   │   ├── layouts/
+│   │   │   └── master.blade.php
+│   │   │
+│   │   ├── home.blade.php
+│   │   └── about.blade.php
+│   │
+│   └── ...
+│
+└── ...
+```  
+
+In this structure:  
+
+* The `master.blade.php` file is placed inside the layouts directory within the views directory. This is a common convention to organize layout files in Laravel.
+* The `home.blade.php` and `about.blade.php` files are directly within the views directory.
+
 
 
 
