@@ -460,7 +460,7 @@ Sections allow you to define content in a child view that will replace a specifi
 Stacks:  
 Stacks allow you to push content to a stack and then output it at a later point.  
 
-``blade
+```blade
 @push('scripts')
     <script src="example.js"></script>
 @endpush  
