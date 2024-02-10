@@ -704,7 +704,50 @@ laravel_project/
 In this structure:  
 
 * The `master.blade.php` file is placed inside the layouts directory within the views directory. This is a common convention to organize layout files in Laravel.
-* The `home.blade.php` and `about.blade.php` files are directly within the views directory.
+* The `home.blade.php` and `about.blade.php` files are directly within the views directory.  
+
+## Database Connection:
+To connect to a database from Laravel, you need to configure your database connection settings in the config/database.php file. Laravel supports various database systems such as MySQL, PostgreSQL, SQLite, and SQL Server.   
+Here are the general steps to connect to a database in Laravel  
+
+Configure Database Connection:    
+Open the `config/database.php` file and locate the connections array. Choose the database system you are using and configure the connection details such as host, database, username, and password.  
+For example, for a MySQL database:
+
+```php
+'mysql' => [
+            'driver' => 'mysql',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_DATABASE', 'forge'),
+            'username' => env('DB_USERNAME', 'forge'),
+            'password' => env('DB_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+```  
+
+Environment Configuration:  
+Laravel uses the `.env` file to manage environment-specific configurations. Make sure your .env file has the correct values for the database connection. Update the following fields with your database credentials:  
+
+```makefile
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel-10-task-list
+DB_USERNAME=root
+DB_PASSWORD=root
+```  
+run `php artisan migrate` to create the databse and the default tables.
 
 
 
