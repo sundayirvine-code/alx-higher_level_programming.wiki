@@ -468,7 +468,7 @@ Stacks allow you to push content to a stack and then output it at a later point.
 
 In your layout:  
 
-``blade
+```blade
 @stack('scripts')
 ```
 
