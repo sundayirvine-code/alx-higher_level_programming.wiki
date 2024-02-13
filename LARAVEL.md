@@ -947,7 +947,7 @@ Create the Factory:
 Next, create a factory for the Post model using the Artisan command:  
 
 ```bash
-php artisan make:factory PostFactory
+php artisan make:factory PostFactory --model=Post
 ```
 
 This will create a PostFactory class in the `database/factories` directory.  
