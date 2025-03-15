@@ -24,40 +24,50 @@ Processing natural language, which is produced and understood by humans.
 Search problems involve an agent that is given an initial state and a goal state, and it returns a solution of how to get from the former to the latter. A navigator app uses a typical search process, where the agent (the thinking part of the program) receives as input your current location and your desired destination, and, based on a search algorithm, returns a suggested path. However, there are many other forms of search problems, like puzzles or mazes.
 
 ### TERMINOLOGY
-- #### AGENT
-  An entity that perceives its environment and acts upon that environment. In a navigator app, for example, the agent would be a representation of a car that needs to decide on which actions to take to arrive at the destination.
+- Agent  
+  An entity that perceives its environment and acts upon that environment. In a navigator app, for example, the agent would be a representation of a car 
+  that needs to decide on which actions to take to arrive at the destination.
 
-- #### STATE
-  For example, in a 15 puzzle, a state is any one way that all the numbers are arranged on the board
+- State  
+  A configuration of an agent in its environment. For example, in a 15 puzzle, a state is any one way that all the numbers are arranged on the board.
 
-- #### INITIAL STATE
+- Initial State  
   The state from which the search algorithm starts. In a navigator app, that would be the current location.
 
-- #### ACTIONS
-  Choices that can be made in a state. More precisely, actions can be defined as a function. Upon receiving state s as input, `Actions(s)` returns as output the set of actions that can be executed in state s. For example, in a 15 puzzle, the actions of a given state are the ways you can slide squares in the current configuration (4 if the empty square is in the middle, 3 if next to a side, 2 if in the corner).
+- Actions  
+  Choices that can be made in a state. More precisely, actions can be defined as a function. Upon receiving state s as input, `Actions(s)` returns as 
+  output the set of actions that can be executed in state s. For example, in a 15 puzzle, the actions of a given state are the ways you can slide squares 
+  in the current configuration (4 if the empty square is in the middle, 3 if next to a side, 2 if in the corner).
 
-- #### TRANSITION MODEL
-  A description of what state results from performing any applicable action in any state. More precisely, the transition model can be defined as a function. Upon receiving state s and action a as input, `Results(s, a)` returns the state resulting from performing action a in state s. For example, given a certain configuration of a 15 puzzle (state s), moving a square in any direction (action a) will bring to a new configuration of the puzzle (the new state).
+- Transition Model  
+  A description of what state results from performing any applicable action in any state. More precisely, the transition model can be defined as a 
+  function. Upon receiving state s and action a as input, `Results(s, a)` returns the state resulting from performing action a in state s. For example, 
+  given a certain configuration of a 15 puzzle (state s), moving a square in any direction (action a) will bring to a new configuration of the puzzle 
+  (the new state).
 ![image](https://github.com/user-attachments/assets/bdb85741-2cef-4a04-90e9-50ad7191425d)
 
 
-- #### STATE SPACE
-  The set of all states reachable from the initial state by any sequence of actions. For example, in a 15 puzzle, the state space consists of all the 16!/2 configurations on the board that can be reached from any initial state. The state space can be visualized as a directed graph with states, represented as nodes, and actions, represented as arrows between nodes.
+- State Space  
+  The set of all states reachable from the initial state by any sequence of actions. For example, in a 15 puzzle, the state space consists of all the 
+  16!/2 configurations on the board that can be reached from any initial state. The state space can be visualized as a directed graph with states, 
+  represented as nodes, and actions, represented as arrows between nodes.  
 ![image](https://github.com/user-attachments/assets/81b5b99d-b857-4217-9831-ab13903bd0a5)
 
-- #### GOAL TEST
-  The condition that determines whether a given state is a goal state. For example, in a navigator app, the goal test would be whether the current location of the agent (the representation of the car) is at the destination. If it is — problem solved. If it’s not — we continue searching.
+- Goal Test  
+  The condition that determines whether a given state is a goal state. For example, in a navigator app, the goal test would be whether the current 
+  location of the agent (the representation of the car) is at the destination. If it is — problem solved. If it’s not — we continue searching.
 
-- #### PATH COST
-  A numerical cost associated with a given path. For example, a navigator app does not simply bring you to your goal; it does so while minimizing the path cost, finding the fastest way possible for you to get to your goal state.
+- Path Cost  
+  A numerical cost associated with a given path. For example, a navigator app does not simply bring you to your goal; it does so while minimizing the 
+  path cost, finding the fastest way possible for you to get to your goal state.  
 ![image](https://github.com/user-attachments/assets/a1283f7c-8634-498f-8e16-1f64fda3e521)
 
 
 ### Solving Search Problems
-- #### Solution
+- Solution
   A sequence of actions that leads from the initial state to the goal state.
 
-- #### Optimal Solution
+- Optimal Solution
   A solution that has the lowest path cost among all solutions.
 
 In a search process, data is often stored in a `node`, a data structure that contains the following data:
@@ -142,7 +152,7 @@ A breadth-first search algorithm will follow multiple directions at the same tim
 
 ### Greedy Best-First Search
 Breadth-first and depth-first are both uninformed search algorithms. That is, these algorithms do not utilize any knowledge about the problem that they did not acquire through their own exploration. However, most often is the case that some knowledge about the problem is, in fact, available. For example, when a human maze-solver enters a junction, the human can see which way goes in the general direction of the solution and which way does not. AI can do the same. A type of algorithm that considers additional knowledge to try to improve its performance is called an `informed search algorithm`.
-Greedy best-first search expands the node that is the closest to the goal, as determined by a heuristic function `h(n)`. As its name suggests, the function estimates how close to the goal the next node is, but it can be mistaken. The efficiency of the greedy best-first algorithm depends on how good the heuristic function is. For example, in a maze, an algorithm can use a heuristic function that relies on the `Manhattan distance` between the possible nodes and the end of the maze. The Manhattan distance ignores walls and counts how many steps up, down, or to the sides it would take to get from one location to the goal location. This is an easy estimation that can be derived based on the (x, y) coordinates of the current location and the goal location.
+Greedy best-first search expands the node that is the closest to the goal, as determined by a heuristic function `h(n)`. As its name suggests, the function estimates how close to the goal the next node is, but it can be mistaken. The efficiency of the greedy best-first algorithm depends on how good the heuristic function is. For example, in a maze, an algorithm can use a heuristic function that relies on the `Manhattan distance` between the possible nodes and the end of the maze. The Manhattan distance ignores walls and counts how many steps up, down, or to the sides it would take to get from one location to the goal location. This is an easy estimation that can be derived based on the (x, y) coordinates of the current location and the goal location.  
 ![image](https://github.com/user-attachments/assets/2c8bc156-9e24-4d2e-a175-89ec20f41632)
 
 However, it is important to emphasize that, as with any heuristic, it can go wrong and lead the algorithm down a slower path than it would have gone otherwise. It is possible that an uninformed search algorithm will provide a better solution faster, but it is less likely to do so than an informed algorithm.
@@ -210,7 +220,7 @@ To put it in pseudocode, the Minimax algorithm works the following way:
 ​    - return Utility(state)
   - for action in Actions(state):
     - v = Min(v, Max-Value(Result(state, action)))
-    - return v
+    - return v  
 
 ![image](https://github.com/user-attachments/assets/2d9dff42-3734-490b-9f69-1e20b1cd2122)
 
@@ -219,7 +229,7 @@ To put it in pseudocode, the Minimax algorithm works the following way:
 A way to optimize Minimax, Alpha-Beta Pruning skips some of the recursive computations that are decidedly unfavorable. After establishing the value of one action, if there is initial evidence that the following action can bring the opponent to get to a better score than the already established action, there is no need to further investigate this action because it will decidedly be less favorable than the previously established one.
 
 This is most easily shown with an example:  
-a maximizing player knows that, at the next step, the minimizing player will try to achieve the lowest score. Suppose the maximizing player has three possible actions, and the first one is valued at 4. Then the player starts generating the value for the next action. To do this, the player generates the values of the minimizer’s actions if the current player makes this action, knowing that the minimizer will choose the lowest one. However, before finishing the computation for all the possible actions of the minimizer, the player sees that one of the options has a value of three. This means that there is no reason to keep on exploring the other possible actions for the minimizing player. The value of the not-yet-valued action doesn’t matter, be it 10 or (-10). If the value is 10, the minimizer will choose the lowest option, 3, which is already worse than the preestablished 4. If the not-yet-valued action would turn out to be (-10), the minimizer will this option, (-10), which is even more unfavorable to the maximizer. Therefore, computing additional possible actions for the minimizer at this point is irrelevant to the maximizer, because the maximizing player already has an unequivocally better choice whose value is 4.
+a maximizing player knows that, at the next step, the minimizing player will try to achieve the lowest score. Suppose the maximizing player has three possible actions, and the first one is valued at 4. Then the player starts generating the value for the next action. To do this, the player generates the values of the minimizer’s actions if the current player makes this action, knowing that the minimizer will choose the lowest one. However, before finishing the computation for all the possible actions of the minimizer, the player sees that one of the options has a value of three. This means that there is no reason to keep on exploring the other possible actions for the minimizing player. The value of the not-yet-valued action doesn’t matter, be it 10 or (-10). If the value is 10, the minimizer will choose the lowest option, 3, which is already worse than the preestablished 4. If the not-yet-valued action would turn out to be (-10), the minimizer will this option, (-10), which is even more unfavorable to the maximizer. Therefore, computing additional possible actions for the minimizer at this point is irrelevant to the maximizer, because the maximizing player already has an unequivocally better choice whose value is 4.  
 ![image](https://github.com/user-attachments/assets/705d1a1e-3175-4447-9f73-2a76a2eea57a)
 
 #### Depth-Limited Minimax
