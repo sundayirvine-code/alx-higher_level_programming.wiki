@@ -212,3 +212,101 @@
   But if the current requirements don't call for these features, following YAGNI means 
   you would implement just the basic registration functionality and add these other 
   features only when they become necessary.
+
+  - Separation of Concerns (SoC)  
+    Separation of Concerns means dividing a software system into distinct features that 
+    overlap as little as possible. Each part of the system addresses a specific concern 
+    or aspect of functionality.    
+
+    Benefits:
+    - Modularity: Each module can be developed, tested, and maintained independently.
+    - Reusability: Individual components can be reused in different parts of the system 
+      or even in other projects.
+    - Maintainability: Changes in one area (like the UI) do not ripple through unrelated 
+      areas (like business logic).  
+
+    Example:  
+    Consider a web application where:
+    - The UI layer handles presentation.
+    - The Business Logic layer manages rules and workflows.
+    - The Data Access layer deals with data storage and retrieval.
+
+    Each layer focuses on a specific concern, reducing coupling and enhancing 
+    flexibility.
+
+  - The Dependency Rule   
+    Often highlighted in Clean Architecture, the Dependency Rule states that source code 
+    dependencies should always point inward—from lower-level details to higher-level 
+    policies. In other words, high-level modules should not depend on low-level modules; 
+    both should depend on abstractions.  
+    Key Aspects:
+    - Direction of Dependency: All dependencies should point toward the core business 
+      rules or the most abstract part of the system.
+    - Abstraction Over Details: High-level components define interfaces, and low-level 
+      components implement them.
+    - Flexibility: This rule enables the system to change low-level details (like 
+      switching a database) without impacting higher-level policies.
+
+    Example, In a payment system:    
+    - Core Business Logic defines an interface for payment processing.
+    - Implementations for credit card and PayPal payments adhere to that interface.
+
+    The business logic remains unchanged even if the payment method changes, thanks to 
+    the inward-pointing dependency.
+
+
+  - Load Balancer  
+    A load balancer is a network component (or service) that distributes incoming network 
+    or application traffic across multiple servers. It ensures that no single server 
+    becomes a bottleneck, enhancing overall system performance and reliability.  
+
+    Benefits:  
+    - Scalability: Helps distribute the workload evenly as demand increases.
+    - Fault Tolerance: If one server fails, traffic can be redirected to healthy servers.
+    - Improved User Experience: Reduces latency by ensuring that no single server is 
+      overwhelmed.
+  
+    Design Considerations:  
+    - Algorithms: Round-robin, least connections, or IP-hash based distribution.
+    - Session Persistence: Sometimes called “sticky sessions,” ensuring that a user’s 
+       requests are consistently sent to the same server.
+    - Health Checks: Regular monitoring of backend servers to ensure they are functioning 
+      properly.
+
+  - Monolithic First Strategy  
+    A Monolithic First Strategy suggests that you start your application as a single, 
+    unified codebase (a monolith) rather than immediately breaking it into microservices 
+    or other distributed systems.  
+
+    Benefits:
+    - Simplicity: Easier to develop, deploy, and test when all components reside within a 
+      single application.
+    - Lower Overhead: Avoids the complexity of managing multiple services, which is 
+      especially beneficial in the early stages of development.
+    - Faster Iteration: Teams can build and iterate quickly without worrying about 
+      network latency or inter-service communication issues.  
+
+    When to Evolve:  
+    Once the monolithic application scales to a point where different parts of the system 
+    have divergent requirements, or when the complexity of the monolith becomes a 
+    hindrance, it may then be refactored into microservices or another distributed 
+    architecture.
+
+  - Separated UI
+    A Separated UI refers to the architectural pattern where the user interface (front 
+    end) is developed and deployed independently from the backend (application logic and 
+    data access).  
+
+   Benefits:
+   - Independent Development: Frontend and backend teams can work concurrently using 
+     different technologies suited to their domain (e.g., React for the UI and Node.js 
+     for the backend).
+   - Scalability: Each layer can be scaled independently according to its needs.
+   - Flexibility in Deployment: Allows for modern practices such as single-page 
+     applications (SPAs) or progressive web apps (PWAs).  
+   
+   Implementation Approaches:  
+   - API-Driven: The backend exposes RESTful or GraphQL APIs that the UI consumes.
+   - Micro Frontends: In larger applications, even the UI can be split into multiple 
+     smaller, independently deployable pieces.
+    
