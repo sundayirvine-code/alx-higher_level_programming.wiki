@@ -436,3 +436,38 @@ There are several architectural styles, each with its own set of principles and 
     microservices.
 
 Each architectural style has its own strengths and weaknesses, making them suitable for different types of applications and requirements. In practice, many systems use a combination of these styles, creating hybrid architectures that leverage the benefits of multiple approaches.
+
+# Design Patterns
+Design patterns are proven solutions to common problems that occur during software development. They provide a shared vocabulary for developers and a blueprint for solving recurring design issues. By understanding these patterns, you can build systems that are more modular, scalable, and maintainable. Let’s dive into the details of design patterns, categorizing them into three main groups: Creational, Structural, and Behavioral patterns, and explore examples for each.
+
+- Creational Patterns  
+  These patterns deal with object creation mechanisms, trying to create objects in a 
+  manner that is suitable to the situation. They abstract the instantiation process and 
+  help make a system independent of how its objects are created, composed, and 
+  represented.
+
+  - Singleton:  
+    - Purpose: Ensure a class has only one instance and provide a global access point to 
+      it.
+    - Example: A configuration manager that reads settings from a file should be a 
+      singleton to ensure consistency.  
+      ```python
+      class SingletonMeta(type):
+          _instance = None
+
+          def __call__(cls, *args, **kwargs):
+              if cls._instance is None:
+                  cls._instance = super().__call__(*args, **kwargs)
+              return cls._instance
+
+      class ConfigManager(metaclass=SingletonMeta):
+          def __init__(self):
+              self.settings = self.load_settings()
+
+          def load_settings(self):
+              return {"env": "production", "debug": False}
+
+      config1 = ConfigManager()
+      config2 = ConfigManager()
+      print(config1 is config2)  # Output: True
+      ```
