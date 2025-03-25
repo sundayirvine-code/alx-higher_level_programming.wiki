@@ -770,7 +770,31 @@ from django.db import models
 class Product(models.Model):
     name = models.CharField(max_length=255)
     price = models.DecimalField(max_digits=10, decimal_places=2)
-```  
+```    
+
+```python
++----------------------------------------------------+
+|             Presentation Layer (UI)               |
+|  - Web Frontend (React, Angular, Vue)            |
+|  - Mobile UI (Flutter, Swift, Kotlin)            |
++----------------------------------------------------+
+|             Application Layer (Service Layer)     |
+|  - API Controllers (Django REST, Flask, Spring)  |
+|  - Handles HTTP Requests, Security, and Routing  |
++----------------------------------------------------+
+|             Business Logic Layer                  |
+|  - Order Processing, Payment Calculation         |
+|  - Business Rules, Domain Models                 |
++----------------------------------------------------+
+|             Data Access Layer (DAL)               |
+|  - ORM (Django ORM, Hibernate, SQLAlchemy)       |
+|  - Database Queries and Transactions             |
++----------------------------------------------------+
+|             Database Layer                        |
+|  - PostgreSQL, MySQL, MongoDB                     |
+|  - Stores Persistent Data                         |
++----------------------------------------------------+
+```
 
 When to Use N-Layer Architecture  
 ✅ Best suited for:
@@ -783,4 +807,200 @@ When to Use N-Layer Architecture
 - Small or simple applications (e.g., a personal blog).
 - High-performance real-time applications (e.g., gaming).
 
+### Modular Monolithic Architecture
+Modular Monolithic Architecture is a design approach where an application remains monolithic (deployed as a single unit) but is structured into independent, well-defined modules. Unlike a traditional monolith, which tends to become tightly coupled and difficult to maintain, a modular monolithic system ensures high cohesion and low coupling between different business functionalities.  
+
+This architecture is often seen as a middle ground between a monolithic and microservices approach.    
+
+Key Characteristics:
+- ✅ Single deployable unit: Unlike microservices, the entire application is packaged 
+  and deployed as one unit.
+
+- ✅ Modular design: The application is divided into independent modules, each 
+  encapsulating a specific business function.
+
+- ✅ Internal boundaries: Different modules communicate through well-defined interfaces 
+  (e.g., function calls, APIs).
+
+- ✅ Loose coupling: Each module is independent, reducing dependencies between 
+  functionalities.
+
+- ✅ Easier scalability: The monolith can be refactored into microservices when needed.  
+
+Structure of Modular Monolithic Architecture:  
+```sql
++----------------------------------------------------------+
+|                 Modular Monolithic Application          |
+| +----------------------------------------------------+  |
+| |  Presentation Layer (UI)                          |  |
+| |  - Web Frontend (React, Angular)                 |  |
+| |  - Mobile Frontend (Flutter, Swift, Kotlin)      |  |
+| +----------------------------------------------------+  |
+| |  Application Layer (Service Layer)               |  |
+| |  - API Endpoints (REST, GraphQL)                 |  |
+| |  - Request Handling, Security, Authorization     |  |
+| +----------------------------------------------------+  |
+| |  Business Logic Layer                            |  |
+| |  - Module 1: User Management                    |  |
+| |  - Module 2: Orders                             |  |
+| |  - Module 3: Payments                           |  |
+| |  - Module 4: Inventory                          |  |
+| |  (Each module has its own logic, repositories)  |  |
+| +----------------------------------------------------+  |
+| |  Data Access Layer (DAL)                        |  |
+| |  - ORM (Django ORM, Hibernate, SQLAlchemy)      |  |
+| |  - Repository Pattern                           |  |
+| +----------------------------------------------------+  |
+| |  Database Layer                                 |  |
+| |  - PostgreSQL, MySQL, MongoDB                   |  |
++----------------------------------------------------------+
+```  
+
+Explanation of Layers  
+
+- Presentation Layer (UI):
+  - Manages user interactions.
+  - Can be a web UI (React, Angular) or mobile app (Flutter, Swift).
+
+- Application Layer (Service Layer):
+  - Manages API requests.
+  - Handles security, routing, and authorization.
+
+- Business Logic Layer (Modules):
+  - Divided into independent modules (User Management, Orders, Payments).
+  - Each module has its own logic and repository.
+
+- Data Access Layer (DAL):
+  - Uses an ORM (Django ORM, Hibernate, SQLAlchemy).
+  - Implements the Repository Pattern for database access.
+
+Database Layer:
+- Stores persistent data.
+- Can be a single shared database or multiple databases per module.  
+
+![image](https://github.com/user-attachments/assets/7d56f810-862d-4ab4-8dbf-cbe8a6b218fc)  
+
+Advantages of Modular Monolithic Architecture  
+- ✅ Maintainability & Scalability
+  Since code is organized into independent modules, it's easier to modify and scale 
+  specific features.
+
+- ✅ Performance Optimization
+  No network overhead like microservices (direct function calls between modules).Faster 
+  than microservices for internal operations.
+
+- ✅ Easier Deployment
+  Unlike microservices, there's only one deployment unit, reducing operational 
+  complexity.
+
+- ✅ Code Reusability
+  Modules can be reused across different parts of the application.
+
+- ✅ Easier Transition to Microservices
+  If needed, each module can be extracted as a microservice in the future.  
+
+Challenges of Modular Monolithic Architecture  
+- ❌ Single Point of Failure
+  If the monolith crashes, the entire application goes down.
+
+- ❌ Scaling Limitations
+  While modular, it’s still deployed as a single unit, making independent scaling of 
+  modules harder than microservices.
+
+- ❌ Deployment Complexity in Large Applications
+  A single bug in one module can require redeploying the entire application.   
+
+Example: Modular Monolithic Architecture in Django
+Let's implement a Modular Monolithic E-commerce System with Orders, Payments, and Users as modules.  
+
+1. Defining Modules
+  - users/ → Manages users and authentication
+  - orders/ → Manages product orders
+  - payments/ → Handles payment processing  
+
+2. Directory Structure  
+```sql
+ecommerce_project/
+│── ecommerce/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│── users/
+│   ├── models.py
+│   ├── views.py
+│   ├── services.py
+│   ├── repositories.py
+│── orders/
+│   ├── models.py
+│   ├── views.py
+│   ├── services.py
+│   ├── repositories.py
+│── payments/
+│   ├── models.py
+│   ├── views.py
+│   ├── services.py
+│   ├── repositories.py
+│── db.sqlite3
+│── manage.py
+```  
+
+3. Business Logic Implementation  
+Each module has:
+- Models (Database schema)
+- Services (Business logic)
+- Repositories (Database access)
+- Views (API Endpoints)  
+
+Orders Module Example  
+```python
+# orders/models.py
+from django.db import models
+
+class Order(models.Model):
+    product_name = models.CharField(max_length=255)
+    quantity = models.IntegerField()
+    total_price = models.DecimalField(max_digits=10, decimal_places=2)
+```  
+
+```python
+# orders/repositories.py
+from .models import Order
+
+class OrderRepository:
+    @staticmethod
+    def create_order(product_name, quantity, total_price):
+        return Order.objects.create(product_name=product_name, quantity=quantity, total_price=total_price)
+```   
+
+```python
+# orders/services.py
+from .repositories import OrderRepository
+
+class OrderService:
+    @staticmethod
+    def place_order(product_name, quantity, total_price):
+        return OrderRepository.create_order(product_name, quantity, total_price)
+```  
+
+```python
+# orders/views.py
+from django.http import JsonResponse
+from .services import OrderService
+
+def create_order(request):
+    order = OrderService.place_order("Laptop", 1, 1500.00)
+    return JsonResponse({"order_id": order.id, "message": "Order created successfully!"})
+```  
+
+When to Use Modular Monolithic Architecture   
+✅ Ideal for:
+  - Medium to large applications that need maintainability.
+  - Teams transitioning from monolith to microservices.
+  - Applications requiring high performance with modularity.
+  - Systems where deployment simplicity is preferred over complex microservices.
+
+❌ Avoid if:
+  - The system requires independent scaling of services.
+  - Different teams need to work on separate deployable services.
+  - The system is extremely large and complex.
 
