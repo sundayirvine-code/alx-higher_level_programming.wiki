@@ -561,6 +561,57 @@ Despite the rise of microservices, monolithic architecture is still widely used 
 
 5. Established Tools & Frameworks  
    - Frameworks like Django, Spring Boot, Laravel are optimized for monolithic 
-     applications.
+     applications.  
 
+
+Challenges of Monolithic Architecture
+While monolithic applications work well for small projects, they introduce scalability and maintainability challenges as the system grows.
+
+1. Scalability Issues  
+   Monolithic applications are hard to scale horizontally (e.g., running multiple 
+   instances of only one module like "Orders" is impossible).  
+   To scale one component, you must scale the entire application.
+
+2. Large Codebase Complexity   
+   As applications grow, the codebase becomes harder to manage.  
+   New developers may struggle to understand dependencies between components.  
+
+3. Slow Development & Deployment
+   A small change (e.g., modifying a single function) requires redeploying the entire 
+   application.  
+   Large builds and tests slow down development cycles.
+
+4. Technology Lock-in  
+  Since everything is tightly coupled, migrating to a new technology (e.g., switching 
+  from Django to FastAPI) is difficult.
+
+5. Fault Tolerance Issues  
+   A single bug in one module can bring down the entire application.  
+   If one component (e.g., payments) fails, the entire system may stop working.  
+
+
+When to Use Monolithic Architecture  
+Despite its drawbacks, monolithic architecture is still relevant in many scenarios.
+
+✅ Best for:
+- Small to Medium Applications: Ideal for startups and simple projects.
+- Rapid Development: If you need to build and launch quickly.
+- Single Team Development: When a small team is working on the project.
+- Limited Budget: Monoliths are easier and cheaper to deploy and maintain.
+
+❌ Avoid Monolithic Architecture If:
+- The application is expected to scale rapidly.
+- There are multiple teams working on different modules.
+- You need independent deployment for different services.  
+
+Many companies start with a monolithic architecture and later transition to microservices as they scale.   
+A typical strategy is:
+- Identify Independent Modules (e.g., Orders, Payments).
+- Extract Each Module into a Separate Service.
+- Implement API Communication Between Services.
+- Migrate to a Distributed Database Approach.  
+
+Example E-commerce System Split into Microservices:
+- Monolithic: Everything (Products, Orders, Payments) in one codebase.
+- Microservices: Separate services for Orders, Payments, and Inventory.
 
