@@ -1,3 +1,28 @@
+"Any intelligent fool can make things bigger, more complex, and more violent. It takes a touch of genius—and a lot of courage to move in the opposite direction"  
+Designing software architecture is about arranging components of a system to best fit the desired quality attributes of the system.
+- The user cares that your system is fast, reliable, and available
+- The project manager cares that the system is delivered on time and on budget
+- The CEO cares that the system contributes incremental value to his/her company
+- The head of security cares that the system is protected from malicious attacks
+- The application support team cares that the system is easy to understand and debug
+
+
+There is no way to please everyone without sacrificing the quality of the system. Therefore, when designing software architecture, you must decide which quality attributes matter most for the given business problem. Below are a few examples of quality attributes:
+- Performance: how long do you have to wait before that spinning "loading" icon goes away?
+- Availability: what percentage of the time is the system running?
+- Usability: can the users easily figure out the interface of the system?
+- Modifiability: if the developers want to add a feature to the system, is it easy to do?
+- Interoperability: does the system play nicely with other systems?
+- Security: does the system have a secure fortress around it?
+- Portability: can the system run on many different platforms (i.e. Windows vs. Mac vs. Linux)?
+- Scalability: if you grow your userbase rapidly, can the system easily scale to meet the new traffic?
+- Deployability: is it easy to put a new feature in production?
+- Safety: if the software controls physical things, is it a hazard to real people?    
+
+Depending on what software you are building or improving, certain attributes may be more critical to success. If you are a financial services company, the most important quality attribute for your system would probably be security (a breach of security could cause your clients to lose millions of dollars) followed by availability (your clients need to always have access to their assets). If you are a gaming or video streaming company (i.e. Netflix), your first quality attribute is going to be performance because if your games/movies freeze up all the time, nobody will play/watch them.  
+
+The process of building software architecture is not about finding the best tools and the latest technologies. It's about delivering a system that works effectively.
+
 # Basic Design Principles
 - SOLID Principles  
   The SOLID principles are five fundamental design principles that help developers 
@@ -615,3 +640,41 @@ Example E-commerce System Split into Microservices:
 - Monolithic: Everything (Products, Orders, Payments) in one codebase.
 - Microservices: Separate services for Orders, Payments, and Inventory.
 
+
+# N-Layer Architecture:
+N-Layer Architecture (also called Layered Architecture) is a software design pattern that organizes an application into multiple layers, where each layer has a specific responsibility. These layers interact with each other in a structured manner, typically in a hierarchical order.  
+It is one of the most commonly used architectural styles in enterprise applications.  
+
+Key Characteristics:
+- Divides an application into logical layers to improve modularity.
+- Each layer performs a specific function and interacts with adjacent layers.
+- Layers can be independently maintained, modified, and tested.
+- Encourages separation of concerns (SoC).  
+
+Common Layers in N-Layer Architecture  
+Though the number of layers can vary, a typical N-Layer Architecture consists of the following:
+
+- Presentation Layer (UI Layer)
+  - The topmost layer responsible for user interaction.
+  - Handles UI logic, input validation, and data display.
+  - Can be a web frontend (HTML, React, Angular, Vue) or a mobile app UI.
+
+- Application Layer (Service Layer)
+  - Serves as an intermediary between the UI and business logic.
+  - Contains service-level logic and orchestrates requests.
+  - Often implements APIs and application services.
+
+- Business Logic Layer (Domain Layer)
+  - Contains the core business rules and operations.
+  - Ensures business logic remains separate from other layers.
+  - Example: Order Processing, Payment Calculation, Inventory Management.
+
+- Data Access Layer (Persistence Layer)
+  - Responsible for database interactions (CRUD operations).
+  - Implements ORMs (e.g., Django ORM, Hibernate, Entity Framework).
+  - Encapsulates SQL queries to avoid direct database access.
+
+- Database Layer
+  - Stores and retrieves data.
+  - Can be relational (PostgreSQL, MySQL) or NoSQL (MongoDB, Firebase).
+  - Data is accessed only through the Data Access Layer.
