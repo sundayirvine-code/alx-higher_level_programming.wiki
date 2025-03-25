@@ -1002,5 +1002,216 @@ When to Use Modular Monolithic Architecture
 ❌ Avoid if:
   - The system requires independent scaling of services.
   - Different teams need to work on separate deployable services.
-  - The system is extremely large and complex.
+  - The system is extremely large and complex.  
+
+### Clean Architecture:  
+Clean Architecture is a software design pattern proposed by Robert C. Martin (Uncle Bob) that promotes separation of concerns and independence from frameworks, databases, and UI technologies.
+
+It ensures that business logic is at the core of the system, and external dependencies like databases, APIs, or UI frameworks are kept at the outer layers, making the system flexible, testable, and maintainable.    
+
+Key Characteristics   
+- ✅ Independence from External Systems
+  The core business logic does not depend on frameworks, databases, or UI.
+
+- ✅ Separation of Concerns (SoC)
+  Divides code into layers, ensuring that business logic is not mixed with 
+  infrastructure.
+
+- ✅ Testability
+  The system is highly testable since business rules do not depend on external layers.
+
+- ✅ Flexibility for Future Changes
+  Easy to switch databases, frameworks, or UI technologies without affecting core logic.
+
+- ✅ Dependency Rule
+  Inner layers should never depend on outer layers (dependencies always flow inward).   
+
+Structure of Clean Architecture   
+
+![image](https://github.com/user-attachments/assets/8726847e-2570-45b6-8224-2917e1633389)
+
+```sql
++------------------------------------------------------+
+|                  UI / Presentation Layer            |  (Outer Layer - Depends on Application Layer)
+|  - REST API, CLI, Web UI, Mobile UI                 |
++------------------------------------------------------+
+|                  Application Layer                  |  (Application Rules - Uses Business Layer)
+|  - Use Cases (Application-specific business logic)  |
++------------------------------------------------------+
+|                  Domain / Business Layer            |  (Core Business Rules - Independent)
+|  - Entities, Business Logic, Rules                  |
++------------------------------------------------------+
+|                  Infrastructure Layer               |  (Outer Layer - Depends on Application Layer)
+|  - Database (PostgreSQL, MongoDB)                   |
+|  - API Clients, Third-Party Services                |
++------------------------------------------------------+
+```  
+
+Explanation of Layers  
+- Presentation Layer (UI Layer)
+  - Handles user interactions (Web, Mobile, CLI).
+  - Depends on Application Layer (calls Use Cases).
+
+- Application Layer (Use Cases Layer)
+  - Contains application-specific business logic.
+  - Calls the Domain Layer and provides results to UI.
+
+- Domain Layer (Core Business Rules)
+  - Contains Entities, Business Logic, Business Rules.
+  - Independent of frameworks, databases, APIs, and UI.
+  - The most critical layer—ensures stability.
+
+- Infrastructure Layer (External Dependencies)
+  - Implements database connections, APIs, third-party services.
+  - Provides repositories for data persistence.  
+
+ Example: Clean Architecture in Django  
+```sql
+ecommerce_project/
+│── ecommerce/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│── domain/                    # Core Business Logic (Independent)
+│   ├── entities/
+│   │   ├── product.py
+│   ├── interfaces/
+│   │   ├── product_repository.py
+│── application/                # Use Cases
+│   ├── usecases/
+│   │   ├── create_product.py
+│── infrastructure/             # External Dependencies
+│   ├── repositories/
+│   │   ├── product_repository.py
+│   ├── database/
+│   │   ├── models.py
+│── presentation/               # UI / REST API
+│   ├── views/
+│   │   ├── product_views.py
+│── db.sqlite3
+│── manage.py
+```  
+
+Business Logic (Domain Layer)  
+The core business logic should not depend on external systems.  
+```python
+# domain/entities/product.py
+class Product:
+    def __init__(self, name: str, price: float):
+        self.name = name
+        self.price = price
+
+    def update_price(self, new_price: float):
+        if new_price < 0:
+            raise ValueError("Price cannot be negative")
+        self.price = new_price
+```  
+
+Repository Interface  
+Defines how data should be accessed without depending on any database.  
+```python
+# domain/interfaces/product_repository.py
+from abc import ABC, abstractmethod
+
+class ProductRepository(ABC):
+    @abstractmethod
+    def save(self, product):
+        pass
+
+    @abstractmethod
+    def get_all(self):
+        pass
+```   
+
+Use Case (Application Layer)  
+Implements business operations like creating a product.   
+```python
+# application/usecases/create_product.py
+from domain.entities.product import Product
+from domain.interfaces.product_repository import ProductRepository
+
+class CreateProductUseCase:
+    def __init__(self, repository: ProductRepository):
+        self.repository = repository
+
+    def execute(self, name: str, price: float):
+        product = Product(name, price)
+        self.repository.save(product)
+        return product
+```   
+
+Infrastructure Layer  
+Implements the Repository Interface using Django ORM.  
+```python
+# infrastructure/repositories/product_repository.py
+from domain.interfaces.product_repository import ProductRepository
+from infrastructure.database.models import ProductModel
+
+class DjangoProductRepository(ProductRepository):
+    def save(self, product):
+        ProductModel.objects.create(name=product.name, price=product.price)
+
+    def get_all(self):
+        return ProductModel.objects.all()
+```    
+Django ORM Model:    
+
+```python
+# infrastructure/database/models.py
+from django.db import models
+
+class ProductModel(models.Model):
+    name = models.CharField(max_length=255)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+```  
+
+Presentation Layer (API)  
+REST API for creating products.    
+```python
+# presentation/views/product_views.py
+from django.http import JsonResponse
+from application.usecases.create_product import CreateProductUseCase
+from infrastructure.repositories.product_repository import DjangoProductRepository
+
+def create_product(request):
+    repository = DjangoProductRepository()
+    use_case = CreateProductUseCase(repository)
+    product = use_case.execute("Laptop", 1500.00)
+    return JsonResponse({"product_name": product.name, "price": product.price})
+```
+
+Advantages of Clean Architecture  
+- ✅ Independence from Frameworks
+  Business logic remains decoupled from Django, Flask, or any other framework.
+
+- ✅ Easy to Replace Technologies
+  UI (React, Flutter) and Database (PostgreSQL, MongoDB) can be changed without affecting 
+  business logic.
+
+- ✅ Better Maintainability
+  Code is well-structured, making debugging and scaling easier.
+
+- ✅ Highly Testable
+  Business logic can be tested without a database or external dependencies.
+
+Challenges of Clean Architecture  
+- ❌ Increased Complexity
+  More layers = more code and boilerplate.
+
+- ❌ Slower Development Speed Initially
+  Requires defining interfaces, entities, repositories.
+
+- ❌ Overkill for Small Projects
+  Not suitable for simple applications like a personal blog.  
+
+When to Use Clean Architecture  
+✅ Best suited for:  
+  - Enterprise Applications (E-commerce, Banking, HRMS).
+  - Applications that require scalability and maintainability.
+  - Systems expected to evolve with changing UI or databases.
+  - Large teams working on different modules independently.
+
+❌ Avoid if:  
+  - The project is small and does not require strict separation of concerns.
+  - Development speed is more critical than maintainability.
 
