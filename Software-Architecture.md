@@ -638,12 +638,16 @@ A typical strategy is:
 
 Example E-commerce System Split into Microservices:
 - Monolithic: Everything (Products, Orders, Payments) in one codebase.
-- Microservices: Separate services for Orders, Payments, and Inventory.
+- Microservices: Separate services for Orders, Payments, and Inventory.  
 
+A monolithic and microservices architecture talks about how an application is distributed while a layered architecture refers more generally to how one might design the internal components of say a monolithic app or single microservice. In other words, just because it is a monolith does not mean it has a poor "layered" design. Likewise, just because you have a microservices architecture in place does not ensure that you have a perfectly "layered" codebase within it.
 
-# N-Layer Architecture:
-N-Layer Architecture (also called Layered Architecture) is a software design pattern that organizes an application into multiple layers, where each layer has a specific responsibility. These layers interact with each other in a structured manner, typically in a hierarchical order.  
-It is one of the most commonly used architectural styles in enterprise applications.  
+## Types of Monolithic Architecture 
+Monolithic architectures can be categorized based on how they are structured internally and deployed. Here, we will explore different types of monolithic architectures, their advantages, disadvantages, and comparisons.  
+
+###  Layered (Tiered) Monolithic Architecture:
+A Layered Monolithic Architecture (also called an N-Tier/ N-Layer architecture) is structured into distinct layers where each layer has a specific role. These layers interact with each other in a structured manner, typically in a hierarchical order.  
+It is one of the most commonly used architectural styles in enterprise applications.    
 
 Key Characteristics:
 - Divides an application into logical layers to improve modularity.
@@ -678,3 +682,36 @@ Though the number of layers can vary, a typical N-Layer Architecture consists of
   - Stores and retrieves data.
   - Can be relational (PostgreSQL, MySQL) or NoSQL (MongoDB, Firebase).
   - Data is accessed only through the Data Access Layer.
+
+Advantages of N-Layer Architecture  
+- Separation of Concerns (SoC)
+  - Each layer has a clear responsibility.
+  - UI, business logic, and data access are kept independent.
+
+- Maintainability & Scalability
+  - Easy to update and expand without affecting other layers.
+  - Enhances modularity, making debugging and testing easier.
+
+- Code Reusability
+  - Business logic and data access can be reused across different applications.
+  - The API layer (Application Layer) can serve multiple frontends.
+
+- Security
+  - Direct database access from the UI is prevented.
+  - Sensitive logic is handled within the business layer.
+
+- Supports Different Frontends
+  - A REST API (Application Layer) can support both web and mobile applications.  
+
+Disadvantages of N-Layer Architecture  
+- Performance Overhead
+  - Multiple layers introduce function call overhead.
+  - Increased latency due to inter-layer communication.
+
+- Complexity
+  - More layers lead to more code complexity.
+  - Not ideal for very simple applications.
+
+- Harder Deployment
+  - Updating a single layer may require redeploying the entire application.
+  - In microservices, layers might need independent deployments.
