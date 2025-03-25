@@ -471,3 +471,96 @@ Design patterns are proven solutions to common problems that occur during softwa
       config2 = ConfigManager()
       print(config1 is config2)  # Output: True
       ```
+
+
+# Monolithic Architecture:
+Monolithic architecture is a traditional software development approach where an entire application is built as a single, unified unit. All components of the application, such as the UI, business logic, and database access, are tightly integrated into a single codebase and deployed together.     
+
+Key Characteristics:
+- Single codebase for the entire application.
+- One executable or deployable unit.
+- All components (UI, business logic, and database) are tightly coupled.
+- Typically structured using layers (e.g., presentation, business logic, data access).
+- Centralized database.   
+
+Example of a Monolithic Architecture  
+Imagine a simple E-commerce Application that consists of the following components:
+- User Interface (UI): Handles user interactions.
+- Business Logic: Implements rules like order validation and payment processing.
+- Database Access Layer: Handles reading/writing data to a database.  
+
+In a monolithic architecture, all these components reside in a single codebase and are deployed as one unit.  
+
+```python
+# models.py
+from django.db import models
+
+class Product(models.Model):
+    name = models.CharField(max_length=255)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    stock = models.IntegerField()
+
+class Order(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    quantity = models.IntegerField()
+    total_price = models.DecimalField(max_digits=10, decimal_places=2)
+
+# views.py
+from django.shortcuts import render
+from .models import Product, Order
+
+def product_list(request):
+    products = Product.objects.all()
+    return render(request, 'products.html', {'products': products})
+
+def place_order(request, product_id):
+    product = Product.objects.get(id=product_id)
+    order = Order.objects.create(product=product, quantity=1, total_price=product.price)
+    return render(request, 'order_success.html', {'order': order})
+```    
+```
++----------------------------------------------------+
+|              Monolithic Application               |
+| +----------------------------------------------+  |
+| |  Presentation Layer (UI)                     |  |
+| |  - HTML, CSS, JavaScript                     |  |
+| |  - Templates (Django, Flask, Spring MVC)     |  |
+| +----------------------------------------------+  |
+| |  Business Logic Layer                        |  |
+| |  - Order Processing, Payment Logic          |  |
+| |  - Validation Rules                          |  |
+| +----------------------------------------------+  |
+| |  Data Access Layer                           |  |
+| |  - ORM (Django ORM, Hibernate, SQLAlchemy)  |  |
+| |  - SQL Queries                              |  |
+| +----------------------------------------------+  |
+| |  Database                                    |  |
+| |  - PostgreSQL, MySQL                         |  |
++----------------------------------------------------+
+```
+![image](https://github.com/user-attachments/assets/a23abbcf-3651-451b-abee-062ed141d811)  
+
+Advantages of Monolithic Architecture  
+Despite the rise of microservices, monolithic architecture is still widely used because of its simplicity and efficiency.  
+
+1. Easy to Develop & Maintain (for Small Applications)
+   - A single codebase simplifies development.
+   - Easier debugging and testing since everything runs in one place.
+
+2. Performance Benefits
+   - No inter-service communication overhead. 
+   - Direct function calls are faster than API-based communication in microservices.
+
+3. Simple Deployment
+   - One single application to deploy (e.g., one JAR file in Java, one Docker 
+     container).
+   - No complex service orchestration.
+
+4. Simpler Data Management  
+   - A single database makes queries and transactions straightforward.
+
+5. Established Tools & Frameworks  
+   - Frameworks like Django, Spring Boot, Laravel are optimized for monolithic 
+     applications.
+
+
