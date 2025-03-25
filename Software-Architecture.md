@@ -589,7 +589,7 @@ Despite the rise of microservices, monolithic architecture is still widely used 
      applications.  
 
 
-Challenges of Monolithic Architecture
+Challenges of Monolithic Architecture  
 While monolithic applications work well for small projects, they introduce scalability and maintainability challenges as the system grows.
 
 1. Scalability Issues  
@@ -714,4 +714,73 @@ Disadvantages of N-Layer Architecture
 
 - Harder Deployment
   - Updating a single layer may require redeploying the entire application.
-  - In microservices, layers might need independent deployments.
+  - In microservices, layers might need independent deployments.    
+
+
+Example: N-Layer Architecture in a Django Web Application   
+Presentation Layer (UI): This layer handles user interactions.  
+```python
+<!-- templates/products.html -->
+<h2>Product List</h2>
+<ul>
+  {% for product in products %}
+    <li>{{ product.name }} - ${{ product.price }}</li>
+  {% endfor %}
+</ul>
+```  
+
+Application Layer (Service Layer): Defines views and API controllers   
+```python
+# views.py (Application Layer)
+from django.shortcuts import render
+from .services import ProductService
+
+def product_list(request):
+    products = ProductService.get_all_products()
+    return render(request, 'products.html', {'products': products})
+```   
+
+Business Logic Layer: Contains domain logic for managing products.  
+```python
+# services.py (Business Logic Layer)
+from .repositories import ProductRepository
+
+class ProductService:
+    @staticmethod
+    def get_all_products():
+        return ProductRepository.get_all()
+```    
+
+Data Access Layer: Encapsulates database operations.    
+```python
+# repositories.py (Data Access Layer)
+from .models import Product
+
+class ProductRepository:
+    @staticmethod
+    def get_all():
+        return Product.objects.all()
+```  
+
+Database Layer: Stores product information.  
+```python
+# models.py (Database Layer)
+from django.db import models
+
+class Product(models.Model):
+    name = models.CharField(max_length=255)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+```  
+
+When to Use N-Layer Architecture  
+✅ Best suited for:
+- Enterprise applications (E-commerce, Banking, HRMS).
+- Applications that require scalability and maintainability.
+- APIs that serve multiple frontends (Web, Mobile).
+- Complex applications with strict separation of concerns.
+
+❌ Avoid for:  
+- Small or simple applications (e.g., a personal blog).
+- High-performance real-time applications (e.g., gaming).
+
+
