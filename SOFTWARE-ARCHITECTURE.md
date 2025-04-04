@@ -1408,4 +1408,78 @@ Microservices architecture divides applications into loosely coupled, independen
 
   - Disadvantages:
     - Requires schema definition upfront
-    - More complex setup than REST
+    - More complex setup than REST  
+
+
+### Asynchronous Communication Patterns
+- Message Queue Pattern  
+  Services communicate by sending messages through queues, decoupling senders from 
+  receivers.  
+  Use case: Fire-and-forget style communication or event-driven systems.    
+  Scenario: Order Service sends an "OrderCreated" event → Inventory Service listens and 
+  updates stock.   
+  Example using RabbitMQ and Pika:   
+
+  🛠 Install RabbitMQ First:  
+  ```bash
+  # Docker Run RabbitMQ (Management UI on :15672)
+  docker run -d --hostname rabbit --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3- 
+  management
+  ```  
+
+  Order Service (Publisher)  
+  ```python
+  # order_service/publisher.py
+  import pika
+  import json
+
+  def publish_order_created(order_id, product_id):
+      connection = pika.BlockingConnection(pika.ConnectionParameters("localhost"))
+      channel = connection.channel()
+
+      channel.queue_declare(queue="order_created")
+
+      message = {
+          "order_id": order_id,
+          "product_id": product_id
+      }
+      channel.basic_publish(
+          exchange="",
+          routing_key="order_created",
+          body=json.dumps(message)
+      )
+      print("Published Order Created Event")
+      connection.close()
+  ```  
+
+  Inventory Service (Consumer)  
+  ```python
+  # inventory_service/consumer.py
+  import pika
+  import json
+
+  def callback(ch, method, properties, body):
+      data = json.loads(body)
+      print(f"Inventory updated for product: {data['product_id']} due to order: 
+  {data['order_id']}")
+
+  connection = pika.BlockingConnection(pika.ConnectionParameters("localhost"))
+  channel = connection.channel()
+  channel.queue_declare(queue="order_created")
+
+  channel.basic_consume(queue="order_created", on_message_callback=callback, auto_ack=True)
+  print("Waiting for messages. To exit press CTRL+C")
+  channel.start_consuming()
+  ```   
+
+
+  - Advantages:
+    - Decouples services temporally
+    - Provides buffer during traffic spikes
+    - Service can process messages at their own pace
+    - Improves fault tolerance
+
+  - Disadvantages:
+    - Eventual consistency challenges
+    - More complex architecture
+    - Harder to debug and trace
