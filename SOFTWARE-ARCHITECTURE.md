@@ -1255,34 +1255,24 @@ Microservices Architecture Diagram
 ```  
 
 ## Key Design Patterns in Microservices
-- Database per Service Pattern  
-  Each microservice manages its own database, preventing direct access by other services.
-    ✅ Advantages  
+- Database per Service Pattern / Polyglot Persistence    
+  Each microservice manages its own database, preventing direct access by other services.  
+  Each microservice uses the best database technology for its needs. 
+  - ✅ Advantages:  
        - Ensures data isolation and reduces coupling.
        - Allows each service to choose the best database technology.   
+       - Optimized performance for specific use cases.
+       - Avoids one-size-fits-all database constraints.  
 
-    ❌ Challenges  
+  - ❌ Challenges  
        - Requires data synchronization strategies (e.g., Event Sourcing, CQRS).  
+       - Data consistency is difficult across different databases.  
 
     Example:  
       - User Service → PostgreSQL
       - Orders Service → MySQL
       - Payments Service → MongoDB
-
-  - Polyglot Persistence   
-    Each microservice uses the best database technology for its needs.  
-
-   ✅ Example:  
-      - Orders Service → MySQL (Relational)
-      - Inventory Service → MongoDB (Document-oriented)
-      - Payments Service → Redis (In-memory caching)  
-
-   ✅ Benefits:  
-      - Optimized performance for specific use cases.
-      - Avoids one-size-fits-all database constraints.  
-
-   ❌ Challenges:  
-      - Data consistency is difficult across different databases.  
+      
 
 - Decomposition Patterns    
   Breaking a monolithic system into microservices requires careful planning.  
@@ -1290,7 +1280,7 @@ Microservices Architecture Diagram
 
   - Decomposition by Business Capability  
     Each microservice handles a specific business domain.  
-    ✅ Example:  
+    - ✅ Example:  
       - User Service: Manages authentication & user profiles.
       - Order Service: Handles order creation & tracking.
       - Payment Service: Processes payments & transactions.
@@ -1298,9 +1288,124 @@ Microservices Architecture Diagram
   - Decomposition by Subdomains (Bounded Context)  
     Follows Domain-Driven Design (DDD) where each microservice corresponds to a bounded 
     context.    
-    ✅ Example of Bounded Contexts in an E-commerce App:
+    - ✅ Example of Bounded Contexts in an E-commerce App:
       - Customer Context (User Management, Authentication)
       - Order Context (Order Placement, Tracking)
       - Payment Context (Billing, Refunds)
       - Shipping Context (Delivery, Logistics)  
-    Each context has its own domain model and database.
+    Each context has its own domain model and database.   
+
+
+## Microservices Communication Patterns
+Microservices architecture divides applications into loosely coupled, independently deployable services. The way these services communicate is crucial for system reliability, scalability, and maintainability. Let's explore the major communication patterns with Python examples.  
+
+### Synchronous Communication Patterns
+- Request-Response / RESTful HTTP (JSON over HTTP)  
+  This is the most straightforward pattern where a client sends a request and waits for a 
+  response.  
+  Use case: Service A calls Service B and expects an immediate result.  
+
+  ```python
+    # Service A - Making request
+    import requests
+
+    def get_user_data(user_id):
+        response = requests.get(f"http://user-service/users/{user_id}")
+        if response.status_code == 200:
+            return response.json()
+        else:
+            return {"error": "User not found"}
+
+    # Service B - Handling request
+    from flask import Flask, jsonify
+
+    app = Flask(__name__)
+
+    @app.route("/users/<user_id>", methods=["GET"])
+    def get_user(user_id):
+        # Fetch user from database
+        user = {"id": user_id, "name": "John Doe", "email": "john@example.com"}
+        return jsonify(user)
+
+    if __name__ == "__main__":
+        app.run(host="0.0.0.0", port=5000)
+
+
+    # order_service/order.py
+    import requests
+
+    def create_order(order_data):
+        # Call Payment Service
+        payment_response = requests.post("http://payment-service/api/pay", json={
+            "order_id": order_data["id"],
+            "amount": order_data["amount"]
+        })
+
+        if payment_response.status_code == 200:
+            return {"status": "Order placed"}
+        else:
+            return {"status": "Payment failed"}
+    ```  
+
+  - Advantages:
+    - Simple to implement and understand
+    - Immediate feedback on success/failure
+    - Easy to test and monitor
+    - Well-established standards and tooling
+    - Stateless operations improve scalability
+    - Resource-oriented approach is intuitive
+
+  - Disadvantages:
+    - Creates tight coupling between services
+    - Blocking operations affect performance / Latency issues if services are down
+    - Potential for cascading failures  
+
+- gRPC (Google Remote Procedure Call)    
+  Use case: High-performance inter-service communication with strongly typed contracts.  
+  gRPC uses HTTP/2 and Protocol Buffers for efficient, strongly-typed RPC calls.    
+
+  ```proto
+    // payment.proto
+    syntax = "proto3";
+
+    service PaymentService {
+      rpc Pay (PaymentRequest) returns (PaymentResponse);
+    }
+
+    message PaymentRequest {
+      string order_id = 1;
+      float amount = 2;
+    }
+
+    message PaymentResponse {
+      string status = 1;
+    }
+  ```  
+
+  ```bash
+    # Compile Proto File
+    python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. payment.proto
+  ```  
+
+  ```python
+    # order_service/order.py
+    import grpc
+    import payment_pb2
+    import payment_pb2_grpc
+
+    def pay():
+        channel = grpc.insecure_channel("localhost:50051")
+        stub = payment_pb2_grpc.PaymentServiceStub(channel)
+        response = stub.Pay(payment_pb2.PaymentRequest(order_id="123", amount=50.0))
+        return response.status
+  ```  
+
+  - Advantages:
+    - Highly efficient binary protocol
+    - Strong typing ensures contract adherence
+    - Bidirectional streaming support
+    - Generated client libraries
+
+  - Disadvantages:
+    - Requires schema definition upfront
+    - More complex setup than REST
