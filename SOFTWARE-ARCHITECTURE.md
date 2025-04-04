@@ -1641,7 +1641,46 @@ Microservices architecture divides applications into loosely coupled, independen
     - Payment gateways (e.g., wait for transaction response)
     - Fraud detection services (send request, wait for fraud risk score)
     - Machine learning inference systems (submit input, get prediction)
-    - Reporting (submit report job, get result when ready)
+    - Reporting (submit report job, get result when ready)  
+
+
+- Event-Driven Architecture with Kafka (Publish/Subscribe)  
+  Kafka is great for streaming data and building reactive systems.  
+  Multiple services can subscribe to events published by other services.  
+
+  ```python
+  # Producer: order_service/publisher.py
+  from kafka import KafkaProducer
+  import json
+
+  producer = KafkaProducer(bootstrap_servers='localhost:9092',
+                         value_serializer=lambda v: json.dumps(v).encode('utf-8'))
+
+  producer.send("order_events", {"event": "ORDER_PLACED", "order_id": 123})
+  producer.flush()
+  ```  
+
+  ```python
+  # Consumer: inventory_service/consumer.py
+  from kafka import KafkaConsumer
+  import json
+
+  consumer = KafkaConsumer("order_events",
+                         bootstrap_servers='localhost:9092',
+                         value_deserializer=lambda m: json.loads(m.decode('utf-8')))
+
+  for msg in consumer:
+      print(f"Received event: {msg.value}")
+  ```  
+
+  ✅ Kafka Pros  
+  - High throughput
+  - Durability and replayability
+  - Stream processing  
+
+  ❌ Kafka Cons
+  - Steeper learning curve
+  - Infrastructure heavy
 
 
 
