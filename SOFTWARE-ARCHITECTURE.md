@@ -2337,4 +2337,92 @@ The CAP theorem, formulated by computer scientist Eric Brewer in 2000, is a fund
       During a network partition, User B's feed service cannot get the latest updates.
       An AP system would still let User B view their feed, even if it doesn't have the 
       most recent posts.
-      When the partition resolves, User B's feed eventually updates with User A's post
+      When the partition resolves, User B's feed eventually updates with User A's post  
+
+
+- Beyond CAP: PACELC Theorem
+  The PACELC theorem extends CAP by addressing system behavior when there is no 
+  partition:  
+  If there is a partition (P), a system must choose between availability (A) and 
+  consistency (C)
+  Else (E), when the system is running normally, it chooses between latency (L) and 
+  consistency (C)  
+  This acknowledges that even in normal operation, distributed systems must make trade- 
+  offs between consistency and performance.  
+
+
+### Data Partitioning
+Data partitioning divides a large dataset into smaller, more manageable parts called partitions. Each partition can be stored on different nodes in a distributed system.  
+
+- Why Partition Data?
+  - Advantages:  
+    - Scalability: Enables horizontal scaling by adding more nodes
+    - Performance: Improves query performance through parallelization
+    - Availability: Reduces impact of node failures
+    - Manageability: Makes maintenance operations more manageable  
+
+  - Disadvantages:  
+    - Complexity: Increases system complexity
+    - Query routing: Requires logic to determine which partition contains the data
+    - Joins: Makes cross-partition joins more challenging
+    - Consistency: Can complicate maintaining consistency across partitions  
+
+
+- Types of Data Partitioning
+  - Horizontal Partitioning (Sharding)  
+    Divides rows of a table across multiple partitions based on a partition key.  
+     
+    ![image](https://github.com/user-attachments/assets/94d71dff-9252-4ee5-8845-6db7f166a79b)    
+
+  - Examples of partition keys:  
+    - Range-based: Partitioning by ranges of values (e.g., users with IDs 1-10000 in 
+      shard 1, 10001-20000 in shard 2)
+    - Hash-based: Using a hash function on a column to determine placement
+    - List-based: Explicitly mapping certain values to specific partitions (e.g., users 
+      from North America in shard 1, Europe in shard 2)
+    - Composite: Combining multiple columns to create a partition key  
+
+  - Use case example:  
+    An e-commerce platform might horizontally partition its order table by date range, 
+    with recent orders in a "hot" partition for frequent access and older orders in 
+    "cold" partitions optimized for storage.  
+
+  - Vertical Partitioning  
+    Divides columns of a table across multiple partitions, typically grouping related 
+    columns together.  
+    
+    ![image](https://github.com/user-attachments/assets/8abb8432-a9a8-404f-8f5b-55bb051ee71f)   
+
+    - Advantages:  
+      - Improved query performance for specific access patterns
+      - Better cache utilization for frequently accessed columns
+      - Isolation of large object storage (BLOBs, text) from transactional data
+      - Potential for polyglot persistence (different storage engines for different data 
+        types)  
+
+    - Use case example:  
+      A product catalog might vertically partition its data, with frequently accessed 
+      attributes (name, price, availability) in a relational database optimized for quick 
+      reads, while storing detailed descriptions and large images in a document store.  
+
+  - Functional Partitioning  
+    Divides data based on how it's used in different business functions or domains.     
+    ![image](https://github.com/user-attachments/assets/28740fa2-450f-4ec9-8256-3060857a9c17)    
+
+
+    - Advantages:  
+      - Aligns with domain-driven design and microservices architecture
+      - Teams can independently choose optimal database technologies
+      - Reduces complexity within each domain
+      - Improves development velocity   
+
+    - Use case example:  
+      An e-commerce platform might functionally partition its data into catalog services 
+      (using document databases for flexible product attributes), order processing (using 
+      relational databases for ACID transactions), and customer profiles (using graph 
+      databases for relationship modeling).
+
+
+
+
+
