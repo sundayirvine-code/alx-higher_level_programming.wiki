@@ -2423,6 +2423,87 @@ Data partitioning divides a large dataset into smaller, more manageable parts ca
       databases for relationship modeling).
 
 
+- Database Sharding Pattern
+  Sharding is a specific implementation of horizontal partitioning that distributes data 
+  across multiple databases or servers.  
+
+  - Sharding Architecture Components:  
+    - Shard Key: The attribute used to determine which shard a record belongs to
+    - Sharding Function: Algorithm that maps the shard key to a specific shard
+    - Query Router: Component that directs queries to appropriate shards   
 
 
+  - Common Sharding Methods
+    - Hash Sharding: Uses a hash function on the shard key to determine placement.    
+    ```bash
+                  ┌──────────────┐
+                  │ Query Router │
+                  └───────┬──────┘
+                          │
+                Hash(key) % 4
+                          │
+         ┌────────┬───────┼───────┬────────┐
+         │        │       │       │        │
+         ▼        ▼       ▼       ▼        ▼
+    ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐
+    │ Shard 0 │ │ Shard 1 │ │ Shard 2 │ │ Shard 3 │
+    └─────────┘ └─────────┘ └─────────┘ └─────────┘
+    ```    
 
+    - Advantages:  
+      - Even data distribution
+      - Simple implementation
+      - Works well with randomly distributed keys   
+
+    - Disadvantages:  
+      - Difficult to add/remove shards
+      - Not efficient for range-based queries  
+
+    - Range Sharding: Distributes data based on ranges of the shard key.  
+      Example: User IDs 1-1M on Shard 1, 1M-2M on Shard 2, etc.  
+
+      - Advantages:  
+        - Efficient for range-based queries
+        - Easier to add new shards
+        - Maintains data locality for related records  
+
+      - Disadvantages:  
+        - Potential for uneven distribution (hotspots)
+        - Requires knowledge of data distribution
+
+    - Geography-Based Sharding  
+      Distributes data based on geographic location.
+      Example: European users on European servers, North American users on North American 
+      servers.  
+      - Advantages:  
+        - Reduces latency for users
+        - Helps with regulatory compliance (data sovereignty)
+        - Natural organization for location-specific queries   
+
+      - Disadvantages:  
+        - Uneven user distribution across regions
+        - Complexity in handling users who travel  
+
+
+- Challenges and Solutions in Sharding  
+  - Consistent Hashing for Rebalancing  
+    When adding/removing shards with hash-based sharding, consistent hashing minimizes 
+    data migration by only affecting a portion of the keyspace.
+  - Cross-Shard Transactions  
+    Implementing two-phase commit or saga patterns to maintain ACID properties across 
+    shards.
+  - Global Secondary Indexes    
+    Creating distributed indexes that span multiple shards to improve query performance.  
+
+- Real-World Sharding Examples  
+  - Instagram: Uses PostgreSQL with sharding based on user IDs to handle billions of 
+    photos
+  - Twitter: Employs sharding for tweets based on user ID
+  - MongoDB: Provides native sharding capabilities for automatic data distribution
+
+- When to Use Sharding
+  Sharding is appropriate when:  
+  - Data volume exceeds single server capacity
+  - Read/write throughput surpasses single server capabilities
+  - Network bandwidth is a bottleneck
+  - Availability requirements necessitate geographic distribution
