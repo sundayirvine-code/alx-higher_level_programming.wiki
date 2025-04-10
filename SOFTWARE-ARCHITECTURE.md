@@ -2234,3 +2234,107 @@ ACID properties may be maintained within service boundaries but relaxed across s
     Example: An internal reporting tool might use a single-region PostgreSQL instance 
              with regular backups.
 
+
+### CAP Theorem
+The CAP theorem, formulated by computer scientist Eric Brewer in 2000, is a fundamental principle in distributed data systems that states it's impossible for a distributed data store to simultaneously provide more than two of the following three guarantees:  
+
+- Consistency (C)   
+  Every read receives the most recent write or an error. All nodes see the same data at 
+  the same time.  
+
+- Availability (A)  
+  Every request receives a response, without guarantee that it contains the most recent 
+  version of the information.  
+
+- Partition Tolerance (P)
+  The system continues to operate despite an arbitrary number of messages being dropped 
+  or delayed by the network between nodes.  
+
+![image](https://github.com/user-attachments/assets/bf01c989-7bc9-42b4-8134-d941b2e20037)  
+
+
+- CAP Trade-offs in Distributed Systems  
+  In practical distributed systems, partition tolerance is essential—networks are 
+  inherently unreliable, so systems must handle network partitions. This means you're 
+  effectively choosing between consistency and availability when network partitions 
+  occur.    
+
+  - CP Systems (Consistency + Partition Tolerance)  
+    A CP system prioritizes consistency over availability. During a network partition, 
+    nodes that cannot reach the majority will become unavailable rather than risk 
+    returning stale data.  
+
+    - Advantages:  
+      - Strong data integrity guarantees
+      - Predictable behavior for applications requiring consistent views
+      - Reduces complex conflict resolution logic in application code   
+
+    - Disadvantages:  
+      - Reduced availability during network partitions
+      - Higher latency for operations (must wait for consistency confirmation)
+      - May require more complex client-side retry logic  
+
+    - Examples:  
+      - Apache HBase: A distributed, column-oriented database that prioritizes 
+        consistency over availability
+      - Google Cloud Spanner: Uses TrueTime for strong consistency across global 
+        deployments
+      - Relational databases with synchronous replication: Such as PostgreSQL with 
+        synchronous commit
+
+    - Use Cases:  
+      - Financial transactions
+      - Inventory management systems
+      - Any system where incorrect data could cause significant harm
+
+  - AP Systems (Availability + Partition Tolerance)   
+    An AP system prioritizes availability over consistency. During a network partition, 
+    all nodes remain available, but some might return stale data.  
+
+    - Advantages:   
+      - High availability even during network failures
+      - Lower latency for operations
+      - Better scalability in geo-distributed environments  
+
+    - Disadvantages:  
+      - Eventual consistency model can be complex for developers
+      - Applications must handle potential inconsistencies
+      - May require conflict resolution strategies  
+
+    - Examples:  
+      - Apache Cassandra: A highly available, eventually consistent distributed database
+      - Amazon DynamoDB (in default configuration): Emphasizes availability with eventual 
+        consistency
+      - CouchDB: Uses a multi-version concurrency control for high availability  
+
+    - Use Cases:  
+      - Content delivery networks
+      - Social media feeds
+      - Shopping carts and product catalogs
+      - Systems where temporary inconsistency is acceptable  
+
+  - CA Systems (Consistency + Availability)  
+    In reality, a true CA system cannot exist in a distributed environment subject to 
+    partitions. Systems classified as "CA" typically operate in a single node or assume 
+    the network is reliable.  
+
+    - Examples:  
+      - Traditional RDBMS (when not distributed): MySQL, PostgreSQL on a single node
+      - In-memory databases (on a single node): Redis (when not clustered)   
+
+  - Real-World Examples of CAP in Action  
+    - Banking Transaction System (CP)  
+      A banking system processing financial transactions would prioritize consistency 
+      over availability:   
+      A customer attempts to withdraw $200 from an ATM During a network partition, the 
+      ATM cannot verify the current balance. A CP system would reject the transaction 
+      until network connectivity is restored. This prevents potential overdrafts but 
+      temporarily makes the service unavailable  
+
+    - Social Media Feed (AP)  
+      A social media platform might prioritize availability over consistency:  
+      User A posts content that should appear in User B's feed.
+      During a network partition, User B's feed service cannot get the latest updates.
+      An AP system would still let User B view their feed, even if it doesn't have the 
+      most recent posts.
+      When the partition resolves, User B's feed eventually updates with User A's post
