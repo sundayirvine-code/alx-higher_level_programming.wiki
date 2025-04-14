@@ -2432,6 +2432,83 @@ Data partitioning divides a large dataset into smaller, more manageable parts ca
     - Sharding Function: Algorithm that maps the shard key to a specific shard
     - Query Router: Component that directs queries to appropriate shards   
 
+- Core Principles of Sharding   
+- Each shard is an independent database instance with identical schema
+- Each data record belongs to exactly one shard
+- A routing layer directs queries to the appropriate shard(s)
+- Minimal cross-shard operations for optimal performance  
+
+
+- Sharding Architectures
+  - Client-side Sharding
+    Application code determines which shard contains the data.  
+
+    - Advantages:
+      - Simple implementation
+      - No additional infrastructure components
+      - Direct connections to shards can reduce latency  
+
+    - Disadvantages:
+      - Sharding logic duplicated in multiple clients
+      - Changes to sharding strategy require client updates
+      - Clients need knowledge of all shards  
+
+    - Example:  
+    ```java
+    // Client-side sharding example in Java
+    public class UserRepository {
+        private final List<DataSource> shards;
+    
+        public User findById(long userId) {
+            int shardIndex = (int) (userId % shards.size());
+            DataSource shard = shards.get(shardIndex);
+            // Query the appropriate shard
+            return executeQueryOnShard(shard, "SELECT * FROM users WHERE id = ?", userId);
+        }
+    }
+    ```  
+
+  - Proxy-based Sharding
+    A proxy service intercepts database queries, determines the target shard, and 
+    forwards requests.  
+
+    ![image](https://github.com/user-attachments/assets/c28f8597-7c24-4cb1-8407-0cd384734273)  
+
+    - Advantages:
+      - Sharding logic centralized in one component
+      - Application remains unaware of sharding details
+      - Changes to sharding configuration don't affect applications
+      - Can handle cross-shard queries and aggregations  
+
+    - Disadvantages:
+      - Additional network hop increases latency
+      - Potential single point of failure
+      - May become a performance bottleneck
+
+    - Examples:
+      - ProxySQL for MySQL
+      - PgPool-II for PostgreSQL
+      - MongoDB Router (mongos) in a sharded MongoDB cluster  
+
+  - Storage-level Sharding
+    The database system itself manages sharding internally.  
+
+    - Advantages:
+      - Transparent to applications
+      - Database vendor handles shard balancing and maintenance
+      - Often provides built-in resiliency and replication  
+
+    - Disadvantages:
+      - Typically vendor-specific
+      - May have limitations compared to custom sharding
+      - Often more expensive than self-managed solutions  
+
+    - Examples:
+      - Amazon DynamoDB with automatic partitioning
+      - Azure Cosmos DB with horizontal partitioning
+      - Google Cloud Spanner with automatic sharding
+      - CockroachDB with its distributed SQL architecture  
+
 
   - Common Sharding Methods
     - Hash Sharding: Uses a hash function on the shard key to determine placement.    
@@ -2448,7 +2525,9 @@ Data partitioning divides a large dataset into smaller, more manageable parts ca
     ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐
     │ Shard 0 │ │ Shard 1 │ │ Shard 2 │ │ Shard 3 │
     └─────────┘ └─────────┘ └─────────┘ └─────────┘
-    ```    
+    ```   
+    ![image](https://github.com/user-attachments/assets/23db4ab7-3a75-4a94-a786-b8e818bb7b20)
+ 
 
     - Advantages:  
       - Even data distribution
@@ -2461,6 +2540,7 @@ Data partitioning divides a large dataset into smaller, more manageable parts ca
 
     - Range Sharding: Distributes data based on ranges of the shard key.  
       Example: User IDs 1-1M on Shard 1, 1M-2M on Shard 2, etc.  
+      ![image](https://github.com/user-attachments/assets/85f4eec6-f965-4ac5-a6a0-8f419892e733)  
 
       - Advantages:  
         - Efficient for range-based queries
@@ -2482,7 +2562,27 @@ Data partitioning divides a large dataset into smaller, more manageable parts ca
 
       - Disadvantages:  
         - Uneven user distribution across regions
-        - Complexity in handling users who travel  
+        - Complexity in handling users who travel   
+
+    - Directory-based Sharding
+      Maintains a lookup table mapping keys to specific shards.  
+      
+      ![image](https://github.com/user-attachments/assets/5c16c246-43d8-4314-8f7e-a90587deafdf)  
+
+      - Advantages:
+        - Flexible mapping between keys and shards
+        - Can change sharding scheme without changing application logic
+        - Supports complex sharding strategies
+        - Easier to rebalance data when adding shards  
+
+      - Disadvantages:
+        - Additional lookup step adds latency
+        - Directory service can become a single point of failure
+        - Directory must be highly available and performant  
+
+     - Use case example:
+       A multi-tenant SaaS application might use directory-based sharding to map tenant IDs to specific shards, allowing for strategic placement of 
+       tenants based on their usage patterns or geographic location.
 
 
 - Challenges and Solutions in Sharding  
