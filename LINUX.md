@@ -1,4 +1,4 @@
-## Introduction
+## INTRODUCTION
 * Linux is the kernel of a family of open-source Unix-like operating systems. 
 * It was created by Linus Torvalds in 1991 and has since become one of the most prominent examples of free and open-source software development.  
 * The Linux is known for its stability, security, and versatility. It is widely used in various computing environments, from servers and mainframes to embedded systems and personal computers. 
@@ -184,7 +184,7 @@ Key Features:
 * Purpose: Embedded systems, IoT, and educational projects.
 * Use Case: DIY electronics, home automation, and learning Linux.
 
-## Architecture of Linux
+## LINUX ARCHITECTURE
 1. Kernel:  
 A kernel is a critical component of an operating system that acts as the core or central part responsible for managing system resources and providing an interface between software applications and the hardware of a computer. It is the first piece of code loaded into memory when a computer starts up and plays a fundamental role in the overall functionality and stability of the operating system.     
 It is the core of the Linux based operating system. It virtualizes the common hardware resources of the computer to provide each process with its virtual resources. This makes the process seem as if it is the sole process running on the machine. The kernel is also responsible for preventing and mitigating conflicts between different processes. Different types of the kernel are: 
@@ -220,4 +220,29 @@ Advantages of Linux:
 * Linux is compatible with a large number of file formats.
 * It is fast and easy to install from the web. It can also install it on any hardware even on your old computer system.
 * It performs all tasks properly even if it has limited space on the hard disk.  
+
+## VIRTUALIZATION
+Virtualization is a technology that allows multiple operating systems to run simultaneously on a single physical machine by creating virtual instances, known as virtual machines (VMs). Each VM operates as an isolated system with its own virtualized hardware (CPU, memory, storage, network).  
+In the context of Linux, virtualization is widely used for development, testing, server management, and running multiple operating systems. VirtualBox, developed by Oracle, is a popular open-source virtualization software that plays a significant role in the Linux ecosystem  
+Virtualization creates a layer of abstraction between physical hardware and software, enabling efficient resource utilization and isolation. Key components include:  
+
+1. Hypervisor:   
+   The software that manages VMs. There are two types:
+    - Type 1 (Bare-Metal): Runs directly on hardware (e.g., KVM, VMware ESXi, Xen).
+    - Type 2 (Hosted): Runs on top of a host OS (e.g., VirtualBox, VMware Workstation).
+
+2. Virtual Machine:   
+   A self-contained environment with its own OS, applications, and virtual hardware.  
+
+3. Virtualization Technologies:
+  - Full Virtualization: Emulates hardware completely (e.g., QEMU, VirtualBox).
+  - Paravirtualization: Requires guest OS modifications for better performance (e.g., Xen with paravirtualized guests).
+  - Containerization: Lightweight virtualization sharing the host kernel (e.g., Docker, Podman).  
+
+Purpose of Virtualization in Linux:
+- Development and Testing: Run different OSes or Linux distributions to test software compatibility.
+- Server Consolidation: Host multiple services on one machine, reducing hardware costs.
+- Isolation: Run applications in isolated environments for security or compatibility.
+- Cross-Platform Support: Test or use software for other OSes (e.g., Windows, macOS) on Linux.
+- Cloud and DevOps: Support cloud infrastructure and containerized workflows.
 
