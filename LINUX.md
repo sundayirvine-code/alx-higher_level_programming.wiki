@@ -454,3 +454,186 @@ These commands control running processes.
   - Purpose: Lists previously executed commands.
   - Usage: history.
   - Example: history | grep apt (finds apt commands).
+
+## RELATIVE & ABSOLUTE PATHS
+In Linux, paths are used to specify the location of files and directories within the filesystem. Paths are essential for navigating and managing files via the Command-Line Interface (CLI) or scripts.
+
+- Absolute Path:
+  - An absolute path specifies the complete, unambiguous location of a file or directory from the root of the filesystem (/).
+  - It starts with the root directory (/) and includes every directory in the path to the target file or folder.
+  - Format: /path/to/file or /path/to/directory.
+  - Example: /home/user/documents/file.txt points to file.txt in the documents directory under the user home directory.
+
+- Relative Path:
+  - A relative path specifies the location of a file or directory relative to the current working directory (where you are in the terminal).
+  - It does not start with / and relies on the context of your current location in the filesystem.
+  - Format: path/to/file or ./path/to/file (relative to current directory).
+  - Example: If you’re in /home/user, the relative path documents/file.txt refers to /home/user/documents/file.txt.  
+
+- Special Path Notations
+  - . (Current Directory): Refers to the current working directory.
+  - Example: ./script.sh runs a script in the current directory.
+  - .. (Parent Directory): Refers to the directory one level up.
+  - Example: cd .. moves up one directory.
+  - ~ (Home Directory): Shorthand for the user’s home directory (e.g., /home/user).
+  - Example: cd ~/documents navigates to /home/user/documents.
+  - / (Root Directory): The top-level directory of the filesystem.
+  - Example: ls / lists contents of the root directory.  
+
+## USER MANAGEMENT
+- User management in Linux is the process of creating, modifying, and deleting user accounts and groups, as well as managing their permissions and access to system resources. 
+- It is a critical aspect of system administration in GNU/Linux distributions, enabling secure and efficient control over who can access the system and what they can do. 
+- User management is primarily handled through Command-Line Interface (CLI) commands, though graphical tools exist in some desktop environments.
+
+- Key Concepts in User Management:
+  - Users:
+    - A user is an entity (human or system process) with an account that can log into the system and perform actions.
+    - Each user has a unique username and User ID (UID), stored in /etc/passwd.
+    - Users are categorized as:
+      - Root (Superuser): UID 0, has unrestricted access to the system, includeing files of regular users. (username typically root). They can add and remove users, change the configuration of the system, e.t.c
+      - Regular Users: Created for individuals, typically with UIDs starting at 1000 (e.g., user1). They only have acess to their own files & cannot perform administrative tasks.
+      - System Users: Used for services/processes, with lower UIDs (e.g., nobody, daemon). They are responsible for running background tasks in the system such as webserver or database. They do not have a home directory.
+
+- Groups:
+  - A group is a collection of users sharing specific permissions.
+  - Each group has a group name and Group ID (GID), stored in /etc/group.
+  - Users belong to a primary group (default for new files they create) and can belong to multiple secondary groups.
+  - Example: The sudo group often grants administrative privileges.
+
+- Permissions:
+  - Permissions define what users and groups can do with files and directories (read, write, execute).
+  - Managed using commands like chmod (change mode) and chown (change ownership).
+  - Stored in the filesystem and displayed via ls -l (e.g., rwxr-xr--).
+
+- Configuration Files:
+  - /etc/passwd: Stores user information (username, UID, GID, home directory, default shell).
+  - /etc/shadow: Stores encrypted passwords and password policies (accessible only by root).
+  - /etc/group: Stores group information (group name, GID, members).
+  - /etc/gshadow: Stores group passwords and administrators (less commonly used).
+
+- Home Directories:
+  - Each user typically has a home directory (e.g., /home/username) for personal files and configurations.
+  - Created automatically when a user is added (configurable).
+
+- Sudo:
+  - The sudo command allows regular users to perform administrative tasks with elevated privileges, controlled by the /etc/sudoers file.
+  - Example: sudo apt update runs a command as root.  
+
+**Basic User Management Commands**
+- These commands, executed in the CLI (e.g., via a bash shell), are used to manage users and groups. Most require root privileges (use sudo or run as root).
+
+1. Creating Users
+  - useradd:
+    - Purpose: Creates a new user account with customizable options.
+    - Usage: sudo useradd [options] username.
+    - Options:
+      - -m: Creates a home directory (e.g., /home/username).
+      - -s: Specifies the default shell (e.g., /bin/bash).
+      - -g: Sets the primary group.
+      - -u: Specifies a custom UID.
+      - Example: sudo useradd -m -s /bin/bash john (creates user john with a home directory and bash shell).
+      - Note: Does not set a password; use passwd afterward.
+
+  - adduser:
+    - Purpose: Interactive, user-friendly alternative to useradd, automatically sets up home directory, shell, and password.
+    - Usage: sudo adduser username.
+    - Example: sudo adduser jane (prompts for password and user details).
+    - Common in: Debian/Ubuntu.
+
+  - passwd:
+    - Purpose: Sets or changes a user’s password.
+    - Usage: sudo passwd username.
+    - Example: sudo passwd john (sets password for john).
+
+2. Modifying Users
+  - usermod:
+    - Purpose: Modifies user account properties.
+    - Usage: sudo usermod [options] username.
+    - Options:
+      - -aG: Adds user to secondary groups (e.g., sudo usermod -aG sudo jane adds jane to the sudo group).
+      - -s: Changes the default shell.
+      - -d: Changes the home directory.
+      - -l: Changes the username.
+    - Example: sudo usermod -aG developers john (adds john to the developers group).
+
+  - chsh:
+    - Purpose: Changes the user’s default shell.
+    - Usage: sudo chsh -s /bin/zsh username.
+    - Example: sudo chsh -s /bin/zsh jane (sets zsh as jane’s shell).
+
+3. Deleting Users
+  - userdel:
+    - Purpose: Deletes a user account.
+    - Usage: sudo userdel [options] username.
+    - Options:
+      - -r: Removes the user’s home directory and mail spool.
+      - Example: sudo userdel -r john (deletes john and their home directory).
+      - Note: Ensure the user is logged out before deletion.
+
+  - deluser:
+    - Purpose: User-friendly alternative to userdel, common in Debian/Ubuntu.
+    - Usage: sudo deluser --remove-home username.
+    - Example: sudo deluser --remove-home jane.
+
+4. Group Management
+  - groupadd:
+    - Purpose: Creates a new group.
+    - Usage: sudo groupadd groupname.
+    - Example: sudo groupadd developers.
+
+  - groupmod:
+    - Purpose: Modifies group properties (e.g., name or GID).
+    - Usage: sudo groupmod [options] groupname.
+    - Example: sudo groupmod -n devteam developers (renames developers to devteam).
+
+  - groupdel:
+    - Purpose: Deletes a group.
+    - Usage: sudo groupdel groupname.
+    - Example: sudo groupdel developers.
+    - Note: Cannot delete a group that is a user’s primary group.
+
+  - gpasswd:
+    - Purpose: Manages group membership and passwords.
+    - Usage: sudo gpasswd -a username groupname (adds user to group).
+    - Example: sudo gpasswd -a john developers.
+
+5. Viewing User and Group Information
+  - id:
+    - Purpose: Displays a user’s UID, GID, and group memberships.
+    - Usage: id [username].
+    - Example: id john (shows john’s UID and groups).
+
+  - whoami:
+    - Purpose: Shows the current user’s username.
+    - Usage: whoami.
+    - Example: whoami (outputs user).
+
+  - groups:
+    - Purpose: Lists groups the user belongs to.
+    - Usage: groups [username].
+    - Example: groups john.
+
+  - cat /etc/passwd:
+    - Purpose: Views all user accounts.
+    - Example: cat /etc/passwd | grep john (shows john’s entry).
+
+  - cat /etc/group:
+    - Purpose: Views all groups and their members.
+    - Example: cat /etc/group | grep developers.
+
+6. Permission Management
+  - chmod:
+    - Purpose: Changes file/directory permissions (read, write, execute).
+    - Usage: chmod mode file_or_directory.
+    - Example: chmod 750 /home/john/data (sets owner full access, group read/execute, others no access).
+    - Numeric Mode: 7 (rwx), 5 (r-x), 0 (no permissions).
+
+  - chown:
+    - Purpose: Changes file/directory ownership.
+    - Usage: chown user:group file_or_directory.
+    - Example: chown john:developers /home/john/project.
+
+  - sudo:
+    - Purpose: Runs commands with elevated privileges.
+    - Usage: sudo command.
+    - Example: sudo apt update (updates package lists as root).
