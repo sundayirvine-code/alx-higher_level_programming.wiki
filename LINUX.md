@@ -817,3 +817,189 @@ Each Linux distribution uses a specific package management system, with associat
 * Understand Distribution Model:
 * Fixed-release (e.g., Ubuntu, Debian): Stable, less frequent updates.
 * Rolling-release (e.g., Arch, openSUSE Tumbleweed): Frequent updates, potentially less stable.
+
+
+## FILE MANAGEMENT
+* File management in Linux refers to the processes of creating, organizing, modifying, moving, copying, deleting, and viewing files and directories within the filesystem. 
+* Linux, as a Unix-like operating system, treats everything as a file (e.g., regular files, directories, devices), and file management is a core skill for users and administrators of GNU/Linux distributions. 
+* File management is primarily performed using Command-Line Interface (CLI) commands in a shell (e.g., bash), though graphical file managers (e.g., Nautilus, Dolphin) are available in desktop environments.
+
+**Key Concepts in File Management**
+- Filesystem Hierarchy:
+  - Linux organizes files in a hierarchical tree structure starting from the root directory (/).
+  - Common directories:
+    - /home/username: User home directories for personal files.
+    - /etc: System configuration files.
+    - /var: Variable data (e.g., logs, temporary files).
+    - /tmp: Temporary files.
+    - /usr: User-installed software and libraries.
+  - Paths are specified as absolute (e.g., /home/user/file.txt) or relative (e.g., file.txt if in /home/user).
+
+- File Types:
+  - Regular Files: Text, images, binaries (e.g., document.txt, image.png).
+  - Directories: Containers for other files/directories.
+  - Symbolic Links: Shortcuts to other files/directories.
+  - Device Files: Represent hardware (e.g., /dev/sda for a disk).
+  - Pipes/Sockets: Used for inter-process communication.
+
+- Permissions:
+  - Each file/directory has permissions for owner, group, and others (read r, write w, execute x).
+  - Displayed via ls -l (e.g., -rwxr-xr-- means owner has full permissions, group and others have read/execute).
+  - Managed with chmod (permissions) and chown (ownership).
+
+- Paths:
+  - Absolute Path: Full path from root (e.g., /home/user/docs).
+  - Relative Path: Path relative to the current directory (e.g., docs if in /home/user).
+  - Special notations: . (current directory), .. (parent directory), ~ (home directory).
+
+
+**Core File Management Commands**
+* These CLI commands, typically run in a bash shell, are essential for file management. Most are part of the GNU Coreutils package and work across distributions (e.g., Ubuntu, Fedora, Arch Linux).
+
+- Navigating the Filesystem
+  - pwd (Print Working Directory):
+    - Purpose: Displays the current directory.
+    - Usage: pwd.
+    - Example: pwd (outputs /home/user).
+
+  - cd (Change Directory):
+    - Purpose: Moves to another directory.
+    - Usage: cd path.
+    - Examples:
+      - cd /etc (absolute path to /etc).
+      - cd documents (relative path to documents subdirectory).
+      - cd .. (moves up one directory).
+      - cd ~ (moves to home directory).
+  
+  - ls (List):
+    - Purpose: Lists files and directories.
+    - Usage: ls [options].
+    - Options:
+      - -l: Long format (shows permissions, owner, size).
+      - -a: Includes hidden files (starting with .).
+      - -h: Human-readable file sizes.
+    - Examples:
+      - ls -l (detailed list).
+      - ls -la (includes hidden files in long format).
+
+- Creating Files and Directories
+  - touch:
+    - Purpose: Creates empty files or updates file timestamps.
+    - Usage: touch file_name.
+    - Example: touch note.txt (creates note.txt).
+  
+  - mkdir (Make Directory):
+    - Purpose: Creates directories.
+    - Usage: mkdir [options] directory_name.
+    - Options:
+      - -p: Creates parent directories if needed.
+    - Examples:
+      - mkdir projects (creates projects directory).
+      - mkdir -p /home/user/docs/notes (creates nested directories).
+
+- Copying and Moving
+  - cp (Copy):
+    - Purpose: Copies files or directories.
+    - Usage: cp [options] source destination.
+    - Options:
+      - -r: Copies directories recursively.
+      - -v: Verbose output.
+    - Examples:
+      - cp file.txt backup/ (copies file.txt to backup directory).
+      - cp -r docs /tmp/docs (copies docs directory recursively).
+
+  - mv (Move):
+    - Purpose: Moves or renames files/directories.
+    - Usage: mv source destination.
+    - Examples:
+      - mv file.txt new_file.txt (renames file.txt).
+      - mv file.txt /tmp/ (moves file.txt to /tmp).
+
+- Deleting Files and Directories
+  - rm (Remove):
+    - Purpose: Deletes files or directories (use with caution).
+    - Usage: rm [options] file_or_directory.
+    - Options:
+      - -r: Deletes directories recursively.
+      - -f: Forces deletion without prompting.
+      - -v: Verbose output.
+    - Examples:
+      - rm file.txt (deletes file.txt).
+      - rm -rf folder (deletes folder and its contents).
+
+- Viewing and Editing Files
+  - cat (Concatenate):
+    - Purpose: Displays file contents or concatenates files.
+    - Usage: cat file_name.
+    - Example: cat /etc/hosts (displays hosts file).
+
+  - less:
+    - Purpose: Views large files page by page.
+    - Usage: less file_name (exit with q).
+    - Example: less /var/log/syslog.
+
+  - nano:
+    - Purpose: Simple CLI text editor.
+    - Usage: nano file_name (save: Ctrl+O, exit: Ctrl+X).
+    - Example: nano config.txt.
+
+  - vim:
+    - Purpose: Advanced CLI text editor.
+    - Usage: vim file_name (insert mode: i, save/exit: :wq, quit without saving: :q!).
+    - Example: vim script.sh.
+
+- Searching and Finding
+  - find:
+    - Purpose: Searches for files/directories based on criteria.
+    - Usage: find path [options].
+    - Options:
+      - -name: Matches file name (case-sensitive).
+      - -type: Specifies file type (e.g., f for file, d for directory).
+    - Examples:
+      - find /home -name "*.txt" (finds all .txt files in /home).
+      - find . -type d (finds directories in current path).
+
+  - locate:
+    - Purpose: Fast search using a database (requires updatedb).
+    - Usage: locate pattern.
+    - Example: locate config (finds files with “config” in their name).
+
+- Managing Permissions and Ownership
+  - chmod (Change Mode):
+    - Purpose: Changes file/directory permissions.
+    - Usage: chmod [mode] file_or_directory.
+    - Modes:
+      - Numeric: 755 (owner: rwx, group/others: r-x).
+      - Symbolic: u+rwx (adds read/write/execute for owner).
+    - Examples:
+      - chmod 644 file.txt (owner: rw, group/others: r).
+      - chmod +x script.sh (makes script.sh executable).
+
+  - chown (Change Owner):
+    - Purpose: Changes file/directory ownership.
+    - Usage: chown [user:group] file_or_directory.
+    - Options:
+      - -R: Applies recursively to directories.
+    - Examples:
+      - chown alice file.txt (sets alice as owner).
+      - chown -R alice:users /home/alice/docs (sets owner and group recursively).
+
+- Archiving and Compression
+  - tar (Tape Archive):
+    - Purpose: Archives multiple files into one and optionally compresses them.
+    - Usage: tar [options] archive_name files.
+    - Options:
+      - -c: Create archive.
+      - -x: Extract archive.
+      - -z: Use gzip compression.
+      - -f: Specify file name.
+    - Examples:
+      - tar -czf backup.tar.gz /home/user/docs (creates compressed archive).
+      - tar -xzf backup.tar.gz (extracts archive).
+
+  - zip / unzip:
+    - Purpose: Creates/extracts .zip archives.
+    - Usage: zip archive.zip files, unzip archive.zip.
+    - Examples:
+      - zip docs.zip *.txt (zips all .txt files).
+      - unzip docs.zip.
