@@ -1027,41 +1027,41 @@ Each Linux distribution uses a specific package management system, with associat
 **Common Globbing Patterns**
 Globbing uses special characters (wildcards) to define patterns. Below are the most common patterns in bash, the default shell in most Linux distributions:
 
-- * (Asterisk):
+- `*` (Asterisk):
   - Purpose: Matches zero or more characters in a filename (excluding hidden files starting with .).
   - Example: ls *.txt
     - Matches all files ending in .txt (e.g., note.txt, doc1.txt).
   - Example: ls dir*
     - Matches files or directories starting with dir (e.g., directory, dir1, dir2.txt).
 
-- ? (Question Mark):
+- `?` (Question Mark):
   - Purpose: Matches exactly one character.
   - Example: ls file?.txt
     - Matches file1.txt, fileA.txt, but not file.txt or file12.txt.
   - Example: ls log?.log
     - Matches log1.log, loga.log.
 
-- [ ] (Square Brackets):
+- `[ ]` (Square Brackets):
   - Purpose: Matches one character from a specified set or range.
   - Examples:
     - ls file[123].txt: Matches file1.txt, file2.txt, file3.txt.
     - ls file[a-c].txt: Matches filea.txt, fileb.txt, filec.txt.
     - ls file[!a].txt: Matches fileb.txt, file1.txt (excludes filea.txt).
 
-- { } (Curly Braces):
+- `{ }` (Curly Braces):
   - Purpose: Matches a comma-separated list of patterns (brace expansion, technically distinct but often used with globbing).
   - Example: ls {file1,file2}.txt
     - Matches file1.txt and file2.txt.
   - Example: ls {doc,log}*.txt
     - Matches files starting with doc or log and ending in .txt (e.g., doc1.txt, log2.txt).
 
-- ** (Double Asterisk):
+- `**` (Double Asterisk):
   - Purpose: Matches files recursively across subdirectories (requires bash with globstar enabled or zsh).
   - Usage: Enable in bash with shopt -s globstar.
   - Example: ls **/*.txt
     - Matches all .txt files in the current directory and all subdirectories.
 
-- . (Hidden Files):
+- `.` (Hidden Files):
   - Hidden files (starting with .) are not matched by * unless explicitly included.
   - Example: ls .*
     - Matches hidden files like .bashrc, .config.
