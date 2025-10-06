@@ -1171,3 +1171,209 @@ for file in *.txt; do mv "$file" "${file%.txt}.bak"; done
 
 
       - Other Editors: vi (minimal Vim), gedit (GUI for GNOME), kate (GUI for KDE).
+
+
+# 🔄 Redirection (Managing Data Streams) in Linux
+
+**Redirection** allows you to change the **default flow of data** for a process.  
+Normally:
+
+- **Standard Input (stdin)** → comes from your **keyboard**  
+- **Standard Output (stdout)** → goes to your **screen (terminal)**  
+- **Standard Error (stderr)** → also goes to your **screen**
+
+With **redirection**, you can reroute these data streams to or from **files**, **devices**, or **other commands**.
+
+---
+
+## ⚙️ The Three Standard Streams
+
+| Stream Name | File Descriptor | Default Device | Purpose |
+|--------------|----------------|----------------|----------|
+| **stdin** | `0` | Keyboard | Input to a program |
+| **stdout** | `1` | Terminal | Normal output |
+| **stderr** | `2` | Terminal | Error messages |
+
+---
+
+## 🔄 Basic Redirection Operators
+
+### 1. **Output Redirection**
+
+Send output **to a file** instead of the screen.
+
+```bash
+command > file.txt
+```
+
+- Creates or overwrites `file.txt` with the output.  
+- Example:
+  ```bash
+  ls > list.txt
+  ```
+  Saves the directory listing into `list.txt`.
+
+---
+
+### 2. **Append Output**
+
+Append output **to the end of a file** instead of overwriting it.
+
+```bash
+command >> file.txt
+```
+
+- Example:
+  ```bash
+  echo "New entry" >> log.txt
+  ```
+
+---
+
+### 3. **Input Redirection**
+
+Use a **file as input** to a command instead of the keyboard.
+
+```bash
+command < input.txt
+```
+
+- Example:
+  ```bash
+  sort < unsorted.txt
+  ```
+
+---
+
+### 4. **Redirect stderr (Errors)**
+
+Send **error messages** to a file.
+
+```bash
+command 2> errors.txt
+```
+
+- Example:
+  ```bash
+  ls /fakepath 2> error.log
+  ```
+
+---
+
+### 5. **Redirect stdout and stderr together**
+
+Send **both normal output and errors** to the same file.
+
+```bash
+command > all.log 2>&1
+```
+
+or shorthand:
+
+```bash
+command &> all.log
+```
+
+- Example:
+  ```bash
+  find / -name "*.conf" > results.log 2>&1
+  ```
+
+---
+
+### 6. **Suppress Output (Discard It)**
+
+Redirect output to **`/dev/null`**, a special device that discards data.
+
+```bash
+command > /dev/null 2>&1
+```
+
+- Commonly used to run commands quietly.
+
+---
+
+## 🔗 Combining Redirection with Pipes
+
+### **Pipes (`|`)**
+
+A **pipe** connects the output of one command to the input of another.
+
+```bash
+command1 | command2
+```
+
+- Example:
+  ```bash
+  ps aux | grep firefox
+  ```
+  Sends the list of running processes into `grep` to filter results.
+
+You can chain multiple pipes:
+
+```bash
+cat /etc/passwd | grep bash | sort
+```
+
+---
+
+## 📘 Advanced Redirection Examples
+
+### 1. Separate stdout and stderr
+
+```bash
+command > output.txt 2> error.txt
+```
+
+### 2. Swap stdout and stderr
+
+```bash
+command 3>&1 1>&2 2>&3
+```
+
+*(Advanced shell scripting use case)*
+
+### 3. Here Documents (Multiline Input)
+
+Feed **inline text** as input to a command.
+
+```bash
+cat <<EOF
+This is a
+multiline text input
+EOF
+```
+
+---
+
+## 🧩 Practical Use Cases
+
+| Task | Command |
+|------|----------|
+| Save output of `ls` | `ls > files.txt` |
+| Append date to log | `date >> log.txt` |
+| Suppress all output | `command > /dev/null 2>&1` |
+| Capture errors only | `command 2> errors.log` |
+| Combine outputs | `command > all.log 2>&1` |
+| Chain commands | `cat file.txt \| grep keyword \| sort` |
+
+---
+
+## 🔐 Summary
+
+| Symbol | Meaning |
+|---------|----------|
+| `>` | Redirect stdout (overwrite) |
+| `>>` | Redirect stdout (append) |
+| `<` | Redirect stdin |
+| `2>` | Redirect stderr |
+| `&>` | Redirect stdout and stderr together |
+| `|` | Pipe output to another command |
+| `/dev/null` | Discard output |
+
+---
+
+## 🧭 In Short
+
+> **Redirection in Linux = Controlling where data flows**  
+> (From → Keyboard, To → Screen, or vice versa → Files, Programs, Devices)
