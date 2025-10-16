@@ -1482,3 +1482,117 @@ uniq -u file.txt  # Show unique lines only
 uniq -d file.txt  # Show duplicate lines only
 ```
 
+# ⚙️ Shell Command Pipelines and Chaining Examples
+
+## 🧩 Example: Simple Pipeline
+
+~~~bash
+cat data.txt | grep "error" | sort | uniq -c | sort -nr
+~~~
+
+**Explanation:**
+1. `cat data.txt` — Reads the contents of the file.  
+2. `grep "error"` — Filters lines containing “error”.  
+3. `sort` — Sorts the filtered lines.  
+4. `uniq -c` — Counts unique occurrences.  
+5. `sort -nr` — Sorts numerically in reverse order.
+
+---
+
+## 🪄 Examples of Command Chaining
+
+### 1️⃣ Sequential Execution with `;`
+Commands run **one after another**, regardless of success or failure.
+
+~~~bash
+echo "Starting process"; ls; echo "Process complete"
+~~~
+
+### 2️⃣ Conditional Execution with `&&` and `||`
+- `&&` runs the next command **only if the previous succeeds**.  
+- `||` runs the next command **only if the previous fails**.
+
+~~~bash
+mkdir reports && echo "Directory created successfully" || echo "Failed to create directory"
+~~~
+
+---
+
+## 📊 Data Processing Example: CSV File Handling
+
+Given a CSV file named **`sales.csv`**:
+
+~~~text
+Region,Product,Sales
+East,Phone,150
+West,Laptop,200
+East,Laptop,100
+West,Phone,250
+~~~
+
+**Extract and summarize sales by product:**
+
+~~~bash
+cat sales.csv | tail -n +2 | cut -d',' -f2,3 | sort | \
+awk -F',' '{arr[$1]+=$2} END {for (i in arr) print i, arr[i]}' | sort -k2 -nr
+~~~
+
+**Output:**
+~~~text
+Phone 400
+Laptop 300
+~~~
+
+---
+
+## 🧩 Combining `|`, `&&`, and `||` for Smart Pipelines
+
+~~~bash
+cat data.txt | grep "SUCCESS" > success.log && echo "Success log updated" || echo "No successful entries found"
+~~~
+
+- Saves matching lines to `success.log`.  
+- Prints a success message if matches are found, otherwise prints an error message.
+
+---
+
+## 🔁 Example: Log File Analysis
+
+Find the **top 5 most frequent errors** in system logs:
+
+~~~bash
+grep "ERROR" /var/log/syslog | cut -d' ' -f5- | sort | uniq -c | sort -nr | head -5
+~~~
+
+---
+
+## 🔧 Example: Cleaning and Transforming Data
+
+Convert raw text data to uppercase, normalize spacing, and remove empty lines:
+
+~~~bash
+cat raw_data.txt | tr -d '\r' | sed 's/[[:space:]]\+/ /g' | grep -v '^$' | awk '{print toupper($0)}' > clean_data.txt
+~~~
+
+---
+
+## 🧱 Example: Background Processing with `&` and Chaining
+
+Run multiple sorting jobs in parallel and wait for all to finish:
+
+~~~bash
+cat bigdata1.csv | sort > sorted1.csv & 
+cat bigdata2.csv | sort > sorted2.csv &
+wait && echo "All sorting complete"
+~~~
+
+---
+
+## 🧮 Example: Conditional Data Export
+
+Compress a file only if it exists:
+
+~~~bash
+[ -f analysis.txt ] && cat analysis.txt | gzip > analysis.gz || echo "File not found!"
+~~~
+
