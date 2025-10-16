@@ -1377,3 +1377,6 @@ EOF
 
 > **Redirection in Linux = Controlling where data flows**  
 > (From → Keyboard, To → Screen, or vice versa → Files, Programs, Devices)
+
+# 🧩 Data Processing Through Command Chaining in Linux
+
