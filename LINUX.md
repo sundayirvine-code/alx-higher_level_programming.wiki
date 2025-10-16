@@ -1379,4 +1379,106 @@ EOF
 > (From → Keyboard, To → Screen, or vice versa → Files, Programs, Devices)
 
 # 🧩 Data Processing Through Command Chaining in Linux
+Command chaining in Linux is a powerful technique that allows multiple commands to be executed sequentially, with the output of one command serving as the input to another. This approach enables elegant, efficient data processing pipelines that can transform raw data into actionable insights without intermediate files or complex scripting.  
+
+The Unix philosophy emphasizes building small, focused tools that do one thing well and can be combined to solve complex problems. Command chaining is the practical embodiment of this philosophy, enabling developers and system administrators to create sophisticated data processing workflows from simple, reusable components.  
+
+By chaining commands, users can:
+- Execute complex workflows efficiently.
+- Pass data between commands.
+- Control execution flow based on success or failure.
+- Create powerful one-liners for data manipulation.
+
+---
+## Core Concepts of Command Chaining
+### The Pipe Operator (|)
+The pipe operator takes the standard output (stdout) of one command and passes it as the standard input (stdin) to another command. 
+
+```bash
+command1 | command2 | command3
+```
+
+### Sequential Execution Operators
+- Semicolon (;) – Executes commands sequentially regardless of success or failure
+  ```bash
+   command1 ; command2 ; command3
+  ```
+- Logical AND (&&) – Executes the next command only if the previous succeeds
+  ```bash
+  command1 && command2 && command3
+  ```
+- Logical OR (||) – Executes the next command only if the previous fails
+  ``bash
+  command1 || command2 || command3
+  ``
+
+### Command Grouping with parentheses ()
+```bash
+(command1 ; command2) | command3
+```  
+
+🧰 **Summary Table**
+
+| Operator | Description | Example |
+|-----------|--------------|----------|
+| `;`  | Executes commands sequentially, regardless of success or failure. | `cmd1; cmd2` |
+| `&&` | Executes the next command only if the previous succeeds. | `cmd1 && cmd2` |
+| `\|\|` | Executes the next command only if the previous fails. | `cmd1 \|\| cmd2` |
+| `\|`  | Pipes output of one command as input to another. | `cmd1 \| cmd2` |
+| `\|&` | Pipes both stdout and stderr to next command. | `cmd1 \|& cmd2` |
+| `&`  | Runs a command in the background. | `cmd1 &` |
+
+
+---
+
+## 🧩 Fundamental Data Processing Filters
+
+### 🔍 `grep` – Pattern Matching
+Used to search for text patterns within files or command outputs.
+
+```bash
+cat access.log | grep "ERROR"
+grep -in "warning" system.log
+grep -v "DEBUG" application.log
+```
+
+### ✂️ sed – Stream Editor
+Used for find-and-replace, deleting, or selecting specific lines in text streams.
+
+```bash
+sed 's/old/new/' file.txt        # Replace first occurrence per line
+sed 's/old/new/g' file.txt      # Replace all occurrences per line
+sed '/^#/d' config.txt          # Delete lines starting with '#'
+sed -n '10,20p' data.txt        # Print lines 10 to 20
+```
+
+### 🧮 awk – Text Processing Language
+Used for structured text manipulation, field extraction, and computations.
+
+```bash
+awk '{print $1, $3}' data.txt                 # Print 1st and 3rd fields
+awk '$2 > 100 {print $1, $2}' records.txt     # Conditional printing
+awk '{sum += $1} END {print sum}' numbers.txt # Sum all values in column 1
+awk '$3 ~ /error/ {print}' logs.txt           # Match pattern in 3rd field
+```
+
+### 🔢 sort – Ordering Data
+Used to arrange lines in ascending, descending, or key-based order.
+
+```bash
+sort -n numbers.txt      # Numeric sort
+sort -r file.txt         # Reverse sort
+sort -k2 -n data.txt     # Sort by 2nd column numerically
+sort -u file.txt         # Unique sort (remove duplicates)
+```
+
+### 🚫 uniq – Removing Duplicates
+Filters out or counts duplicate lines (often used after sort).
+
+```bash
+uniq file.txt     # Remove consecutive duplicates
+uniq -c file.txt  # Count occurrences
+uniq -u file.txt  # Show unique lines only
+uniq -d file.txt  # Show duplicate lines only
+```
 
