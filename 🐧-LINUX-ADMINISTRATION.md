@@ -267,7 +267,7 @@ It enhances:
 - **QEMU**
 - **Docker / Podman** (for containers)
 
-
+---
 ## 🐚 The Shell
 
 The **Shell** is a program that provides a text-based interface for users to communicate with the **Linux kernel** and run programs. It interprets user input, executes commands, and displays output.  
@@ -403,30 +403,6 @@ Used to monitor processes and resource usage.
   ~~~bash
   free -h
   ~~~
-
----
-
-### 📦 Package Management
-Used to install, update, and remove software.
-
-#### 🐧 Debian/Ubuntu (`apt`)
-~~~bash
-sudo apt update
-sudo apt upgrade
-sudo apt install package_name
-~~~
-
-#### 🦋 Fedora (`dnf`)
-~~~bash
-sudo dnf install vim
-sudo dnf update
-~~~
-
-#### 🧱 Arch Linux (`pacman`)
-~~~bash
-sudo pacman -S package_name
-sudo pacman -Syu
-~~~
 
 ---
 
@@ -619,483 +595,323 @@ chown john:developers /home/john/project
 ---
 
 
-## Package Management in Linux
-* Package management in Linux refers to the process of installing, updating, configuring, and removing software packages on a Linux system. 
-* A package is a collection of files (binaries, libraries, configuration files, and documentation) bundled together to install and manage software efficiently. 
-* Package management is a cornerstone of GNU/Linux distributions, enabling users to maintain software with ease using package managers—tools that automate software handling.
-
-**Key Concepts in Package Management**
-- Packages:
-  - A package is a precompiled or source-based bundle of software, including executables, libraries, and metadata.
-  - Formats vary by distribution:
-    - Debian-based: .deb files (e.g., Ubuntu, Debian).
-    - Red Hat-based: .rpm files (e.g., Fedora, CentOS Stream, Rocky Linux).
-    - Arch-based: Tarballs (e.g., .tar.zst for Arch Linux).
-  - Packages include dependencies (other required packages) and metadata (version, description).
-
-- Package Managers:
-  - Tools that handle package installation, updates, and removal, resolving dependencies automatically.
-  - Operate at two levels:
-    - Low-level: Manage individual package files (e.g., dpkg for .deb, rpm for .rpm).
-    - High-level: Interface with repositories to download and manage packages (e.g., apt, dnf, pacman).
-
-- Repositories:
-  - Online or local servers hosting packages for a distribution.
-  - Types: main (core packages), universe/multiverse (community/proprietary in Ubuntu), security (updates), or third-party (e.g., PPAs in Ubuntu).
-  - Configured in files like /etc/apt/sources.list (Debian/Ubuntu) or /etc/yum.repos.d/ (Fedora).
-
-- Dependencies:
-  - Software required for a package to function (e.g., a web server may depend on a library like libssl).
-  - Package managers automatically resolve and install dependencies.
-
-- Package Management Goals:
-  - Install software reliably and consistently.
-  - Keep the system updated with security patches and new versions.
-  - Remove unnecessary software cleanly.
-  - Manage dependencies to avoid conflicts.  
-
-
-**Major Package Management Systems**
-Each Linux distribution uses a specific package management system, with associated tools and commands. Below are the most common systems, their tools, and key commands.
-
-- Debian-Based Systems (Ubuntu, Debian, Linux Mint)
-  - Package Format: .deb
-  - Low-Level Tool: dpkg (manages individual .deb files)
-  - High-Level Tool: apt (Advanced Package Tool, interfaces with repositories)
-  - Key Commands:
-    - Update package lists: sudo apt update
-      - Synchronizes the local package index with repository metadata.
-      - Example: sudo apt update (fetches latest package information).
-
-    - Upgrade installed packages: sudo apt upgrade or sudo apt full-upgrade or sudo apt dist-upgrade
-      - Updates all installed packages to their latest versions.
-      - Example: sudo apt upgrade -y (auto-confirms updates).
-
-    - Install a package: sudo apt install package_name
-      - Installs a package and its dependencies.
-      - Example: sudo apt install nginx (installs the Nginx web server).
-
-    - Remove a package: sudo apt remove package_name
-      - Removes a package but keeps configuration files.
-      - Example: sudo apt remove nginx.
-
-    - Purge a package: sudo apt purge package_name
-      - Removes a package and its configuration files.
-      - Example: sudo apt purge nginx.
-
-    - Clean unused packages: sudo apt autoremove
-      - Removes unneeded dependencies.
-      - Example: sudo apt autoremove.
-
-    - Search for packages: apt search keyword
-      - Finds packages matching a keyword.
-      - Example: apt search text-editor.
-    
-    - Show package info: apt show package_name
-      - Displays details like version and dependencies.
-      - Example: apt show vim.
-
-    - Manage local .deb files: sudo dpkg -i package.deb
-      - Installs a .deb file.
-      - Example: sudo dpkg -i code_1.85.0_amd64.deb.
-
-  - Configuration: Repositories are defined in /etc/apt/sources.list or /etc/apt/sources.list.d/.
-  - Additional Tool: apt-get (older, more verbose alternative to apt).
-
-- Red Hat-Based Systems (Fedora, CentOS Stream, Rocky Linux)
-  - Package Format: .rpm (Red Hat Package Manager)
-  - Low-Level Tool: rpm (manages individual .rpm files)
-  - High-Level Tool: dnf (Dandified YUM, successor to yum)
-
-  - Key Commands:
-    - Update package lists and upgrade: sudo dnf update
-      - Updates package lists and upgrades packages.
-      - Example: sudo dnf update --refresh (forces repository refresh).
-
-    - Install a package: sudo dnf install package_name
-      - Example: sudo dnf install httpd (installs Apache web server).
-
-    - Remove a package: sudo dnf remove package_name
-      - Example: sudo dnf remove httpd.
-
-    - Clean unused packages: sudo dnf autoremove
-      - Removes unneeded dependencies.
-
-    - Search for packages: dnf search keyword
-      - Example: dnf search python3.
-
-    - Show package info: dnf info package_name
-      - Example: dnf info vim.
-
-    - Manage local .rpm files: sudo rpm -i package.rpm
-      - Installs an .rpm file.
-      - Example: sudo rpm -i code-1.85.0.rpm.
-
-  - Configuration: Repositories are defined in /etc/yum.repos.d/.
-  - Note: yum is still supported in some Red Hat-based systems but is largely replaced by dnf.
-
-- Arch-Based Systems (Arch Linux, Manjaro)
-  - Package Format: Tarballs (e.g., .tar.zst)
-  - High-Level Tool: pacman (Package Manager)
-
-  - Key Commands:
-    - Update system: sudo pacman -Syu
-      - Updates package lists and upgrades all packages (rolling release model).
-      - Example: sudo pacman -Syu.
-
-    - Install a package: sudo pacman -S package_name
-      - Example: sudo pacman -S nginx.
-
-    - Remove a package: sudo pacman -R package_name
-      - Removes a package, keeping dependencies.
-      - Example: sudo pacman -R nginx.
-
-    - Remove with dependencies: sudo pacman -Rns package_name
-      - Removes a package and unneeded dependencies.
-      - Example: sudo pacman -Rns nginx.
-
-    - Search for packages: pacman -Ss keyword
-      - Example: pacman -Ss editor.
-      - Show package info: pacman -Si package_name
-      - Example: pacman -Si vim.
-
-  - Arch User Repository (AUR):
-  - Community-driven repository with additional packages.
-  - Managed with helpers like yay or paru (e.g., yay -S package_name).
-  - Configuration: Repositories are defined in /etc/pacman.conf.
-
-- Other Systems
-  - openSUSE: Uses zypper (high-level) and .rpm packages.
-    - Example: sudo zypper install package_name.
-
-  - Gentoo: Uses emerge and Portage to compile packages from source.
-    - Example: sudo emerge package_name.
-
-  - Alpine Linux: Uses apk for lightweight package management.
-    - Example: sudo apk add package_name.
-
-
-**Best Practices for Package Management**
-* Regular Updates: Run sudo apt update && sudo apt upgrade (or equivalent) regularly to apply security patches and updates.
-* Use Official Repositories: Prefer official repositories over third-party ones to ensure stability and security.
-* Clean Up: Use apt autoremove or dnf autoremove to remove unneeded dependencies and free disk space.
-* Backup Configurations: Before major updates, back up configuration files (e.g., /etc/nginx/nginx.conf).
-* Check Dependencies: Use apt show or dnf info to verify dependencies before installing complex software.
-* Use Trusted Sources: For third-party repositories (e.g., PPAs, AUR), verify their reliability to avoid malicious packages.
-* Automate Updates: Use tools like unattended-upgrades (Ubuntu) or dnf-automatic (Fedora) for automatic security updates.
-* Understand Distribution Model:
-* Fixed-release (e.g., Ubuntu, Debian): Stable, less frequent updates.
-* Rolling-release (e.g., Arch, openSUSE Tumbleweed): Frequent updates, potentially less stable.
-
-
-## FILE MANAGEMENT
-* File management in Linux refers to the processes of creating, organizing, modifying, moving, copying, deleting, and viewing files and directories within the filesystem. 
-* Linux, as a Unix-like operating system, treats everything as a file (e.g., regular files, directories, devices), and file management is a core skill for users and administrators of GNU/Linux distributions. 
-* File management is primarily performed using Command-Line Interface (CLI) commands in a shell (e.g., bash), though graphical file managers (e.g., Nautilus, Dolphin) are available in desktop environments.
-
-**Key Concepts in File Management**
-- Filesystem Hierarchy:
-  - Linux organizes files in a hierarchical tree structure starting from the root directory (/).
-  - Common directories:
-    - /home/username: User home directories for personal files.
-    - /etc: System configuration files.
-    - /var: Variable data (e.g., logs, temporary files).
-    - /tmp: Temporary files.
-    - /usr: User-installed software and libraries.
-  - Paths are specified as absolute (e.g., /home/user/file.txt) or relative (e.g., file.txt if in /home/user).
-
-- File Types:
-  - Regular Files: Text, images, binaries (e.g., document.txt, image.png).
-  - Directories: Containers for other files/directories.
-  - Symbolic Links: Shortcuts to other files/directories.
-  - Device Files: Represent hardware (e.g., /dev/sda for a disk).
-  - Pipes/Sockets: Used for inter-process communication.
-
-- Permissions:
-  - Each file/directory has permissions for owner, group, and others (read r, write w, execute x).
-  - Displayed via ls -l (e.g., -rwxr-xr-- means owner has full permissions, group and others have read/execute).
-  - Managed with chmod (permissions) and chown (ownership).
-
-- Paths:
-  - Absolute Path: Full path from root (e.g., /home/user/docs).
-  - Relative Path: Path relative to the current directory (e.g., docs if in /home/user).
-  - Special notations: . (current directory), .. (parent directory), ~ (home directory).
-
-
-**Core File Management Commands**
-* These CLI commands, typically run in a bash shell, are essential for file management. Most are part of the GNU Coreutils package and work across distributions (e.g., Ubuntu, Fedora, Arch Linux).
-
-- Navigating the Filesystem
-  - pwd (Print Working Directory):
-    - Purpose: Displays the current directory.
-    - Usage: pwd.
-    - Example: pwd (outputs /home/user).
-
-  - cd (Change Directory):
-    - Purpose: Moves to another directory.
-    - Usage: cd path.
-    - Examples:
-      - cd /etc (absolute path to /etc).
-      - cd documents (relative path to documents subdirectory).
-      - cd .. (moves up one directory).
-      - cd ~ (moves to home directory).
-  
-  - ls (List):
-    - Purpose: Lists files and directories.
-    - Usage: ls [options].
-    - Options:
-      - -l: Long format (shows permissions, owner, size).
-      - -a: Includes hidden files (starting with .).
-      - -h: Human-readable file sizes.
-    - Examples:
-      - ls -l (detailed list).
-      - ls -la (includes hidden files in long format).
-
-- Creating Files and Directories
-  - touch:
-    - Purpose: Creates empty files or updates file timestamps.
-    - Usage: touch file_name.
-    - Example: touch note.txt (creates note.txt).
-  
-  - mkdir (Make Directory):
-    - Purpose: Creates directories.
-    - Usage: mkdir [options] directory_name.
-    - Options:
-      - -p: Creates parent directories if needed.
-    - Examples:
-      - mkdir projects (creates projects directory).
-      - mkdir -p /home/user/docs/notes (creates nested directories).
-
-- Copying and Moving
-  - cp (Copy):
-    - Purpose: Copies files or directories.
-    - Usage: cp [options] source destination.
-    - Options:
-      - -r: Copies directories recursively.
-      - -v: Verbose output.
-    - Examples:
-      - cp file.txt backup/ (copies file.txt to backup directory).
-      - cp -r docs /tmp/docs (copies docs directory recursively).
-
-  - mv (Move):
-    - Purpose: Moves or renames files/directories.
-    - Usage: mv source destination.
-    - Examples:
-      - mv file.txt new_file.txt (renames file.txt).
-      - mv file.txt /tmp/ (moves file.txt to /tmp).
-
-- Deleting Files and Directories
-  - rm (Remove):
-    - Purpose: Deletes files or directories (use with caution).
-    - Usage: rm [options] file_or_directory.
-    - Options:
-      - -r: Deletes directories recursively.
-      - -f: Forces deletion without prompting.
-      - -v: Verbose output.
-    - Examples:
-      - rm file.txt (deletes file.txt).
-      - rm -rf folder (deletes folder and its contents).
-
-- Viewing and Editing Files
-  - cat (Concatenate):
-    - Purpose: Displays file contents or concatenates files.
-    - Usage: cat file_name.
-    - Example: cat /etc/hosts (displays hosts file).
-
-  - less:
-    - Purpose: Views large files page by page.
-    - Usage: less file_name (exit with q).
-    - Example: less /var/log/syslog.
-
-  - nano:
-    - Purpose: Simple CLI text editor.
-    - Usage: nano file_name (save: Ctrl+O, exit: Ctrl+X).
-    - Example: nano config.txt.
-
-  - vim:
-    - Purpose: Advanced CLI text editor.
-    - Usage: vim file_name (insert mode: i, save/exit: :wq, quit without saving: :q!).
-    - Example: vim script.sh.
-
-- Searching and Finding
-  - find:
-    - Purpose: Searches for files/directories based on criteria.
-    - Usage: find path [options].
-    - Options:
-      - -name: Matches file name (case-sensitive).
-      - -type: Specifies file type (e.g., f for file, d for directory).
-    - Examples:
-      - find /home -name "*.txt" (finds all .txt files in /home).
-      - find . -type d (finds directories in current path).
-
-  - locate:
-    - Purpose: Fast search using a database (requires updatedb).
-    - Usage: locate pattern.
-    - Example: locate config (finds files with “config” in their name).
-
-- Managing Permissions and Ownership
-  - chmod (Change Mode):
-    - Purpose: Changes file/directory permissions.
-    - Usage: chmod [mode] file_or_directory.
-    - Modes:
-      - Numeric: 755 (owner: rwx, group/others: r-x).
-      - Symbolic: u+rwx (adds read/write/execute for owner).
-    - Examples:
-      - chmod 644 file.txt (owner: rw, group/others: r).
-      - chmod +x script.sh (makes script.sh executable).
-
-  - chown (Change Owner):
-    - Purpose: Changes file/directory ownership.
-    - Usage: chown [user:group] file_or_directory.
-    - Options:
-      - -R: Applies recursively to directories.
-    - Examples:
-      - chown alice file.txt (sets alice as owner).
-      - chown -R alice:users /home/alice/docs (sets owner and group recursively).
-
-- Archiving and Compression
-  - tar (Tape Archive):
-    - Purpose: Archives multiple files into one and optionally compresses them.
-    - Usage: tar [options] archive_name files.
-    - Options:
-      - -c: Create archive.
-      - -x: Extract archive.
-      - -z: Use gzip compression.
-      - -f: Specify file name.
-    - Examples:
-      - tar -czf backup.tar.gz /home/user/docs (creates compressed archive).
-      - tar -xzf backup.tar.gz (extracts archive).
-
-  - zip / unzip:
-    - Purpose: Creates/extracts .zip archives.
-    - Usage: zip archive.zip files, unzip archive.zip.
-    - Examples:
-      - zip docs.zip *.txt (zips all .txt files).
-      - unzip docs.zip.
-
-
-## FILENAME EXPANSION (GLOBBING)
-* Filename expansion, commonly known as globbing, is a feature of the Linux shell (e.g., bash, zsh) that allows users to specify patterns to match multiple files or directories in the filesystem. 
-* Globbing simplifies file management tasks by enabling users to work with groups of files without listing each one explicitly.
-* Globbing is the process by which the shell expands a pattern (a string containing special characters) into a list of matching file or directory names before executing a command. 
-* The term "globbing" comes from "global," referring to the ability to match multiple files globally. 
-* Unlike regular expressions (used in tools like grep or sed), globbing is specific to the shell and designed for filename matching.
-
-
-**How It Works:**
-* The shell interprets the pattern, matches it against files in the specified directory, and replaces the pattern with the list of matching filenames.
-* Example: ls *.txt expands to ls file1.txt file2.txt file3.txt if those are the .txt files in the current directory.
-* Globbing is handled by the shell (e.g., bash, zsh) before the command is executed.
-
-**Key Characteristics:**
-* Performed by the shell, not the command itself.
-* Case-sensitive by default in most shells (e.g., *.txt won’t match *.TXT).
-* Works with both absolute and relative paths (e.g., /home/user/*.txt or ./docs/*.txt).
-
-
-**Common Globbing Patterns**
-Globbing uses special characters (wildcards) to define patterns. Below are the most common patterns in bash, the default shell in most Linux distributions:
-
-- `*` (Asterisk):
-  - Purpose: Matches zero or more characters in a filename (excluding hidden files starting with .).
-  - Example: ls *.txt
-    - Matches all files ending in .txt (e.g., note.txt, doc1.txt).
-  - Example: ls dir*
-    - Matches files or directories starting with dir (e.g., directory, dir1, dir2.txt).
-
-- `?` (Question Mark):
-  - Purpose: Matches exactly one character.
-  - Example: ls file?.txt
-    - Matches file1.txt, fileA.txt, but not file.txt or file12.txt.
-  - Example: ls log?.log
-    - Matches log1.log, loga.log.
-
-- `[ ]` (Square Brackets):
-  - Purpose: Matches one character from a specified set or range.
-  - Examples:
-    - ls file[123].txt: Matches file1.txt, file2.txt, file3.txt.
-    - ls file[a-c].txt: Matches filea.txt, fileb.txt, filec.txt.
-    - ls file[!a].txt: Matches fileb.txt, file1.txt (excludes filea.txt).
-
-- `{ }` (Curly Braces):
-  - Purpose: Matches a comma-separated list of patterns (brace expansion, technically distinct but often used with globbing).
-  - Example: ls {file1,file2}.txt
-    - Matches file1.txt and file2.txt.
-  - Example: ls {doc,log}*.txt
-    - Matches files starting with doc or log and ending in .txt (e.g., doc1.txt, log2.txt).
-
-- `**` (Double Asterisk):
-  - Purpose: Matches files recursively across subdirectories (requires bash with globstar enabled or zsh).
-  - Usage: Enable in bash with shopt -s globstar.
-  - Example: ls **/*.txt
-    - Matches all .txt files in the current directory and all subdirectories.
-
-- `.` (Hidden Files):
-  - Hidden files (starting with .) are not matched by * unless explicitly included.
-  - Example: ls .*
-    - Matches hidden files like .bashrc, .config.
-
-
-**Globbing in Different Shells**
-- Bash:
-  - Default in most Linux distributions (e.g., Ubuntu, Fedora).
-  - Supports *, ?, [ ], and ** (with globstar enabled).
-  - Case-sensitive by default; enable case-insensitive globbing with shopt -s nocaseglob.
-  - Example: ls [A-Z]*.txt matches File.txt if nocaseglob is enabled.
-
-- Zsh:
-  - More powerful globbing with additional qualifiers (e.g., match by file type or size).
-  - Supports ** natively without configuration.
-  - Example: ls **/*.txt (recursive without enabling globstar).
-  - Offers extended globbing with setopt extended_glob (e.g., ls ^file*.txt excludes matches).
-
-- Fish:
-  - Simplifies globbing with user-friendly syntax.
-  - Supports *, ?, **, but not [ ] in the same way as bash.
-  - Example: ls *.txt works similarly, but ** is recursive by default.
-
-
-**Best Practices for Globbing**
-- Test Patterns: Use echo to preview matches before running destructive commands.
-  - Example: echo *.txt shows files that would be affected.
-
-- Quote Patterns: Use quotes to prevent unintended expansion or errors with empty matches.
-  - Example: rm "*.bak" ensures safe handling if no .bak files exist.
-
-- Avoid Overly Broad Patterns: Be specific to prevent accidental matches (e.g., use doc*.txt instead of *.txt).
-
-- Use find for Complex Searches: For advanced filtering (e.g., by size or date), combine globbing with find.
-  - Example: find . -name "*.log" -type f.
-
-- Enable Shell Options: In bash, enable globstar for recursive matching (shopt -s globstar).
-- Case Sensitivity: Be aware of case sensitivity; use nocaseglob in bash or zsh for case-insensitive matches.
-- Escape Special Characters: Use \ or quotes to prevent globbing when needed.
-  - Example: touch *.txt creates a file named *.txt (literal), not a globbed match.
-
-- Combine with Commands: Use globbing with for loops in scripts for batch processing.
-
-```bash
-for file in *.txt; do mv "$file" "backup/$file"; done
-```  
-
-**Practical Applications in File Management**
-```bash
-#Batch File Operations:
-cp *.png images/
-
-#Cleaning Up Temporary Files
-rm temp[0-9]*.log
-
-#Listing Specific Files:
-ls {doc,report}*.pdf
-
-#Recursive File Processing
-shopt -s globstar
-cat **/*.conf > all_configs.txt
-
-# Rename all .txt files to .bak
-for file in *.txt; do mv "$file" "${file%.txt}.bak"; done
-```
+# 📦 Package Management in Linux
+
+## 🧰 Overview
+Package management is the process of **installing**, **updating**, **configuring**, and **removing software packages** in Linux.  
+Different Linux distributions use different **package managers** to handle software packages and dependencies.
+
+## ⚙️ Repositories
+Package managers use **repositories** (remote servers) that store collections of packages.  
+These repositories can be official or third-party.
+
+---
+
+## 🧩 Package Management Tools by Distribution
+
+| Distribution | Package Manager | Command Examples |
+|---------------|-----------------|------------------|
+| Ubuntu / Debian | `apt`, `dpkg` | `apt install`, `apt update`, `dpkg -i` |
+| CentOS / RHEL / Fedora | `yum`, `dnf`, `rpm` | `yum install`, `dnf update`, `rpm -ivh` |
+| Arch Linux | `pacman` | `pacman -S package` |
+| openSUSE | `zypper` | `zypper install package` |
+
+---
+
+## 🧮 Basic Package Management Commands
+
+### 🟢 Install a Package
+~~~bash
+sudo apt install nginx
+sudo yum install nginx
+~~~
+
+### 🧱 Remove a Package
+~~~bash
+sudo apt remove nginx
+sudo yum remove nginx
+~~~
+
+### 🔄 Update Repositories
+~~~bash
+sudo apt update
+sudo yum update
+~~~
+
+### ⬆️ Upgrade Installed Packages
+~~~bash
+sudo apt upgrade
+sudo yum upgrade
+~~~
+
+### 🔍 Searching and Inspecting Packages
+
+~~~bash
+apt search apache2
+apt show apache2
+yum info nginx
+pacman -Qi nginx
+~~~
+
+### 📦 List Installed Packages
+~~~bash
+apt list --installed
+yum list installed
+~~~
+
+### 🧰 Get Package Info
+~~~bash
+apt show nginx
+yum info nginx
+~~~
+
+### 🧱 Install Local Package Files
+~~~bash
+sudo dpkg -i package.deb
+sudo rpm -ivh package.rpm
+~~~
+
+### 🔧 Fix Broken Dependencies (Debian/Ubuntu)
+~~~bash
+sudo apt --fix-broken install
+~~~
+
+---
+
+## 🔁 Package Caching and Cleanup
+
+### 🧹 Clear Cached Packages
+~~~bash
+sudo apt clean
+sudo yum clean all
+~~~
+
+### 📜 View Package History (YUM/DNF)
+~~~bash
+yum history
+dnf history
+~~~
+
+---
+
+## 🧩 Common Package Managers
+
+### 🐧 Debian/Ubuntu-based Systems
+Use **APT (Advanced Package Tool)**.
+
+~~~bash
+sudo apt update             # Refresh package index
+sudo apt install nginx      # Install a package
+sudo apt remove nginx       # Remove a package
+sudo apt purge nginx        # Remove package with config files
+sudo apt upgrade            # Upgrade all upgradable packages
+sudo apt autoremove         # Remove unused dependencies
+~~~
+
+### 🐤 Red Hat/CentOS-based Systems
+Use **YUM** (or **DNF** for newer systems).
+
+~~~bash
+sudo yum install nginx
+sudo yum remove nginx
+sudo yum update
+sudo yum search nginx
+sudo yum list installed
+~~~
+
+### 🧱 Arch-based Systems
+Use **Pacman**.
+
+~~~bash
+sudo pacman -Syu            # Update and upgrade
+sudo pacman -S nginx        # Install
+sudo pacman -R nginx        # Remove
+sudo pacman -Ss nginx       # Search
+sudo pacman -Q              # List installed packages
+~~~
+
+---
+
+# 📁 File Management in Linux
+
+## 📘 Overview
+File management in Linux involves **creating**, **viewing**, **editing**, **moving**, **copying**, and **deleting** files and directories using command-line tools.
+
+---
+
+## 🧰 Common File Commands
+
+| Action | Command | Example |
+|--------|----------|----------|
+| List files | `ls` | `ls -la` |
+| Change directory | `cd` | `cd /var/log` |
+| Print working directory | `pwd` | `pwd` |
+| Create a file | `touch` | `touch file.txt` |
+| View file contents | `cat`, `less`, `head`, `tail` | `cat file.txt` |
+| Copy files | `cp` | `cp file1 file2` |
+| Move or rename | `mv` | `mv old new` |
+| Remove files | `rm` | `rm file.txt` |
+| Create directories | `mkdir` | `mkdir new_folder` |
+| Remove directories | `rmdir`, `rm -r` | `rm -r folder` |
+| View file type | `file` | `file data.bin` |
+
+---
+
+## 🪣 Creating Files
+~~~bash
+touch file.txt        # Create an empty file
+~~~
+
+## 🧮 File Viewing and Editing
+
+### 📖 Viewing Files
+~~~bash
+cat file.txt          # View full file
+less file.txt         # Scroll through file
+head -n 10 file.txt   # View first 10 lines
+tail -n 10 file.txt   # View last 10 lines
+tail -f logfile.log   # Follow updates in real-time
+~~~
+
+## 🔎 Viewing File Details
+
+~~~bash
+ls -l                         # Long listing format
+ls -lh                        # Human-readable sizes
+ls -a                         # Show hidden files
+ls -R                         # Recursive listing
+file filename                 # Show file type
+stat filename                 # Display file metadata
+~~~
+
+### ✍️ Editing Files
+~~~bash
+nano file.txt
+vi file.txt
+vim file.txt
+~~~
+
+---
+
+## 🧱 Copying and Moving Files
+
+### 📂 Copy File or Directory
+~~~bash
+cp file1 file2                # Copy file
+cp file1 /dir/                # Copy to directory
+cp -r dir1 dir2               # Copy directory recursively
+~~~
+
+### 🔀 Move or Rename File
+~~~bash
+mv file1 /dir/                # Move file
+mv oldname.txt newname.txt    # Rename file
+~~~
+
+---
+
+## 🧹 Removing Files and Directories
+
+### ❌ Remove File
+~~~bash
+rm file.txt           # Delete a file
+rm -i file.txt        # Prompt before deleting
+~~~
+
+### 🗑️ Remove Directory
+~~~bash
+rmdir empty_dir       # Remove empty directory
+rm -r folder_name     # Remove a directory recursively
+rm -rf folder_name   # Force remove
+~~~
+
+---
+
+## 🧾 File Attributes and Permissions
+
+### 🔍 View Permissions
+~~~bash
+ls -l
+~~~
+
+### 🔑 Change Permissions
+~~~bash
+chmod 755 script.sh
+chmod u+x script.sh
+~~~
+
+### 👤 Change Ownership
+~~~bash
+chown user:group file.txt  # Change owner and group
+~~~
+
+---
+
+## 📊 File Size and Disk Usage
+
+### 📏 Check File Size
+~~~bash
+ls -lh file.txt
+~~~
+
+### 💾 Check Disk Usage
+~~~bash
+du -sh *
+df -h
+~~~
+
+---
+
+# 🌟 Filename Expansion (Globbing)
+
+## 🧠 Overview
+**Globbing** allows you to use special characters (wildcards) to match multiple filenames in the shell.
+
+---
+
+## 🔤 Common Wildcards
+
+| Wildcard | Description | Example |
+|-----------|-------------|----------|
+| `*` | Matches any number of characters | `ls *.txt` |
+| `?` | Matches a single character | `ls file?.txt` |
+| `[ ]` | Matches any single character inside brackets | `ls file[1-3].txt` |
+| `{ }` | Matches a comma-separated list of patterns | `ls {file1,file2}.txt` |
+
+---
+
+## 🧩 Examples
+
+### 🗂️ Match All Text Files
+~~~bash
+ls *.txt
+~~~
+
+### 🧮 Match Files with Single-Character Difference
+~~~bash
+ls file?.txt
+~~~
+
+### 🧱 Match a Range of Filenames
+~~~bash
+ls file[1-5].txt
+~~~
+
+### 🧰 Match Multiple Specific Files
+~~~bash
+ls {notes,summary,report}.txt
+~~~
+
+---
+
+## ⚙️ Escaping Special Characters
+If you want to prevent globbing, use **quotes** or **backslashes**.
+
+~~~bash
+ls "*.txt"     # Treats *.txt as literal text
+ls \*.txt      # Escapes the asterisk
+~~~
+
 
 ## TEXT FILE MANAGEMENT
 * Text file management in Linux is a fundamental aspect of system administration, development, and everyday computing in GNU/Linux distributions. 
