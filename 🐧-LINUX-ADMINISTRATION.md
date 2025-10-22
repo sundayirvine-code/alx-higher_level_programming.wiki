@@ -912,50 +912,144 @@ ls "*.txt"     # Treats *.txt as literal text
 ls \*.txt      # Escapes the asterisk
 ~~~
 
+# 📝 TEXT FILE MANAGEMENT
 
-## TEXT FILE MANAGEMENT
-* Text file management in Linux is a fundamental aspect of system administration, development, and everyday computing in GNU/Linux distributions. 
-* Text files are ubiquitous in Linux, serving as configuration files (e.g., /etc/passwd), scripts (e.g., .sh files), logs (e.g., /var/log/syslog), and data storage (e.g., .csv or .txt). 
-* Linux provides a rich set of command-line tools for creating, viewing, editing, searching, manipulating, and comparing text files, emphasizing efficiency, automation, and precision.
-* Text files are plain ASCII or UTF-8 encoded files containing human-readable content, without binary data or formatting (unlike documents in formats like .docx).
-* Linux treats text files as streams of characters, enabling powerful piping and redirection (e.g., command > file.txt to redirect output to a file).
-* Common encodings: UTF-8 (default in modern distributions), ASCII. Tools like iconv convert encodings (e.g., iconv -f ISO-8859-1 -t UTF-8 file.txt > converted.txt).
-* Line endings: Linux uses LF (\n), while Windows uses CRLF (\r\n). Tools like dos2unix convert formats (e.g., dos2unix file.txt).
-* Piping and Redirection is Essential for text management: > (overwrite), >> (append), < (input), | (pipe output to another command).
-* Example: echo "Hello" > file.txt creates/overwrites file.txt; cat file1.txt file2.txt > combined.txt concatenates file
+## 🧰 Overview
+Text file management in Linux is a **fundamental aspect** of system administration, development, and everyday computing in GNU/Linux distributions.
 
-- CREATING TEXT FILES:
-  - Creating text files is straightforward, often involving redirection or editors.
-    - Using Redirection:
-      - echo: Creates simple files.
-      - Example: echo "Line 1\nLine 2" > notes.txt (creates notes.txt with two lines).
+- Text files are **ubiquitous in Linux**, serving as:
+  - Configuration files (e.g., `/etc/passwd`)
+  - Scripts (e.g., `.sh` files)
+  - Logs (e.g., `/var/log/syslog`)
+  - Data storage (e.g., `.csv` or `.txt`)
 
-      - printf: More precise formatting.
-      - Example: printf "Value: %d\n" 42 > data.txt.
+- Linux provides a **rich set of command-line tools** for:
+  - Creating, viewing, editing, searching, manipulating, and comparing text files
+  - Emphasizing efficiency, automation, and precision
 
-    - Touch Command:
-      - touch: Creates empty files or updates timestamps.
-      - Example: touch empty.txt (creates an empty text file).
+- Text files are **plain ASCII or UTF-8 encoded** files containing human-readable content, without binary data or formatting (unlike `.docx`).
 
+- Linux treats text files as **streams of characters**, enabling powerful piping and redirection.  
+  Example:
+  ~~~bash
+  command > file.txt    # Redirect output to a file
+  ~~~
 
-    - Text Editors:
-      - Nano: Beginner-friendly CLI editor.
-        - Usage: nano file.txt (edit, save with Ctrl+O, exit Ctrl+X).
-        - Features: Syntax highlighting, search/replace (Ctrl+W to search).
-        - Example: nano /etc/hosts (edit system hosts file; requires sudo).
+- **Common Encodings:** UTF-8 (default in modern distributions), ASCII.  
+  Convert encodings using `iconv`:
+  ~~~bash
+  iconv -f ISO-8859-1 -t UTF-8 file.txt > converted.txt
+  ~~~
 
-      - Vim: Powerful modal editor (command, insert, visual modes).
-        - Usage: vim file.txt (insert: i, save/exit: :wq, search: /pattern).
-        - Advanced: Macros (q to record), plugins via .vimrc (e.g., for syntax checking).
-        - Example: vim script.sh (edit a shell script with line numbering via :set number).
+- **Line Endings:**
+  - Linux: LF (`\n`)
+  - Windows: CRLF (`\r\n`)
+  Convert formats using `dos2unix`:
+  ~~~bash
+  dos2unix file.txt
+  ~~~
 
+- **Piping and Redirection** is essential for text management:
+  - `>` → Overwrite
+  - `>>` → Append
+  - `<` → Input
+  - `|` → Pipe output to another command  
 
-      - Emacs: Extensible editor with GUI/CLI modes.
-        - Usage: emacs file.txt (save: Ctrl+X Ctrl+S, exit: Ctrl+X Ctrl+C).
-        - Features: Org-mode for structured text, integration with tools like magit for Git.
+  Example:
+  ~~~bash
+  echo "Hello" > file.txt                   # Creates/overwrites file.txt
+  cat file1.txt file2.txt > combined.txt    # Concatenate files into one
+  ~~~
 
+---
 
-      - Other Editors: vi (minimal Vim), gedit (GUI for GNOME), kate (GUI for KDE).
+## 🏗️ Creating Text Files
+
+Creating text files is straightforward, often involving **redirection** or **text editors**.
+
+### 🔸 Using Redirection
+
+#### 🗣️ `echo`
+Used for creating simple text files.
+~~~bash
+echo "Line 1\nLine 2" > notes.txt
+~~~
+Creates `notes.txt` with two lines.
+
+#### 🧾 `printf`
+Provides more precise formatting.
+~~~bash
+printf "Value: %d\n" 42 > data.txt
+~~~
+
+---
+
+### 🕒 Using `touch`
+Creates **empty files** or updates timestamps.
+~~~bash
+touch empty.txt
+~~~
+Creates an empty file named `empty.txt`.
+
+---
+
+### ✍️ Using Text Editors
+
+#### 🪶 Nano – Beginner-Friendly CLI Editor
+- **Usage:**
+  ~~~bash
+  nano file.txt
+  ~~~
+- **Shortcuts:**
+  - Save → `Ctrl + O`
+  - Exit → `Ctrl + X`
+  - Search → `Ctrl + W`
+- **Example:**
+  ~~~bash
+  sudo nano /etc/hosts
+  ~~~
+  Edit system hosts file (requires superuser privileges).
+
+---
+
+#### ⚙️ Vim – Powerful Modal Editor
+- **Usage:**
+  ~~~bash
+  vim file.txt
+  ~~~
+- **Modes:**
+  - Insert mode → `i`
+  - Save & exit → `:wq`
+  - Search → `/pattern`
+- **Advanced:**
+  - Record macros → `q`
+  - Customize via `.vimrc` (e.g., syntax checking)
+- **Example:**
+  ~~~bash
+  vim script.sh
+  ~~~
+  _Edit a shell script and enable line numbers using `:set number`._
+
+---
+
+#### 🧠 Emacs – Extensible Editor (GUI/CLI)
+- **Usage:**
+~~~bash
+emacs file.txt
+~~~
+- **Shortcuts:**
+- Save → `Ctrl + X`, then `Ctrl + S`
+- Exit → `Ctrl + X`, then `Ctrl + C`
+- **Features:**
+- **Org-mode** for structured text
+- Integration with tools like **Magit** for Git
+
+---
+
+#### 🪟 Other Editors
+- **vi** – Minimal version of Vim  
+- **gedit** – GUI editor for GNOME  
+- **kate** – GUI editor for KDE
 
 
 # 🔄 Redirection (Managing Data Streams) in Linux
