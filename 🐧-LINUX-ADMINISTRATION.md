@@ -1475,3 +1475,266 @@ Compress a file only if it exists:
 [ -f analysis.txt ] && cat analysis.txt | gzip > analysis.gz || echo "File not found!"
 ~~~
 
+# 🌍 Environment Variables in Linux
+
+## 🧰 Overview
+**Environment variables** are dynamic named values that affect the behavior of processes and the shell environment in Linux.  
+They store essential system information and user preferences — such as the location of executables, default editor, user identity, and current working directory.
+
+Environment variables are key to **system configuration**, **shell scripting**, and **application execution**.
+
+---
+
+## 🧩 Types of Environment Variables
+
+| Type | Scope | Description |
+|------|--------|--------------|
+| **System-wide** | Global | Available to all users and processes (e.g., `/etc/environment`, `/etc/profile`). |
+| **User-specific** | Local | Defined for a single user (e.g., `~/.bashrc`, `~/.bash_profile`). |
+| **Session variables** | Temporary | Exist only for the current shell session. |
+
+---
+
+## 🧠 Common Environment Variables
+
+| Variable | Description |
+|-----------|--------------|
+| `PATH` | Directories where executable programs are located |
+| `HOME` | Path to the user’s home directory |
+| `USER` | Current logged-in username |
+| `SHELL` | Path to the user’s shell |
+| `PWD` | Current working directory |
+| `OLDPWD` | Previous working directory |
+| `LANG` | System language and locale |
+| `EDITOR` | Default text editor |
+| `LOGNAME` | Name of the logged-in user |
+| `MAIL` | Path to user’s mail directory |
+| `TERM` | Terminal type |
+| `HISTFILE` | Location of command history file |
+| `HISTSIZE` | Number of commands stored in history |
+
+---
+
+## 🔍 Viewing Environment Variables
+
+### 🧾 List All Variables
+~~~bash
+printenv
+env
+set
+~~~
+
+### 🔎 Display a Specific Variable
+~~~bash
+echo $PATH
+echo $HOME
+echo $SHELL
+~~~
+
+### 💡 Example
+~~~bash
+echo "My current shell is: $SHELL"
+echo "Logged in as: $USER"
+echo "Home directory: $HOME"
+~~~
+
+---
+
+## 🧱 Setting Environment Variables
+
+### 1️⃣ Temporary (Session Only)
+Variables defined in this way exist **only until the terminal session is closed**.
+
+~~~bash
+MY_NAME="Irvine"
+export COUNTRY="Kenya"
+echo $MY_NAME
+echo $COUNTRY
+~~~
+
+### 2️⃣ Persistent (Across Sessions)
+To make variables available permanently, define them in **shell configuration files**.
+
+#### 🏠 User-Level (Persistent for Current User)
+Add to:
+- `~/.bashrc` or `~/.bash_profile` (for Bash)
+- `~/.zshrc` (for Zsh)
+  
+Example:
+~~~bash
+export EDITOR="vim"
+export PATH="$PATH:/opt/custom/bin"
+~~~
+
+Apply changes immediately:
+~~~bash
+source ~/.bashrc
+~~~
+
+#### ⚙️ System-Level (Persistent for All Users)
+Add to:
+- `/etc/environment`
+- `/etc/profile`
+- `/etc/bash.bashrc`
+
+Example:
+~~~bash
+PATH="$PATH:/usr/local/sbin"
+export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
+~~~
+
+---
+
+## 🧩 Unsetting or Removing Variables
+
+### 🧹 Remove Variable from Current Session
+~~~bash
+unset MY_NAME
+echo $MY_NAME     # No output
+~~~
+
+### 🧽 Remove from Persistent Configuration
+Edit your `~/.bashrc` or `/etc/environment` and delete the relevant line.
+
+---
+
+## 🔄 Modifying `PATH` Variable
+
+The `PATH` variable tells the shell **where to search for executables**.
+
+### ➕ Add Directory to PATH (Temporarily)
+~~~bash
+export PATH=$PATH:/opt/tools/bin
+~~~
+
+### ♻️ Add Directory to PATH (Permanently)
+Add this line to `~/.bashrc`:
+~~~bash
+export PATH="$PATH:/opt/tools/bin"
+~~~
+Then reload:
+~~~bash
+source ~/.bashrc
+~~~
+
+### 🧪 Verify PATH
+~~~bash
+echo $PATH | tr ':' '\n'
+~~~
+
+---
+
+## 🧮 Using Variables in Commands
+
+### 🧩 Example 1: Substitution
+~~~bash
+FOLDER="/var/log"
+echo "Listing files in $FOLDER"
+ls $FOLDER
+~~~
+
+### 🧩 Example 2: Combining Variables
+~~~bash
+FIRST="Linux"
+SECOND="Admin"
+echo "$FIRST $SECOND"
+# Output: Linux Admin
+~~~
+
+### 🧩 Example 3: Default Values
+~~~bash
+echo ${EDITOR:-nano}
+# Prints current EDITOR or defaults to 'nano' if not set
+~~~
+
+---
+
+## 🧰 Exporting Variables to Subshells
+
+When you run a new shell or script, variables must be **exported** to be accessible in child processes.
+
+~~~bash
+MY_VAR="Hello"
+bash -c 'echo $MY_VAR'     # No output (not exported)
+
+export MY_VAR="Hello"
+bash -c 'echo $MY_VAR'     # Output: Hello
+~~~
+
+---
+
+## 📜 Environment Files Summary
+
+| File | Scope | Description |
+|-------|--------|-------------|
+| `/etc/environment` | System-wide | Global variables for all sessions |
+| `/etc/profile` | System-wide | Login shell initialization |
+| `/etc/bash.bashrc` | System-wide | Interactive shell configuration |
+| `~/.bash_profile` | User-specific | Executed at login |
+| `~/.bashrc` | User-specific | Executed for interactive non-login shells |
+| `~/.profile` | User-specific | Legacy file for login shells |
+
+---
+
+## ⚙️ Example: Custom Environment Setup
+
+Suppose you want to set up a development environment with Java and Python paths.
+
+1️⃣ Edit your `~/.bashrc`:
+~~~bash
+export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
+export PYTHONPATH="$HOME/projects/lib"
+export PATH="$PATH:$JAVA_HOME/bin:$PYTHONPATH"
+~~~
+
+2️⃣ Reload your configuration:
+~~~bash
+source ~/.bashrc
+~~~
+
+3️⃣ Verify:
+~~~bash
+echo $JAVA_HOME
+echo $PYTHONPATH
+which java
+which python3
+~~~
+
+---
+
+## 🧠 Tips and Best Practices
+- Always use **export** for variables needed by subprocesses.  
+- Avoid overwriting critical variables like `$PATH` — always **append or prepend** instead.  
+- Use lowercase for temporary or script-only variables (`temp_dir="/tmp"`).  
+- Use uppercase for environment-wide variables (`PATH`, `EDITOR`, `JAVA_HOME`).  
+- Quote variable values containing spaces (`export GREETING="Hello World"`).  
+- Reload your configuration after changes:  
+  ~~~bash
+  source ~/.bashrc
+  ~~~
+
+---
+
+## 🧩 Example Use in Scripts
+
+### 📜 Script: `env_test.sh`
+~~~bash
+#!/bin/bash
+echo "User: $USER"
+echo "Home Directory: $HOME"
+echo "Current Shell: $SHELL"
+echo "PATH: $PATH"
+~~~
+
+### ▶️ Run:
+~~~bash
+bash env_test.sh
+~~~
+
+### ✅ Output:
+~~~bash
+User: irvine
+Home Directory: /home/irvine
+Current Shell: /bin/bash
+PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+~~~
